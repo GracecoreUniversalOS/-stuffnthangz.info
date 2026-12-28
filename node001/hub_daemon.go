@@ -235,6 +235,7 @@ func main() {
 	http.HandleFunc("/api/auth/gemini/callback", oauthMgr.HandleCallback)
 	http.HandleFunc("/api/gctl/verify", handleGCTLVerify)
 	http.HandleFunc("/api/handoff", handleHandoff)
+	http.HandleFunc("/api/enterprise/billing", handleEnterpriseBilling)
 	http.HandleFunc("/api/context", handleContext)
 	http.HandleFunc("/api/logs", handleLogs)
 	http.HandleFunc("/api/spec", handleSpec)
