@@ -43,7 +43,7 @@ func TestUDPIngressListener(t *testing.T) {
 	defer client.Close()
 
 	var validPkt [gctl.FrameLen]byte
-	gctl.BuildFrame(0x0027, 1798132800, 1072286400, gctl.CanonicalPCR0, 0x00, &validPkt)
+	gctl.BuildFrame(0x0027, 1798132800, 1072286400, testCanonicalPCR0, 0x00, &validPkt)
 
 	wzPkt := validPkt
 	wzPkt[0] = 'X'
