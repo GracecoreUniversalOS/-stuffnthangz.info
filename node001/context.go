@@ -29,6 +29,7 @@ type NodeContextGraph struct {
 	GeneratedUTC       string                `json:"generated_utc"`
 	Node               string                `json:"node"`
 	Arch               string                `json:"arch"`
+	PublicOriginURL    string                `json:"public_origin_url"`
 	AntigravityMode    string                `json:"antigravity_mode"`
 	AntigravitySession string                `json:"antigravity_session_url"`
 	Endpoints          []EndpointDescriptor  `json:"endpoints"`
@@ -59,13 +60,19 @@ func handleContext(w http.ResponseWriter, r *http.Request) {
 		GeneratedUTC:       time.Now().UTC().Format(time.RFC3339),
 		Node:               "NODE_001 // STUFFNTHANGZ.GO",
 		Arch:               runtime.GOOS + "/" + runtime.GOARCH,
+		PublicOriginURL:    "https://gracecoreuniversalos.github.io/-stuffnthangz.info/",
 		AntigravityMode:    "REMOTE_WEB_SESSION (no local agy binary on aarch64)",
 		AntigravitySession: "https://antigravity.google.com/remote/f5546adf-0880-4d33-b310-7ff027583707?project=795d47c2-b609-4468-87ae-a038d2f0f1fb",
 		Endpoints: []EndpointDescriptor{
 			{Path: "/", Method: "GET", ContentType: "text/html", Description: "Zero-dependency Node 001 homepage & 1827 Hz oscilloscope cockpit"},
+			{Path: "/metrics", Method: "GET", ContentType: "text/plain; version=0.0.4", Description: "Live Prometheus / OpenMetrics v1 exporter for Node 001 telemetry and GCTL counters"},
 			{Path: "/api/context", Method: "GET", ContentType: "application/json", Description: "Machine-readable capability graph, manifest hashes, and /swarm contracts"},
 			{Path: "/api/handoff", Method: "GET", ContentType: "text/plain", Description: "Copy-ready cross-model Markdown handoff packet (telemetry + manifests + logs)"},
 			{Path: "/api/telemetry", Method: "GET", ContentType: "application/json", Description: "Live chain tip, PCR0, proof debt, OAuth2 status, and uptime metrics"},
+			{Path: "/api/telemetry/grafana", Method: "GET", ContentType: "application/json", Description: "Grafana Cloud OTLP / Prometheus telemetry bridge status"},
+			{Path: "/api/aws/agent-toolkit", Method: "GET", ContentType: "application/json", Description: "AWS Agent Toolkit (Bedrock/S3/CloudWatch) integration status"},
+			{Path: "/api/amazon", Method: "GET", ContentType: "application/json", Description: "Amazon profile anchor and verified review matrix"},
+			{Path: "/api/command/virtual", Method: "POST", ContentType: "application/json", Description: "Virtual command queue ingress endpoint"},
 			{Path: "/api/spec", Method: "GET", ContentType: "application/json", Description: "Canonical CIRP-v2.1.2-AUTO-V2.2 protocol & 55-byte GCTL wire specification"},
 			{Path: "/api/logs", Method: "GET", ContentType: "text/plain", Description: "Tail of recent ~/node001/hub.log runtime output"},
 			{Path: "/api/gctl/verify", Method: "POST", ContentType: "application/json", Description: "HTTP GCTL 55-byte frame verifier"},
