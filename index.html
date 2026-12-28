@@ -5,73 +5,78 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>GraceCore OS // Sovereign Substrate Cockpit</title>
     <style>
-        :root { --bg: #0a0c10; --card: #12161f; --accent: #00ff66; --border: #1e2638; --text: #e6edf3; --muted: #8b949e; }
-        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, monospace; background: var(--bg); color: var(--text); margin: 0; padding: 20px; }
-        .container { max-width: 1000px; margin: 0 auto; }
-        .header { border-bottom: 1px solid var(--border); padding-bottom: 15px; margin-bottom: 25px; display: flex; justify-content: space-between; align-items: center; }
-        .status-badge { background: rgba(0,255,102,0.1); color: var(--accent); border: 1px solid var(--accent); padding: 4px 12px; border-radius: 12px; font-size: 0.85em; }
-        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
-        .card { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 20px; }
-        .card h3 { margin-top: 0; color: var(--accent); font-size: 1.1em; border-bottom: 1px solid var(--border); padding-bottom: 8px; }
+        :root { --bg: #0a0c10; --card: #12161f; --accent: #00ff66; --border: #1e2638; --text: #e6edf3; --muted: #8b949e; --link: #58a6ff; }
+        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, monospace; background: var(--bg); color: var(--text); margin: 0; padding: 20px; line-height: 1.5; }
+        .container { max-width: 1050px; margin: 0 auto; }
+        header { border-bottom: 1px solid var(--border); padding-bottom: 15px; margin-bottom: 25px; display: flex; justify-content: space-between; align-items: center; }
+        .status-badge { background: rgba(0,255,102,0.1); color: var(--accent); border: 1px solid var(--accent); padding: 4px 12px; border-radius: 12px; font-size: 0.85em; font-weight: bold; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 20px; }
+        section.card { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 20px; }
+        section.card h2 { margin-top: 0; color: var(--accent); font-size: 1.1em; border-bottom: 1px solid var(--border); padding-bottom: 8px; }
         .metric-row { display: flex; justify-content: space-between; margin: 8px 0; font-size: 0.9em; }
         .metric-label { color: var(--muted); }
-        .code-block { background: #05070a; border: 1px solid var(--border); padding: 10px; border-radius: 4px; font-size: 0.8em; overflow-x: auto; }
+        a.cockpit-link { color: var(--link); text-decoration: none; font-weight: 500; }
+        a.cockpit-link:hover, a.cockpit-link:focus { text-decoration: underline; outline: 1px solid var(--link); }
+        .code-block { background: #05070a; border: 1px solid var(--border); padding: 12px; border-radius: 4px; font-size: 0.82em; overflow-x: auto; }
     </style>
 </head>
 <body>
     <div class="container">
-        <div class="header">
+        <header role="banner">
             <div>
                 <h1 style="margin:0; font-size:1.6em;">GraceCore OS // Node 001</h1>
                 <small style="color:var(--muted)">Sovereign Infrastructure & Telemetry Gateway</small>
             </div>
-            <span class="status-badge">● VERIFIED SEQ #039</span>
-        </div>
+            <span class="status-badge" role="status" aria-label="System status verified at Sequence 39">● VERIFIED SEQ #039</span>
+        </header>
 
-        <div class="grid">
-            <!-- DEBIAN ARM64 HARDWARE SUBSTRATE -->
-            <div class="card">
-                <h3>🐧 Debian ARM64 Hardware Substrate</h3>
-                <div class="metric-row"><span class="metric-label">Target Host:</span><span>droid@debian (Tensor G5)</span></div>
-                <div class="metric-row"><span class="metric-label">CPU Affinity:</span><span>Cortex-X4 Core 7 (Prime)</span></div>
-                <div class="metric-row"><span class="metric-label">Master PCR0 Root:</span><span>2eb5c1ef...73cd6</span></div>
-                <div class="metric-row"><span class="metric-label">Fail-Closed Guard:</span><span>WallZero (0x4F / Exit 79)</span></div>
+        <main role="main">
+            <div class="grid">
+                <!-- CARD 1: DEBIAN ARM64 HARDWARE SUBSTRATE -->
+                <section class="card" aria-labelledby="card-debian-title">
+                    <h2 id="card-debian-title">🐧 Debian ARM64 Hardware Substrate</h2>
+                    <div class="metric-row"><span class="metric-label">Target Host:</span><span>droid@debian (Tensor G5)</span></div>
+                    <div class="metric-row"><span class="metric-label">CPU Affinity:</span><span>Cortex-X4 Core 7 (Prime)</span></div>
+                    <div class="metric-row"><span class="metric-label">Master PCR0 Root:</span><span>2eb5c1ef...73cd6</span></div>
+                    <div class="metric-row"><span class="metric-label">Fail-Closed Guard:</span><span>WallZero (0x4F / Exit 79)</span></div>
+                    <div class="metric-row"><span class="metric-label">Repository:</span><a href="https://github.com/GracecoreUniversalOS/-stuffnthangz.info" class="cockpit-link" target="_blank" rel="noopener noreferrer">GitHub Main Branch</a></div>
+                </section>
+
+                <!-- CARD 2: GITHUB ACTIONS CI/CD PIPELINE -->
+                <section class="card" aria-labelledby="card-ci-title">
+                    <h2 id="card-ci-title">⚡ GitHub Actions CI/CD Pipeline</h2>
+                    <div class="metric-row"><span class="metric-label">Zero-Overhead CI:</span><a href="https://github.com/GracecoreUniversalOS/-stuffnthangz.info/actions" class="cockpit-link" target="_blank" rel="noopener noreferrer">PASS (0 B/op, 0 allocs/op)</a></div>
+                    <div class="metric-row"><span class="metric-label">CodeQL Security:</span><a href="[suspicious link removed]" class="cockpit-link" target="_blank" rel="noopener noreferrer">PASS (0 Alerts)</a></div>
+                    <div class="metric-row"><span class="metric-label">Pull Requests:</span><a href="[suspicious link removed]" class="cockpit-link" target="_blank" rel="noopener noreferrer">PR #1–#7 Merged</a></div>
+                    <div class="metric-row"><span class="metric-label">Protocol Ingress:</span><span>SSH git@github.com</span></div>
+                </section>
+
+                <!-- CARD 3: AWS AGENT TOOLKIT & GUARDRAILS -->
+                <section class="card" aria-labelledby="card-aws-title">
+                    <h2 id="card-aws-title">☁️ AWS Agent Toolkit & Guardrails</h2>
+                    <div class="metric-row"><span class="metric-label">Profile Binding:</span><span>gracecore (us-east-1)</span></div>
+                    <div class="metric-row"><span class="metric-label">Agent Status:</span><span style="color:var(--accent)">AWS_CLI_PROFILE_BOUND</span></div>
+                    <div class="metric-row"><span class="metric-label">Budget Limit:</span><span>$0.01 / month (Hard Alarm)</span></div>
+                    <div class="metric-row"><span class="metric-label">Supported Tools:</span><span>Bedrock, S3, CloudWatch</span></div>
+                </section>
+
+                <!-- CARD 4: GRAFANA CLOUD OPENMETRICS -->
+                <section class="card" aria-labelledby="card-grafana-title">
+                    <h2 id="card-grafana-title">📊 Grafana Cloud OpenMetrics</h2>
+                    <div class="metric-row"><span class="metric-label">Cloud Target:</span><a href="https://vividwren2345.grafana.net/" class="cockpit-link" target="_blank" rel="noopener noreferrer">vividwren2345.grafana.net</a></div>
+                    <div class="metric-row"><span class="metric-label">Local Route:</span><span>/metrics (HTTP 200 OK)</span></div>
+                    <div class="metric-row"><span class="metric-label">Active Metrics:</span><span>CPU Hz, UDP Allocs, WAD Energy</span></div>
+                    <div class="metric-row"><span class="metric-label">Format:</span><span>PROMETHEUS_OPENMETRICS_V1</span></div>
+                </section>
             </div>
 
-            <!-- GITHUB ACTIONS CI/CD PIPELINE -->
-            <div class="card">
-                <h3>⚡ GitHub Actions CI/CD Pipeline</h3>
-                <div class="metric-row"><span class="metric-label">Repository:</span><span>GracecoreUniversalOS/-stuffnthangz.info</span></div>
-                <div class="metric-row"><span class="metric-label">Zero-Overhead CI:</span><span style="color:var(--accent)">PASS (0 B/op, 0 allocs/op)</span></div>
-                <div class="metric-row"><span class="metric-label">CodeQL Security:</span><span style="color:var(--accent)">PASS (0 Alerts)</span></div>
-                <div class="metric-row"><span class="metric-label">Protocol Ingress:</span><span>SSH git@github.com</span></div>
-            </div>
-
-            <!-- AWS AGENT TOOLKIT & SPEND GUARDRAIL -->
-            <div class="card">
-                <h3>☁️ AWS Agent Toolkit & Guardrails</h3>
-                <div class="metric-row"><span class="metric-label">Profile Binding:</span><span>gracecore (us-east-1)</span></div>
-                <div class="metric-row"><span class="metric-label">Agent Status:</span><span style="color:var(--accent)">AWS_CLI_PROFILE_BOUND</span></div>
-                <div class="metric-row"><span class="metric-label">Budget Limit:</span><span>$0.01 / month (Hard Alarm)</span></div>
-                <div class="metric-row"><span class="metric-label">Supported Models:</span><span>Bedrock Claude / Nemotron</span></div>
-            </div>
-
-            <!-- GRAFANA CLOUD OPENMETRICS -->
-            <div class="card">
-                <h3>📊 Grafana Cloud OpenMetrics Exporter</h3>
-                <div class="metric-row"><span class="metric-label">Cloud Target:</span><span>vividwren2345.grafana.net</span></div>
-                <div class="metric-row"><span class="metric-label">Local Route:</span><span>/metrics (HTTP 200 OK)</span></div>
-                <div class="metric-row"><span class="metric-label">Active Gauges:</span><span>CPU Hz, UDP Allocs, WAD Energy</span></div>
-                <div class="metric-row"><span class="metric-label">Format:</span><span>PROMETHEUS_OPENMETRICS_V1</span></div>
-            </div>
-        </div>
-
-        <div style="margin-top:25px;">
-            <h3 style="font-size:1.1em; color:var(--muted)">Live Telemetry Quick Probe</h3>
-            <div class="code-block">
-                curl -sf http://127.0.0.1:8080/metrics | grep node001
-            </div>
-        </div>
+            <section style="margin-top:25px;" aria-labelledby="live-telemetry-title">
+                <h2 id="live-telemetry-title" style="font-size:1.1em; color:var(--muted)">Live Local Telemetry Verification</h2>
+                <div class="code-block" tabindex="0" role="region" aria-label="Terminal command snippet">
+                    curl -sf http://127.0.0.1:8080/metrics | grep node001
+                </div>
+            </section>
+        </main>
     </div>
 </body>
 </html>
