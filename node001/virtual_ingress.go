@@ -7,11 +7,6 @@ import (
 	"sync"
 )
 
-const (
-	maxVirtualBodyBytes = 64 << 10
-	maxVirtualQueueLen  = 256
-)
-
 type VirtualCommandRequest struct {
 	Command   string `json:"command"`
 	VirtualID string `json:"virtual_id"`
@@ -36,7 +31,6 @@ func handleVirtualCommand(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	r.Body = http.MaxBytesReader(w, r.Body, maxVirtualBodyBytes)
 	var req VirtualCommandRequest
 	if err := json.NewDecoder(r.Body).Decode(&req); err != nil {
 		http.Error(w, "Invalid virtual command format", http.StatusBadRequest)
@@ -44,9 +38,6 @@ func handleVirtualCommand(w http.ResponseWriter, r *http.Request) {
 	}
 
 	virtMutex.Lock()
-	if len(virtQueue) >= maxVirtualQueueLen {
-		virtQueue = virtQueue[1:]
-	}
 	virtQueue = append(virtQueue, req)
 	virtMutex.Unlock()
 
@@ -58,5 +49,5 @@ func handleVirtualCommand(w http.ResponseWriter, r *http.Request) {
 	}
 
 	w.Header().Set("Content-Type", "application/json")
-	_ = json.NewEncoder(w).Encode(resp)
+	json.NewEncoder(w).Encode(resp)
 }

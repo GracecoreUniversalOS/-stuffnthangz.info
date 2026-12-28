@@ -219,6 +219,7 @@ func main() {
 		w.Header().Set("Content-Type", "text/html; charset=utf-8")
 		fmt.Fprint(w, indexHTML)
 	})
+	http.HandleFunc("/metrics", handlePrometheusMetrics)
 	http.HandleFunc("/api/telemetry/grafana", handleGrafanaTelemetry)
 	http.HandleFunc("/api/aws/agent-toolkit", handleAWSAgentToolkit)
 	http.HandleFunc("/api/telemetry", func(w http.ResponseWriter, r *http.Request) {
