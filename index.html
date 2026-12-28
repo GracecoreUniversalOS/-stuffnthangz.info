@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <title>GraceCore Universal OS // Node 001 ($0 Sovereign Mesh)</title>
+  <style>
+    :root {
+      --bg-light: #f8fafc;
+      --bg-dark: #07090e;
+      --panel-light: #ffffff;
+      --panel-dark: #0f141e;
+      --border-light: #cbd5e1;
+      --border-dark: #1e293b;
+      --text-light: #0f172a;
+      --text-dark: #e2e8f0;
+      --muted-light: #475569;
+      --muted-dark: #94a3b8;
+      --accent-light: #0369a1;
+      --accent-dark: #2dd4bf;
+      --badge-bg-light: #0f766e;
+      --badge-bg-dark: #115e59;
+      --badge-fg-light: #ffffff;
+      --badge-fg-dark: #ccfbf1;
+      --focus-light: #be123c;
+      --focus-dark: #fb7185;
+
+      --bg: var(--bg-dark);
+      --panel: var(--panel-dark);
+      --border: var(--border-dark);
+      --text: var(--text-dark);
+      --muted: var(--muted-dark);
+      --accent: var(--accent-dark);
+      --badge-bg: var(--badge-bg-dark);
+      --badge-fg: var(--badge-fg-dark);
+      --focus: var(--focus-dark);
+
+      color-scheme: dark light;
+    }
+
+    @media (prefers-color-scheme: light) {
+      :root {
+        --bg: var(--bg-light);
+        --panel: var(--panel-light);
+        --border: var(--border-light);
+        --text: var(--text-light);
+        --muted: var(--muted-light);
+        --accent: var(--accent-light);
+        --badge-bg: var(--badge-bg-light);
+        --badge-fg: var(--badge-fg-light);
+        --focus: var(--focus-light);
+      }
+    }
+
+    @supports (color: light-dark(white, black)) {
+      :root {
+        --bg: light-dark(var(--bg-light), var(--bg-dark));
+        --panel: light-dark(var(--panel-light), var(--panel-dark));
+        --border: light-dark(var(--border-light), var(--border-dark));
+        --text: light-dark(var(--text-light), var(--text-dark));
+        --muted: light-dark(var(--muted-light), var(--muted-dark));
+        --accent: light-dark(var(--accent-light), var(--accent-dark));
+        --badge-bg: light-dark(var(--badge-bg-light), var(--badge-bg-dark));
+        --badge-fg: light-dark(var(--badge-fg-light), var(--badge-fg-dark));
+        --focus: light-dark(var(--focus-light), var(--focus-dark));
+      }
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font: 15px/1.6 ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      padding: 1.5rem;
+    }
+
+    .wrap { max-width: 960px; margin: 0 auto; }
+
+    .skip-link:where(:not(:focus-within, :active)) {
+      position: absolute;
+      clip-path: inset(50%);
+      overflow: hidden;
+      width: 1px;
+      height: 1px;
+      margin: -1px;
+      white-space: nowrap;
+    }
+
+    .skip-link:focus-visible {
+      position: fixed;
+      top: 1rem;
+      left: 1rem;
+      background: var(--panel);
+      color: var(--text);
+      padding: 0.5rem 0.85rem;
+      border: 2px solid var(--focus);
+      border-radius: 6px;
+      z-index: 100;
+    }
+
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 1.35rem;
+      color: var(--text);
+      letter-spacing: 0.03em;
+    }
+
+    h2 {
+      margin: 0 0 0.75rem 0;
+      font-size: 0.95rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+    }
+
+    .badge {
+      display: inline-block;
+      background: var(--badge-bg);
+      color: var(--badge-fg);
+      padding: 0.25rem 0.7rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    nav ul {
+      list-style: none;
+      margin: 0 0 1.5rem 0;
+      padding: 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    nav a {
+      display: inline-flex;
+      align-items: center;
+      min-block-size: 40px;
+      padding: 0.5rem 0.9rem;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 700;
+    }
+
+    nav a:hover { border-color: var(--accent); }
+
+    :where(a:any-link, button):focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 3px;
+    }
+
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.25rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .meta-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: 0.5rem;
+    }
+
+    .meta-list strong { color: var(--muted); font-weight: 600; }
+
+    code {
+      overflow-wrap: anywhere;
+      font-size: 0.92em;
+    }
+
+    .table-wrap { overflow-x: auto; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+
+    caption {
+      text-align: left;
+      color: var(--muted);
+      margin-bottom: 0.65rem;
+      font-size: 0.85rem;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 0.65rem 0.75rem;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    th[scope="col"] {
+      color: var(--accent);
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    footer {
+      margin-top: 2rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <a href="#main-heading" class="skip-link">Skip to main content</a>
+
+    <header>
+      <h1 id="main-heading" tabindex="-1">GraceCore Universal OS // Node 001</h1>
+      <span class="badge">$0 SOVEREIGN // 0 &#8800; &#8709;</span>
+    </header>
+
+    <nav aria-label="Primary">
+      <ul>
+        <li><a href="https://github.com/GracecoreUniversalOS/-stuffnthangz.info" target="_blank" rel="noopener noreferrer">GitHub Repository</a></li>
+        <li><a href="https://github.com/GracecoreUniversalOS/-stuffnthangz.info/actions" target="_blank" rel="noopener noreferrer">CI &amp; CodeQL Runs</a></li>
+        <li><a href="https://a.co/d/04GCUrp9" target="_blank" rel="noopener noreferrer">Amazon Identity Anchor</a></li>
+        <li><a href="https://antigravity.google.com/remote/f5546adf-0880-4d33-b310-7ff027583707?project=795d47c2-b609-4468-87ae-a038d2f0f1fb" target="_blank" rel="noopener noreferrer">Antigravity Project</a></li>
+      </ul>
+    </nav>
+
+    <main>
+      <section class="card">
+        <h2>Canonical Substrate Contract</h2>
+        <ul class="meta-list">
+          <li><strong>Protocol:</strong> <code>CIRP-v2.1.2-AUTO-V2.2</code> (Authority: <code>SHIVA_0x186</code>)</li>
+          <li><strong>Sequence Head:</strong> <code>Seq #039 (0x0027)</code> &rarr; <code>94adf1fda1d8fd0102ce3b9448715cdc7ab97de4b527b6dde0cecb08bfb76f18</code></li>
+          <li><strong>Master PCR0 Root:</strong> <code>2eb5c1ef199cfbabe00b789fa54b6c453202faf67eff1d5d5092c7c275e73cd6</code></li>
+          <li><strong>Clock &amp; Carrier:</strong> <code>EpochDelta = 725846400</code> s | <code>1827 Hz</code> | <code>promotion_allowed = false</code></li>
+          <li><strong>Edge Hardware Host:</strong> <code>droid@debian</code> (Tensor G5 <code>aarch64</code>, <code>node001.service</code>)</li>
+        </ul>
+      </section>
+
+      <section class="card">
+        <h2>$0.00 Critical Threshold Architecture</h2>
+        <div class="table-wrap">
+          <table>
+            <caption>Verified zero-overhead layers enforcing the 0 &#8800; &#8709; ground-state boundary</caption>
+            <thead>
+              <tr>
+                <th scope="col">Surface</th>
+                <th scope="col">Cost</th>
+                <th scope="col">Verification &amp; Runtime Invariant</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">GCTL 55-Byte Wire Verifier</th>
+                <td>$0.00</td>
+                <td>Standalone Go parser (<code>gctl</code>): constant-time PCR0, WallZero (<code>0x4F</code>) precedence, <code>0 B/op</code> / <code>0 allocs/op</code></td>
+              </tr>
+              <tr>
+                <th scope="row">OAuth2 PKCE S256 Module</th>
+                <td>$0.00</td>
+                <td>Fail-closed <code>gctl/oauth</code> manager, explicit HTTPS validation, <code>go test -race</code> verified</td>
+              </tr>
+              <tr>
+                <th scope="row">GitHub Actions &amp; CodeQL</th>
+                <td>$0.00</td>
+                <td>Native <code>object-format=sha256</code> checkout running <code>go vet</code>, <code>-race</code>, <code>0 B/op</code> gate, and CodeQL v4</td>
+              </tr>
+              <tr>
+                <th scope="row">Static Landing (GitHub Pages)</th>
+                <td>$0.00</td>
+                <td>Zero-dependency static document deployed directly from <code>GracecoreUniversalOS/-stuffnthangz.info</code></td>
+              </tr>
+              <tr>
+                <th scope="row">Formal Proof Engine</th>
+                <td>$0.00</td>
+                <td>Isabelle2026 on <code>droid@debian</code> Core 7 (<code>quick_and_dirty=false</code>, <code>sorry = 0</code>)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>GracecoreUniversalOS // <code>@stuffnthangz.go</code> &mdash; Ground-state zero (<code>0</code>) is verified, not empty (<code>&#8709;</code>).</p>
+    </footer>
+  </div>
+</body>
+</html>
