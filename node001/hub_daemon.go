@@ -51,7 +51,7 @@ func getTelemetry() Telemetry {
 		Arch:             runtime.GOOS + "/" + runtime.GOARCH,
 		UptimeSec:        int64(time.Since(startTime).Seconds()),
 		PrevSeq:          "0x0026",
-		PrevHead:         "7c1f81ab958a330fa16d46d7c3f5781213a34f07d89cccb7db16e9d623e0d926",
+		PrevHead:         "7b13f513958a330fa16d46d7c3f5781213a34f07d89cccb7db16e9d623e0d926",
 		CurrSeq:          "0x0027",
 		CurrHead:         "94adf1fda1d8fd0102ce3b9448715cdc7ab97de4b527b6dde0cecb08bfb76f18",
 		PCR0:             "2eb5c1ef199cfbabe00b789fa54b6c453202faf67eff1d5d5092c7c275e73cd6",
