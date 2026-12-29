@@ -70,6 +70,7 @@ func handleContext(w http.ResponseWriter, r *http.Request) {
 			{Path: "/api/handoff", Method: "GET", ContentType: "text/plain", Description: "Copy-ready cross-model Markdown handoff packet (telemetry + manifests + logs)"},
 			{Path: "/api/telemetry", Method: "GET", ContentType: "application/json", Description: "Live chain tip, PCR0, proof debt, OAuth2 status, and uptime metrics"},
 			{Path: "/api/telemetry/grafana", Method: "GET", ContentType: "application/json", Description: "Grafana Cloud OTLP / Prometheus telemetry bridge status"},
+			{Path: "/api/aws/health", Method: "GET/POST", ContentType: "application/json", Description: "Env-redacted AWS spoke account health dashboard and Bedrock model count ingress"},
 			{Path: "/api/aws/agent-toolkit", Method: "GET", ContentType: "application/json", Description: "AWS Agent Toolkit (Bedrock/S3/CloudWatch) integration status"},
 			{Path: "/api/amazon", Method: "GET", ContentType: "application/json", Description: "Amazon profile anchor and verified review matrix"},
 			{Path: "/api/enterprise/billing", Method: "GET/POST", ContentType: "application/json", Description: "Arbitrary-precision big.Int WAD hash-chained enterprise billing ledger"},
