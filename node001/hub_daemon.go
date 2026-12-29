@@ -236,6 +236,8 @@ func main() {
 	http.HandleFunc("/api/gctl/verify", handleGCTLVerify)
 	http.HandleFunc("/api/handoff", handleHandoff)
 	http.HandleFunc("/api/aws/health", handleAWSHealthIngress)
+	http.HandleFunc("/api/enterprise/roles", handleEnterpriseRoles)
+	http.HandleFunc("/api/enterprise/catalogue", handleEnterpriseCatalogue)
 	http.HandleFunc("/api/enterprise/billing", handleEnterpriseBilling)
 	http.HandleFunc("/api/context", handleContext)
 	http.HandleFunc("/api/logs", handleLogs)

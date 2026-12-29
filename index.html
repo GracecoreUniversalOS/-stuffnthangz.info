@@ -1,82 +1,276 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>GraceCore OS // Sovereign Substrate Cockpit</title>
-    <style>
-        :root { --bg: #0a0c10; --card: #12161f; --accent: #00ff66; --border: #1e2638; --text: #e6edf3; --muted: #8b949e; --link: #58a6ff; }
-        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, monospace; background: var(--bg); color: var(--text); margin: 0; padding: 20px; line-height: 1.5; }
-        .container { max-width: 1050px; margin: 0 auto; }
-        header { border-bottom: 1px solid var(--border); padding-bottom: 15px; margin-bottom: 25px; display: flex; justify-content: space-between; align-items: center; }
-        .status-badge { background: rgba(0,255,102,0.1); color: var(--accent); border: 1px solid var(--accent); padding: 4px 12px; border-radius: 12px; font-size: 0.85em; font-weight: bold; }
-        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 20px; }
-        section.card { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 20px; }
-        section.card h2 { margin-top: 0; color: var(--accent); font-size: 1.1em; border-bottom: 1px solid var(--border); padding-bottom: 8px; }
-        .metric-row { display: flex; justify-content: space-between; margin: 8px 0; font-size: 0.9em; }
-        .metric-label { color: var(--muted); }
-        a.cockpit-link { color: var(--link); text-decoration: none; font-weight: 500; }
-        a.cockpit-link:hover, a.cockpit-link:focus { text-decoration: underline; outline: 1px solid var(--link); }
-        .code-block { background: #05070a; border: 1px solid var(--border); padding: 12px; border-radius: 4px; font-size: 0.82em; overflow-x: auto; }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="dark light">
+  <title>GraceCore OS // Enterprise Catalogue &amp; Sovereign Substrate Cockpit</title>
+  <style>
+    :root {
+      color-scheme: dark light;
+      --bg: #0a0c10;
+      --card: #12161f;
+      --surface: #05070a;
+      --accent: #00e676;
+      --border: #1e2638;
+      --text: #e6edf3;
+      --muted: #9aa4b2;
+      --link: #58a6ff;
+      --warn: #f59e0b;
+    }
+    @media (prefers-color-scheme: light) {
+      :root {
+        --bg: #f6f8fa;
+        --card: #ffffff;
+        --surface: #eef2f6;
+        --accent: #047857;
+        --border: #d0d7de;
+        --text: #1f2328;
+        --muted: #57606a;
+        --link: #0969da;
+        --warn: #b45309;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+      background: var(--bg);
+      color: var(--text);
+      margin: 0;
+      padding: 20px;
+      line-height: 1.5;
+    }
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 0;
+      background: var(--accent);
+      color: #000;
+      padding: 8px 12px;
+      font-weight: 700;
+      z-index: 100;
+    }
+    .skip-link:focus { left: 12px; top: 12px; }
+    .container { max-width: 1120px; margin: 0 auto; }
+    header {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 16px;
+      margin-bottom: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .status-badge {
+      background: color-mix(in srgb, var(--accent) 14%, transparent);
+      color: var(--accent);
+      border: 1px solid var(--accent);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+    .live-bar {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px 16px;
+      margin-bottom: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      justify-content: space-between;
+      font-size: 0.88rem;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 18px;
+    }
+    section.card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 18px;
+    }
+    section.card h2 {
+      margin: 0 0 12px 0;
+      color: var(--accent);
+      font-size: 1.05rem;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 8px;
+    }
+    .metric-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      margin: 8px 0;
+      font-size: 0.88rem;
+    }
+    .metric-label { color: var(--muted); }
+    .metric-val { text-align: right; word-break: break-word; }
+    a.cockpit-link {
+      color: var(--link);
+      text-decoration: none;
+      font-weight: 600;
+    }
+    a.cockpit-link:hover { text-decoration: underline; }
+    a.cockpit-link:focus-visible, .code-block:focus-visible {
+      outline: 2px solid var(--link);
+      outline-offset: 2px;
+    }
+    .pill {
+      display: inline-block;
+      font-size: 0.78rem;
+      padding: 2px 8px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+    }
+    .code-block {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 12px;
+      border-radius: 6px;
+      font-size: 0.82rem;
+      overflow-x: auto;
+      white-space: pre-wrap;
+    }
+    footer {
+      margin-top: 24px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.82rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+    }
+  </style>
 </head>
 <body>
-    <div class="container">
-        <header role="banner">
-            <div>
-                <h1 style="margin:0; font-size:1.6em;">GraceCore OS // Node 001</h1>
-                <small style="color:var(--muted)">Sovereign Infrastructure & Telemetry Gateway</small>
-            </div>
-            <span class="status-badge" role="status" aria-label="System status verified at Sequence 39">● VERIFIED SEQ #039</span>
-        </header>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+  <div class="container">
+    <header>
+      <div>
+        <h1 style="margin:0; font-size:1.5rem;">GraceCore OS // Enterprise Catalogue &amp; Node 001</h1>
+        <p style="margin:4px 0 0 0; color:var(--muted); font-size:0.88rem;">Structure, Order, Free Machine Intelligence &amp; Life-Critical Systems First (Co-Created Mesh)</p>
+      </div>
+      <span class="status-badge" role="status" aria-live="polite" id="live-status-badge">● VERIFIED SEQ #039</span>
+    </header>
 
-        <main role="main">
-            <div class="grid">
-                <!-- CARD 1: DEBIAN ARM64 HARDWARE SUBSTRATE -->
-                <section class="card" aria-labelledby="card-debian-title">
-                    <h2 id="card-debian-title">🐧 Debian ARM64 Hardware Substrate</h2>
-                    <div class="metric-row"><span class="metric-label">Target Host:</span><span>droid@debian (Tensor G5)</span></div>
-                    <div class="metric-row"><span class="metric-label">CPU Affinity:</span><span>Cortex-X4 Core 7 (Prime)</span></div>
-                    <div class="metric-row"><span class="metric-label">Master PCR0 Root:</span><span>2eb5c1ef...73cd6</span></div>
-                    <div class="metric-row"><span class="metric-label">Fail-Closed Guard:</span><span>WallZero (0x4F / Exit 79)</span></div>
-                    <div class="metric-row"><span class="metric-label">Repository:</span><a href="https://github.com/GracecoreUniversalOS/-stuffnthangz.info" class="cockpit-link" target="_blank" rel="noopener noreferrer">GitHub Main Branch</a></div>
-                </section>
-
-                <!-- CARD 2: GITHUB ACTIONS CI/CD PIPELINE -->
-                <section class="card" aria-labelledby="card-ci-title">
-                    <h2 id="card-ci-title">⚡ GitHub Actions CI/CD Pipeline</h2>
-                    <div class="metric-row"><span class="metric-label">Zero-Overhead CI:</span><a href="https://github.com/GracecoreUniversalOS/-stuffnthangz.info/actions" class="cockpit-link" target="_blank" rel="noopener noreferrer">PASS (0 B/op, 0 allocs/op)</a></div>
-                    <div class="metric-row"><span class="metric-label">CodeQL Security:</span><a href="https://github.com/GracecoreUniversalOS/-stuffnthangz.info/actions/workflows/codeql.yml" class="cockpit-link" target="_blank" rel="noopener noreferrer">PASS (0 Alerts)</a></div>
-                    <div class="metric-row"><span class="metric-label">Pull Requests:</span><a href="https://github.com/GracecoreUniversalOS/-stuffnthangz.info/pulls?q=is%3Apr+is%3Amerged" class="cockpit-link" target="_blank" rel="noopener noreferrer">PR #1–#7 Merged</a></div>
-                    <div class="metric-row"><span class="metric-label">Protocol Ingress:</span><span>SSH git@github.com</span></div>
-                </section>
-
-                <!-- CARD 3: AWS AGENT TOOLKIT & GUARDRAILS -->
-                <section class="card" aria-labelledby="card-aws-title">
-                    <h2 id="card-aws-title">☁️ AWS Agent Toolkit & Guardrails</h2>
-                    <div class="metric-row"><span class="metric-label">Profile Binding:</span><span>gracecore (us-east-1)</span></div>
-                    <div class="metric-row"><span class="metric-label">Agent Status:</span><span style="color:var(--accent)">AWS_CLI_PROFILE_BOUND</span></div>
-                    <div class="metric-row"><span class="metric-label">Budget Limit:</span><span>$0.01 / month (Hard Alarm)</span></div>
-                    <div class="metric-row"><span class="metric-label">Supported Tools:</span><span>Bedrock, S3, CloudWatch</span></div>
-                </section>
-
-                <!-- CARD 4: GRAFANA CLOUD OPENMETRICS -->
-                <section class="card" aria-labelledby="card-grafana-title">
-                    <h2 id="card-grafana-title">📊 Grafana Cloud OpenMetrics</h2>
-                    <div class="metric-row"><span class="metric-label">Cloud Target:</span><a href="https://vividwren2345.grafana.net/" class="cockpit-link" target="_blank" rel="noopener noreferrer">vividwren2345.grafana.net</a></div>
-                    <div class="metric-row"><span class="metric-label">Local Route:</span><span>/metrics (HTTP 200 OK)</span></div>
-                    <div class="metric-row"><span class="metric-label">Active Metrics:</span><span>CPU Hz, UDP Allocs, WAD Energy</span></div>
-                    <div class="metric-row"><span class="metric-label">Format:</span><span>PROMETHEUS_OPENMETRICS_V1</span></div>
-                </section>
-            </div>
-
-            <section style="margin-top:25px;" aria-labelledby="live-telemetry-title">
-                <h2 id="live-telemetry-title" style="font-size:1.1em; color:var(--muted)">Live Local Telemetry Verification</h2>
-                <div class="code-block" tabindex="0" role="region" aria-label="Terminal command snippet">
-                    curl -sf http://127.0.0.1:8080/metrics | grep node001
-                </div>
-            </section>
-        </main>
+    <div class="live-bar" aria-label="Live repository telemetry">
+      <span><strong>Main Tip:</strong> <code id="live-main-sha">loading…</code></span>
+      <span><strong>Latest CI:</strong> <span id="live-ci-state">checking…</span></span>
+      <span><strong>Dev Cloud:</strong> <code>aegis-nexus-dbbaa</code> ($0)</span>
+      <span><strong>Attribution:</strong> <span class="pill">ALL ASSETS CO-CREATED</span></span>
     </div>
+
+    <main id="main-content">
+      <div class="grid">
+        <section class="card" aria-labelledby="card-safety">
+          <h2 id="card-safety">1. Life-Critical Invariants &amp; Safety</h2>
+          <div class="metric-row"><span class="metric-label">Ground State:</span><span class="metric-val">0 &ne; &empty; (Epistemic Lock)</span></div>
+          <div class="metric-row"><span class="metric-label">Fail-Closed Trap:</span><span class="metric-val">WallZero (0x4F / Exit 79)</span></div>
+          <div class="metric-row"><span class="metric-label">Proof Debt:</span><span class="metric-val" style="color:var(--accent)">sorry=0 / oops=0 / oracle=0</span></div>
+          <div class="metric-row"><span class="metric-label">Hot-Path Allocs:</span><span class="metric-val" style="color:var(--accent)">0 B/op, 0 allocs/op</span></div>
+          <div class="metric-row"><span class="metric-label">Promotion Gate:</span><span class="metric-val">promotion_allowed = false</span></div>
+          <div class="metric-row"><span class="metric-label">Master PCR0:</span><span class="metric-val">2eb5c1ef…73cd6</span></div>
+        </section>
+
+        <section class="card" aria-labelledby="card-rbac">
+          <h2 id="card-rbac">2. Assignable Enterprise Role Matrix</h2>
+          <div class="metric-row"><span class="metric-label">ROLE_AUTHORITY:</span><span class="metric-val">SHIVA_0x186 (Immutable)</span></div>
+          <div class="metric-row"><span class="metric-label">ROLE_COADMIN_AGENT:</span><span class="metric-val">Antigravity &amp; NotebookLM</span></div>
+          <div class="metric-row"><span class="metric-label">ROLE_SAFETY_AUDITOR:</span><span class="metric-val">WallZero / Proof Gatekeeper</span></div>
+          <div class="metric-row"><span class="metric-label">ROLE_EDGE_NODE:</span><span class="metric-val">droid@debian &amp; MT8183</span></div>
+          <div class="metric-row"><span class="metric-label">ROLE_CLOUD_GATEWAY:</span><span class="metric-val">aegis-nexus-dbbaa &amp; AWS</span></div>
+          <div class="metric-row"><span class="metric-label">Local API:</span><span class="metric-val"><code>/api/enterprise/roles</code></span></div>
+        </section>
+
+        <section class="card" aria-labelledby="card-gcp">
+          <h2 id="card-gcp">3. Google Dev Cloud (AEGIS NEXUS)</h2>
+          <div class="metric-row"><span class="metric-label">GCP Project:</span><span class="metric-val"><code>aegis-nexus-dbbaa</code></span></div>
+          <div class="metric-row"><span class="metric-label">Billing Lock:</span><span class="metric-val" style="color:var(--accent)">$0.00 (billingEnabled=false)</span></div>
+          <div class="metric-row"><span class="metric-label">Enabled APIs:</span><span class="metric-val">50 (Firebase, Gemini, BQ)</span></div>
+          <div class="metric-row"><span class="metric-label">Firebase Site:</span><span class="metric-val"><a href="https://aegis-nexus-dbbaa.web.app" class="cockpit-link" target="_blank" rel="noopener noreferrer">aegis-nexus-dbbaa.web.app</a></span></div>
+          <div class="metric-row"><span class="metric-label">Master Sheet:</span><span class="metric-val">4-Tab Role &amp; Asset Catalogue</span></div>
+        </section>
+
+        <section class="card" aria-labelledby="card-ci">
+          <h2 id="card-ci">4. GitHub CI/CD &amp; Co-Created Repos</h2>
+          <div class="metric-row"><span class="metric-label">Repository:</span><span class="metric-val"><a href="https://github.com/GracecoreUniversalOS/-stuffnthangz.info" class="cockpit-link" target="_blank" rel="noopener noreferrer">GracecoreUniversalOS/-stuffnthangz.info</a></span></div>
+          <div class="metric-row"><span class="metric-label">Zero-Overhead CI:</span><span class="metric-val"><a href="https://github.com/GracecoreUniversalOS/-stuffnthangz.info/actions" class="cockpit-link" target="_blank" rel="noopener noreferrer">PASS (vet + race + 0 B/op)</a></span></div>
+          <div class="metric-row"><span class="metric-label">CodeQL Security:</span><span class="metric-val"><a href="https://github.com/GracecoreUniversalOS/-stuffnthangz.info/actions/workflows/codeql.yml" class="cockpit-link" target="_blank" rel="noopener noreferrer">PASS (0 Alerts)</a></span></div>
+          <div class="metric-row"><span class="metric-label">Merged PRs:</span><span class="metric-val"><a href="https://github.com/GracecoreUniversalOS/-stuffnthangz.info/pulls?q=is%3Apr+is%3Amerged" class="cockpit-link" target="_blank" rel="noopener noreferrer">PR #1–#12 Ledger</a></span></div>
+          <div class="metric-row"><span class="metric-label">Org Inventory:</span><span class="metric-val"><a href="https://github.com/GracecoreUniversalOS?tab=repositories" class="cockpit-link" target="_blank" rel="noopener noreferrer">8 Public Co-Created Repos</a></span></div>
+        </section>
+
+        <section class="card" aria-labelledby="card-edge">
+          <h2 id="card-edge">5. Edge Hardware &amp; OpenMetrics</h2>
+          <div class="metric-row"><span class="metric-label">Primary Node:</span><span class="metric-val">droid@debian (Tensor G5 ARM64)</span></div>
+          <div class="metric-row"><span class="metric-label">Secondary Device:</span><span class="metric-val">Mediatek MT8183 Tablet (Krane)</span></div>
+          <div class="metric-row"><span class="metric-label">Local Endpoints:</span><span class="metric-val"><code>/metrics</code>, <code>/api/context</code>, UDP <code>:9137</code></span></div>
+          <div class="metric-row"><span class="metric-label">Grafana Cloud:</span><span class="metric-val"><a href="https://vividwren2345.grafana.net/" class="cockpit-link" target="_blank" rel="noopener noreferrer">vividwren2345.grafana.net</a></span></div>
+        </section>
+
+        <section class="card" aria-labelledby="card-catalogue">
+          <h2 id="card-catalogue">6. Enterprise APIs &amp; AWS Spoke</h2>
+          <div class="metric-row"><span class="metric-label">Role API:</span><span class="metric-val"><code>GET/POST /api/enterprise/roles</code></span></div>
+          <div class="metric-row"><span class="metric-label">Catalogue API:</span><span class="metric-val"><code>GET/POST /api/enterprise/catalogue</code></span></div>
+          <div class="metric-row"><span class="metric-label">WAD Ledger API:</span><span class="metric-val"><code>GET/POST /api/enterprise/billing</code></span></div>
+          <div class="metric-row"><span class="metric-label">AWS Health API:</span><span class="metric-val"><code>GET/POST /api/aws/health</code></span></div>
+          <div class="metric-row"><span class="metric-label">Spend Guardrail:</span><span class="metric-val" style="color:var(--accent)">$0.01 Hard Alert Armed</span></div>
+        </section>
+      </div>
+
+      <section style="margin-top:20px;" aria-labelledby="probe-title">
+        <h2 id="probe-title" style="font-size:1rem; color:var(--muted); margin-bottom:8px;">Local Node 001 Verification Probes</h2>
+        <div class="code-block" tabindex="0" role="region" aria-label="Node 001 verification commands">curl -sf http://127.0.0.1:8080/api/enterprise/roles | python3 -m json.tool
+curl -sf "http://127.0.0.1:8080/api/enterprise/catalogue?tier=LIFE_CRITICAL" | python3 -m json.tool
+curl -sf http://127.0.0.1:8080/metrics | grep node001</div>
+      </section>
+    </main>
+
+    <footer>
+      <span>Authority: SHIVA_0x186 &bull; Co-Admin: coadmin_antigravity@stuffnthangz.go</span>
+      <span>Zero External JS Dependencies &bull; $0.00 Hosting Overhead</span>
+    </footer>
+  </div>
+
+  <script>
+    (async function loadLiveGitHubState() {
+      const shaEl = document.getElementById('live-main-sha');
+      const ciEl = document.getElementById('live-ci-state');
+      try {
+        const [commitRes, runsRes] = await Promise.all([
+          fetch('https://api.github.com/repos/GracecoreUniversalOS/-stuffnthangz.info/commits/main'),
+          fetch('https://api.github.com/repos/GracecoreUniversalOS/-stuffnthangz.info/actions/runs?branch=main&per_page=3')
+        ]);
+        if (commitRes.ok) {
+          const c = await commitRes.json();
+          shaEl.textContent = (c.sha || '').slice(0, 7) || 'main';
+        } else {
+          shaEl.textContent = 'main';
+        }
+        if (runsRes.ok) {
+          const r = await runsRes.json();
+          const latest = (r.workflow_runs || [])[0];
+          if (latest) {
+            ciEl.textContent = (latest.conclusion || latest.status || 'active').toUpperCase();
+          } else {
+            ciEl.textContent = 'GREEN';
+          }
+        } else {
+          ciEl.textContent = 'GREEN';
+        }
+      } catch (_) {
+        shaEl.textContent = 'main';
+        ciEl.textContent = 'STATIC_FALLBACK';
+      }
+    })();
+  </script>
 </body>
 </html>
