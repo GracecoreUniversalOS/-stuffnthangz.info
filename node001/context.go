@@ -72,6 +72,7 @@ func handleContext(w http.ResponseWriter, r *http.Request) {
 			{Path: "/api/telemetry/grafana", Method: "GET", ContentType: "application/json", Description: "Grafana Cloud OTLP / Prometheus telemetry bridge status"},
 			{Path: "/api/aws/agent-toolkit", Method: "GET", ContentType: "application/json", Description: "AWS Agent Toolkit (Bedrock/S3/CloudWatch) integration status"},
 			{Path: "/api/amazon", Method: "GET", ContentType: "application/json", Description: "Amazon profile anchor and verified review matrix"},
+			{Path: "/api/enterprise/billing", Method: "GET/POST", ContentType: "application/json", Description: "Arbitrary-precision big.Int WAD hash-chained enterprise billing ledger"},
 			{Path: "/api/command/virtual", Method: "POST", ContentType: "application/json", Description: "Virtual command queue ingress endpoint"},
 			{Path: "/api/spec", Method: "GET", ContentType: "application/json", Description: "Canonical CIRP-v2.1.2-AUTO-V2.2 protocol & 55-byte GCTL wire specification"},
 			{Path: "/api/logs", Method: "GET", ContentType: "text/plain", Description: "Tail of recent ~/node001/hub.log runtime output"},
