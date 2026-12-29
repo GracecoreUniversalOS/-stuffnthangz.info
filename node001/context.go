@@ -73,6 +73,8 @@ func handleContext(w http.ResponseWriter, r *http.Request) {
 			{Path: "/api/aws/health", Method: "GET/POST", ContentType: "application/json", Description: "Env-redacted AWS spoke account health dashboard and Bedrock model count ingress"},
 			{Path: "/api/aws/agent-toolkit", Method: "GET", ContentType: "application/json", Description: "AWS Agent Toolkit (Bedrock/S3/CloudWatch) integration status"},
 			{Path: "/api/amazon", Method: "GET", ContentType: "application/json", Description: "Amazon profile anchor and verified review matrix"},
+			{Path: "/api/enterprise/roles", Method: "GET/POST", ContentType: "application/json", Description: "Fail-closed RBAC role directory and assignable principal roles"},
+			{Path: "/api/enterprise/catalogue", Method: "GET/POST", ContentType: "application/json", Description: "Filterable Co-Created Asset Catalogue across GitHub, aegis-nexus-dbbaa Dev Cloud, Drive, and Edge nodes"},
 			{Path: "/api/enterprise/billing", Method: "GET/POST", ContentType: "application/json", Description: "Arbitrary-precision big.Int WAD hash-chained enterprise billing ledger"},
 			{Path: "/api/command/virtual", Method: "POST", ContentType: "application/json", Description: "Virtual command queue ingress endpoint"},
 			{Path: "/api/spec", Method: "GET", ContentType: "application/json", Description: "Canonical CIRP-v2.1.2-AUTO-V2.2 protocol & 55-byte GCTL wire specification"},
