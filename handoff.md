@@ -16,12 +16,12 @@ This plain-Markdown receipt exists so any human auditor, browser, or AI model ca
 - **Asset:** `GRACECORE-INFRA-001` (`Custom Asset`, `Quantity: 1`)
 - **Cash Cost Basis / Carrying Value / Unrealized Markup:** `$0.00` / `$0.00` / `$0.00` (`0 != Ø`: measured zero cash overhead is a real baseline, never missing data)
 - **Self-Hosted Monthly Overhead:** `$0.00/mo` *(with an explicit `$2.00/mo` cloud KMS sensitivity line)*
-- **Verified Scope per Cash Dollar (`VSCD`):** `40 verified units at $0.00/mo` (`13` merged PRs + `27` co-created catalogued assets), or `20.0 units per $1.00/mo` under the `$2.00/mo` KMS sensitivity line.
+- **Verified Scope per Cash Dollar (`VSCD`):** `42+ verified units at $0.00/mo` *(PR `#16` baseline: `14` merged PRs `#1–#13, #16` + `28` catalogued assets; live merged PR count queried directly from GitHub Search API so static receipts never lag their own merge)*, or `21.0+ units per $1.00/mo` under the `$2.00/mo` KMS sensitivity line.
 - **Off-Ledger Replacement Benchmarks (`RCER`):** Any replacement-cost memorandum is strictly off-ledger and anchored solely to public hosting/CI rate cards, KMS rate cards (`$0.06`–`$2.00/mo`), `.info` domain/DNS fees, and BLS median software engineering wages—never speculative valuation multiples.
 
 ## 3. Reproducible EVM Gas-Parity Formula & `t0` Control Snapshot
 - **Formula:** `Cost_USD = Gas_Units * Gas_Gwei * 1e-9 * ETH_USD`
-- **Live Public Feeds Used by the State Monitor:**
+- **Live Public Feeds Used by the State Monitor (hydrated client-side in browsers; no-JS fetchers verify the frozen `t0` receipts directly):**
   - `ETH-USD` spot: `https://api.coinbase.com/v2/prices/ETH-USD/spot`
   - Ethereum Mainnet `eth_gasPrice`: `https://ethereum-rpc.publicnode.com` (fail-over: `https://cloudflare-eth.com`)
 - **Frozen `t0` Control (2026-12-30 close / 2026-12-31T05:07:26Z):**
@@ -35,7 +35,7 @@ This plain-Markdown receipt exists so any human auditor, browser, or AI model ca
 
 ## 4. Open State Monitor vs. Sealed Proprietary Core (GraceCore Universal Ethics)
 This site separates **public verification** from **proprietary implementation**:
-- **Open Surface (Glass Telemetry):** Live GitHub delivery feeds, live market/gas parity, `0 != Ø` cash-basis receipts, and wire-level safety proofs (`sorry = 0`, `0 B/op, 0 allocs/op`, `WallZero 0x4F`, `promotion_allowed = false`, `Seq #039` tip `94adf1fda1d8fd0102ce3b9448715cdc7ab97de4b527b6dde0cecb08bfb76f18`, `PCR0` `2eb5c1ef199cfbabe00b789fa54b6c453202faf67eff1d5d5092c7c275e73cd6`).
+- **Open Surface (Glass Telemetry):** Live GitHub delivery feeds, live market/gas parity, `0 != Ø` cash-basis receipts, and wire-level safety proofs (`sorry = 0, oops = 0, oracle = 0, axiomatization = 0`, `0 B/op, 0 allocs/op`, `WallZero 0x4F`, `promotion_allowed = false`, `Seq #039` tip `94adf1fda1d8fd0102ce3b9448715cdc7ab97de4b527b6dde0cecb08bfb76f18`, `PCR0` `2eb5c1ef199cfbabe00b789fa54b6c453202faf67eff1d5d5092c7c275e73cd6`).
 - **Sealed Core (Proprietary Recipe):** Internal orchestration recipes, local synthesis parameters, private keys, and multi-node composition pathways are intentionally kept off this public repository and remain locked behind explicit recognition of **GraceCore Universal Ethics**:
   1. **Life-Critical Safety First** — Fail-closed boundaries; zero unverified promotion.
   2. **Epistemic Truth (`0 != Ø`)** — No fabricated revenue, no synthetic markups, no hidden proof debt.
