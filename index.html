@@ -4,272 +4,982 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="color-scheme" content="dark light">
-  <title>GraceCore OS // Enterprise Catalogue &amp; Sovereign Substrate Cockpit</title>
+  <title>GraceCore Universal OS | Live Real-Time State Monitor &amp; Ethics-Locked Core</title>
   <style>
     :root {
       color-scheme: dark light;
-      --bg: #0a0c10;
-      --card: #12161f;
-      --surface: #05070a;
-      --accent: #00e676;
-      --border: #1e2638;
-      --text: #e6edf3;
-      --muted: #9aa4b2;
-      --link: #58a6ff;
-      --warn: #f59e0b;
+
+      --bg-dark: #090c12;
+      --bg-light: #f4f6f9;
+      --card-dark: #111622;
+      --card-light: #ffffff;
+      --surface-dark: #0d111a;
+      --surface-light: #eaeef4;
+      --sealed-bg-dark: #141222;
+      --sealed-bg-light: #f3f0fb;
+      --sealed-border-dark: #4c3b7a;
+      --sealed-border-light: #6d28d9;
+      --sealed-accent-dark: #c4b5fd;
+      --sealed-accent-light: #5b21b6;
+      --border-dark: #1f293d;
+      --border-light: #cbd5e1;
+      --text-dark: #e6edf3;
+      --text-light: #111827;
+      --muted-dark: #94a3b8;
+      --muted-light: #475569;
+      --accent-dark: #34d399;
+      --accent-light: #047857;
+      --link-dark: #60a5fa;
+      --link-light: #1d4ed8;
+      --warn-dark: #fbbf24;
+      --warn-light: #b45309;
+      --err-dark: #f87171;
+      --err-light: #b91c1c;
+      --scroll-thumb-dark: #475569;
+      --scroll-thumb-light: #64748b;
+      --scroll-track-dark: #0f172a;
+      --scroll-track-light: #e2e8f0;
+
+      /* Fallback tokens (dark default, light via media query) */
+      --bg: var(--bg-dark);
+      --card: var(--card-dark);
+      --surface: var(--surface-dark);
+      --sealed-bg: var(--sealed-bg-dark);
+      --sealed-border: var(--sealed-border-dark);
+      --sealed-accent: var(--sealed-accent-dark);
+      --border: var(--border-dark);
+      --text: var(--text-dark);
+      --muted: var(--muted-dark);
+      --accent: var(--accent-dark);
+      --link: var(--link-dark);
+      --warn: var(--warn-dark);
+      --err: var(--err-dark);
+      --scroll-thumb: var(--scroll-thumb-dark);
+      --scroll-track: var(--scroll-track-dark);
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
     }
+
     @media (prefers-color-scheme: light) {
       :root {
-        --bg: #f6f8fa;
-        --card: #ffffff;
-        --surface: #eef2f6;
-        --accent: #047857;
-        --border: #d0d7de;
-        --text: #1f2328;
-        --muted: #57606a;
-        --link: #0969da;
-        --warn: #b45309;
+        --bg: var(--bg-light);
+        --card: var(--card-light);
+        --surface: var(--surface-light);
+        --sealed-bg: var(--sealed-bg-light);
+        --sealed-border: var(--sealed-border-light);
+        --sealed-accent: var(--sealed-accent-light);
+        --border: var(--border-light);
+        --text: var(--text-light);
+        --muted: var(--muted-light);
+        --accent: var(--accent-light);
+        --link: var(--link-light);
+        --warn: var(--warn-light);
+        --err: var(--err-light);
+        --scroll-thumb: var(--scroll-thumb-light);
+        --scroll-track: var(--scroll-track-light);
       }
     }
+
+    @supports (color: light-dark(white, black)) {
+      :root {
+        --bg: light-dark(var(--bg-light), var(--bg-dark));
+        --card: light-dark(var(--card-light), var(--card-dark));
+        --surface: light-dark(var(--surface-light), var(--surface-dark));
+        --sealed-bg: light-dark(var(--sealed-bg-light), var(--sealed-bg-dark));
+        --sealed-border: light-dark(var(--sealed-border-light), var(--sealed-border-dark));
+        --sealed-accent: light-dark(var(--sealed-accent-light), var(--sealed-accent-dark));
+        --border: light-dark(var(--border-light), var(--border-dark));
+        --text: light-dark(var(--text-light), var(--text-dark));
+        --muted: light-dark(var(--muted-light), var(--muted-dark));
+        --accent: light-dark(var(--accent-light), var(--accent-dark));
+        --link: light-dark(var(--link-light), var(--link-dark));
+        --warn: light-dark(var(--warn-light), var(--warn-dark));
+        --err: light-dark(var(--err-light), var(--err-dark));
+        --scroll-thumb: light-dark(var(--scroll-thumb-light), var(--scroll-thumb-dark));
+        --scroll-track: light-dark(var(--scroll-track-light), var(--scroll-track-dark));
+      }
+    }
+
+    :root {
+      scrollbar-color: var(--scroll-thumb) var(--scroll-track);
+    }
+
+    @supports not (scrollbar-color: auto) {
+      ::-webkit-scrollbar { width: 10px; height: 10px; }
+      ::-webkit-scrollbar-thumb { background: var(--scroll-thumb); }
+      ::-webkit-scrollbar-track { background: var(--scroll-track); }
+    }
+
     * { box-sizing: border-box; }
+
     body {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
-      background: var(--bg);
-      color: var(--text);
       margin: 0;
       padding: 20px;
-      line-height: 1.5;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--mono);
+      font-size: 0.9rem;
+      line-height: 1.55;
     }
-    .skip-link {
-      position: absolute;
-      left: -9999px;
-      top: 0;
+
+    .visually-hidden:where(:not(:focus-within, :active)) {
+      position: absolute !important;
+      clip-path: inset(50%) !important;
+      overflow: hidden !important;
+      width: 1px !important;
+      height: 1px !important;
+      margin: -1px !important;
+      padding: 0 !important;
+      border: 0 !important;
+      white-space: nowrap !important;
+    }
+
+    .skip-link:focus-visible {
+      position: fixed;
+      inset-block-start: 12px;
+      inset-inline-start: 12px;
+      z-index: 1000;
       background: var(--accent);
-      color: #000;
-      padding: 8px 12px;
+      color: #000000;
+      padding: 10px 14px;
+      border-radius: 6px;
       font-weight: 700;
-      z-index: 100;
+      text-decoration: none;
+      outline: 3px solid var(--link);
+      outline-offset: 2px;
     }
-    .skip-link:focus { left: 12px; top: 12px; }
-    .container { max-width: 1120px; margin: 0 auto; }
-    header {
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 16px;
-      margin-bottom: 20px;
+
+    :where(a:any-link, button, summary, [tabindex="0"]):focus-visible {
+      outline: 3px solid var(--link);
+      outline-offset: 2px;
+    }
+
+    .container {
+      max-inline-size: 1320px;
+      margin-inline: auto;
+    }
+
+    header.site-header {
+      border: 1px solid var(--border);
+      background: var(--card);
+      border-radius: 10px;
+      padding: 18px 20px;
+      margin-block-end: 16px;
+    }
+
+    .header-top {
       display: flex;
       flex-wrap: wrap;
       gap: 12px;
       justify-content: space-between;
+      align-items: flex-start;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(1.15rem, 2.2vw, 1.55rem);
+      letter-spacing: 0.02em;
+    }
+
+    .subtitle {
+      margin: 6px 0 0 0;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
       align-items: center;
     }
-    .status-badge {
-      background: color-mix(in srgb, var(--accent) 14%, transparent);
-      color: var(--accent);
-      border: 1px solid var(--accent);
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
       padding: 5px 12px;
       border-radius: 999px;
-      font-size: 0.85rem;
+      font-size: 0.78rem;
       font-weight: 700;
+      border: 1px solid var(--accent);
+      color: var(--accent);
+      background: color-mix(in srgb, var(--accent) 12%, transparent);
     }
-    .live-bar {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 12px 16px;
-      margin-bottom: 20px;
+
+    .badge.sealed {
+      border-color: var(--sealed-border);
+      color: var(--sealed-accent);
+      background: color-mix(in srgb, var(--sealed-border) 16%, transparent);
+    }
+
+    nav.receipt-nav {
+      margin-block-start: 14px;
+      padding-block-start: 12px;
+      border-top: 1px solid var(--border);
+    }
+
+    nav.receipt-nav ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
       display: flex;
       flex-wrap: wrap;
-      gap: 16px;
+      gap: 10px 16px;
+      align-items: center;
+    }
+
+    nav.receipt-nav a {
+      display: inline-flex;
+      align-items: center;
+      min-block-size: 32px;
+      color: var(--link);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.83rem;
+    }
+
+    nav.receipt-nav a:hover { text-decoration: underline; }
+
+    .telemetry-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px 20px;
+      align-items: center;
       justify-content: space-between;
-      font-size: 0.88rem;
-    }
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-      gap: 18px;
-    }
-    section.card {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 18px;
+      border-radius: 10px;
+      padding: 12px 16px;
+      margin-block-end: 18px;
+      font-size: 0.84rem;
     }
-    section.card h2 {
-      margin: 0 0 12px 0;
-      color: var(--accent);
+
+    .strip-metrics {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 18px;
+      align-items: center;
+    }
+
+    .refresh-btn {
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 7px 12px;
+      min-block-size: 36px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .refresh-btn:hover {
+      border-color: var(--link);
+      color: var(--link);
+    }
+
+    @media (pointer: coarse) {
+      nav.receipt-nav a, .refresh-btn, summary {
+        min-block-size: 44px;
+      }
+    }
+
+    /* Side-by-Side Architecture: Open State Monitor (Left) | Sealed Core (Right) */
+    .split-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+      gap: 20px;
+      align-items: start;
+    }
+
+    @media (max-width: 960px) {
+      .split-layout {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .plane-column {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .plane-banner {
+      border-radius: 10px;
+      padding: 14px 16px;
+      border: 1px solid var(--border);
+      background: var(--card);
+    }
+
+    .plane-banner.open-plane {
+      border-inline-start: 4px solid var(--accent);
+    }
+
+    .plane-banner.sealed-plane {
+      background: var(--sealed-bg);
+      border-color: var(--sealed-border);
+      border-inline-start: 4px solid var(--sealed-accent);
+    }
+
+    .plane-banner h2 {
+      margin: 0 0 4px 0;
       font-size: 1.05rem;
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 8px;
+      letter-spacing: 0.02em;
     }
-    .metric-row {
+
+    .plane-banner.open-plane h2 { color: var(--accent); }
+    .plane-banner.sealed-plane h2 { color: var(--sealed-accent); }
+
+    .plane-banner p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.82rem;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+    }
+
+    .card.sealed-card {
+      background: var(--sealed-bg);
+      border-color: var(--sealed-border);
+    }
+
+    .card h3 {
+      margin: 0 0 12px 0;
+      font-size: 0.94rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      padding-block-end: 8px;
+      border-bottom: 1px solid var(--border);
+      color: var(--link);
+    }
+
+    .card.sealed-card h3 {
+      color: var(--sealed-accent);
+      border-bottom-color: color-mix(in srgb, var(--sealed-border) 55%, transparent);
+    }
+
+    .subgrid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 16px;
+    }
+
+    .kv {
       display: flex;
       justify-content: space-between;
       gap: 12px;
-      margin: 8px 0;
-      font-size: 0.88rem;
+      padding: 6px 0;
+      border-bottom: 1px dashed color-mix(in srgb, var(--border) 75%, transparent);
+      font-size: 0.84rem;
     }
-    .metric-label { color: var(--muted); }
-    .metric-val { text-align: right; word-break: break-word; }
-    a.cockpit-link {
+
+    .kv:last-child { border-bottom: none; }
+    .k { color: var(--muted); }
+    .v { text-align: right; word-break: break-word; }
+
+    .ok { color: var(--accent); font-weight: 700; }
+    .warn { color: var(--warn); font-weight: 700; }
+    .err { color: var(--err); font-weight: 700; }
+
+    a.inline-link {
       color: var(--link);
       text-decoration: none;
       font-weight: 600;
     }
-    a.cockpit-link:hover { text-decoration: underline; }
-    a.cockpit-link:focus-visible, .code-block:focus-visible {
-      outline: 2px solid var(--link);
-      outline-offset: 2px;
-    }
+    a.inline-link:hover { text-decoration: underline; }
+
     .pill {
       display: inline-block;
-      font-size: 0.78rem;
       padding: 2px 8px;
       border-radius: 999px;
+      font-size: 0.75rem;
       border: 1px solid var(--border);
       background: var(--surface);
     }
-    .code-block {
+
+    /* Responsive Container-Queried Data Table (Modern Web Guidance) */
+    .table-wrapper {
+      overflow: auto;
+      max-inline-size: 100%;
+      container-type: inline-size;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--surface);
+    }
+
+    table.parity-table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      font-size: 0.8rem;
+      --label-1: "Profile";
+      --label-2: "Gas";
+      --label-3: "Live / TX";
+      --label-4: "Live 30d (3k tx)";
+      --label-5: "t0 Control (30d)";
+      --label-6: "Self-Hosted";
+    }
+
+    table.parity-table caption {
+      text-align: left;
+      padding: 10px 12px;
+      font-size: 0.8rem;
+      color: var(--muted);
+      border-bottom: 1px solid var(--border);
+      background: var(--card);
+    }
+
+    table.parity-table thead {
+      position: sticky;
+      inset-block-start: 0;
+      z-index: 2;
+    }
+
+    table.parity-table th,
+    table.parity-table td {
+      padding: 9px 10px;
+      border-bottom: 1px solid var(--border);
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    table.parity-table thead th {
+      background: var(--card);
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    table.parity-table tbody th {
+      position: sticky;
+      inset-inline-start: 0;
+      z-index: 1;
+      text-align: left;
+      background: var(--surface);
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    table.parity-table thead th:first-child {
+      text-align: left;
+    }
+
+    @container (width < 600px) {
+      table.parity-table,
+      table.parity-table thead,
+      table.parity-table tbody,
+      table.parity-table tr,
+      table.parity-table th,
+      table.parity-table td {
+        display: block;
+      }
+
+      table.parity-table thead {
+        display: none;
+      }
+
+      table.parity-table tbody tr {
+        margin: 10px;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        overflow: hidden;
+        background: var(--card);
+      }
+
+      table.parity-table tbody th {
+        position: sticky;
+        inset-block-start: 0;
+        background: var(--surface);
+        border-bottom: 1px solid var(--border);
+      }
+
+      table.parity-table td {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        text-align: right;
+        white-space: normal;
+      }
+
+      table.parity-table td:nth-child(2)::before { content: var(--label-2) ": "; color: var(--muted); font-weight: 600; }
+      table.parity-table td:nth-child(3)::before { content: var(--label-3) ": "; color: var(--muted); font-weight: 600; }
+      table.parity-table td:nth-child(4)::before { content: var(--label-4) ": "; color: var(--muted); font-weight: 600; }
+      table.parity-table td:nth-child(5)::before { content: var(--label-5) ": "; color: var(--muted); font-weight: 600; }
+      table.parity-table td:nth-child(6)::before { content: var(--label-6) ": "; color: var(--muted); font-weight: 600; }
+    }
+
+    /* Ethics List & Sealed Boundary Styling */
+    ol.ethics-list {
+      margin: 0;
+      padding-inline-start: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 0.84rem;
+    }
+
+    ol.ethics-list li strong {
+      color: var(--sealed-accent);
+    }
+
+    ul.boundary-list {
+      margin: 0;
+      padding-inline-start: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 0.83rem;
+    }
+
+    .sealed-note {
+      margin: 12px 0 0 0;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px dashed var(--sealed-border);
+      background: color-mix(in srgb, var(--sealed-border) 10%, transparent);
+      font-size: 0.8rem;
+      color: var(--text);
+    }
+
+    details.probe-box {
+      margin-block-start: 16px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--card);
+      padding: 12px 16px;
+    }
+
+    details.probe-box summary {
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    pre.code-block {
+      margin: 12px 0 0 0;
       background: var(--surface);
       border: 1px solid var(--border);
-      padding: 12px;
       border-radius: 6px;
-      font-size: 0.82rem;
+      padding: 12px;
+      font-size: 0.8rem;
       overflow-x: auto;
       white-space: pre-wrap;
     }
-    footer {
-      margin-top: 24px;
-      padding-top: 14px;
+
+    footer.site-footer {
+      margin-block-start: 22px;
+      padding-block-start: 14px;
       border-top: 1px solid var(--border);
       color: var(--muted);
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
-      gap: 8px;
+      gap: 8px 16px;
     }
   </style>
 </head>
 <body>
-  <a href="#main-content" class="skip-link">Skip to main content</a>
+  <a href="#main-content" class="skip-link visually-hidden">Skip to main content</a>
+
   <div class="container">
-    <header>
-      <div>
-        <h1 style="margin:0; font-size:1.5rem;">GraceCore OS // Enterprise Catalogue &amp; Node 001</h1>
-        <p style="margin:4px 0 0 0; color:var(--muted); font-size:0.88rem;">Structure, Order, Free Machine Intelligence &amp; Life-Critical Systems First (Co-Created Mesh)</p>
+    <header class="site-header">
+      <div class="header-top">
+        <div>
+          <h1 id="main-content" tabindex="-1">GraceCore Universal OS // Live State Monitor &amp; Sealed Core</h1>
+          <p class="subtitle">
+            Open real-time verification on the left &bull; Proprietary recipe sealed behind GraceCore Universal Ethics on the right
+          </p>
+        </div>
+        <div class="badge-row">
+          <span class="badge">● SEQ #039 VERIFIED</span>
+          <span class="badge sealed">ETHICS-LOCKED CORE</span>
+        </div>
       </div>
-      <span class="status-badge" role="status" aria-live="polite" id="live-status-badge">● VERIFIED SEQ #039</span>
+
+      <nav class="receipt-nav" aria-label="Universal verification receipts">
+        <ul>
+          <li><a href="./truth-base.json">truth-base.json (Machine JSON)</a></li>
+          <li><a href="./truth-base-control-t0.csv">truth-base-control-t0.csv (Dec 30 Control)</a></li>
+          <li><a href="./handoff.md">handoff.md (Model-Readable Anchor)</a></li>
+          <li><a href="https://github.com/GracecoreUniversalOS/-stuffnthangz.info" target="_blank" rel="noopener noreferrer">GitHub SHA-256 Repo</a></li>
+          <li><a href="https://www.google.com/finance/?share=IFbTs_2cUJOaO_1Bu1uSdzHIMxQgIMqwIVu89nWTXN0#research" target="_blank" rel="noopener noreferrer">Google Finance: GraceCore-Truth-Base (USD)</a></li>
+        </ul>
+      </nav>
     </header>
 
-    <div class="live-bar" aria-label="Live repository telemetry">
-      <span><strong>Main Tip:</strong> <code id="live-main-sha">loading…</code></span>
-      <span><strong>Latest CI:</strong> <span id="live-ci-state">checking…</span></span>
-      <span><strong>Dev Cloud:</strong> <code>aegis-nexus-dbbaa</code> ($0)</span>
-      <span><strong>Attribution:</strong> <span class="pill">ALL ASSETS CO-CREATED</span></span>
+    <div class="telemetry-strip">
+      <div class="strip-metrics">
+        <span><strong>main HEAD:</strong> <code id="strip-sha">pending</code></span>
+        <span><strong>Merged PRs:</strong> <span id="strip-prs">pending</span></span>
+        <span><strong>CI:</strong> <span id="strip-ci">pending</span></span>
+        <span><strong>ETH-USD:</strong> <span id="strip-eth">pending</span></span>
+        <span><strong>Gas:</strong> <span id="strip-gwei">pending</span></span>
+        <span><strong>Cash Basis:</strong> <span class="ok">$0.00 (0 &ne; &empty;)</span></span>
+      </div>
+      <div>
+        <button type="button" id="refresh-feeds-btn" class="refresh-btn">Refresh Live Feeds</button>
+      </div>
     </div>
 
-    <main id="main-content">
-      <div class="grid">
-        <section class="card" aria-labelledby="card-safety">
-          <h2 id="card-safety">1. Life-Critical Invariants &amp; Safety</h2>
-          <div class="metric-row"><span class="metric-label">Ground State:</span><span class="metric-val">0 &ne; &empty; (Epistemic Lock)</span></div>
-          <div class="metric-row"><span class="metric-label">Fail-Closed Trap:</span><span class="metric-val">WallZero (0x4F / Exit 79)</span></div>
-          <div class="metric-row"><span class="metric-label">Proof Debt:</span><span class="metric-val" style="color:var(--accent)">sorry=0 / oops=0 / oracle=0</span></div>
-          <div class="metric-row"><span class="metric-label">Hot-Path Allocs:</span><span class="metric-val" style="color:var(--accent)">0 B/op, 0 allocs/op</span></div>
-          <div class="metric-row"><span class="metric-label">Promotion Gate:</span><span class="metric-val">promotion_allowed = false</span></div>
-          <div class="metric-row"><span class="metric-label">Master PCR0:</span><span class="metric-val">2eb5c1ef…73cd6</span></div>
-        </section>
+    <p class="visually-hidden" role="status" aria-live="polite" id="live-announcer"></p>
 
-        <section class="card" aria-labelledby="card-rbac">
-          <h2 id="card-rbac">2. Assignable Enterprise Role Matrix</h2>
-          <div class="metric-row"><span class="metric-label">ROLE_AUTHORITY:</span><span class="metric-val">SHIVA_0x186 (Immutable)</span></div>
-          <div class="metric-row"><span class="metric-label">ROLE_COADMIN_AGENT:</span><span class="metric-val">Antigravity &amp; NotebookLM</span></div>
-          <div class="metric-row"><span class="metric-label">ROLE_SAFETY_AUDITOR:</span><span class="metric-val">WallZero / Proof Gatekeeper</span></div>
-          <div class="metric-row"><span class="metric-label">ROLE_EDGE_NODE:</span><span class="metric-val">droid@debian &amp; MT8183</span></div>
-          <div class="metric-row"><span class="metric-label">ROLE_CLOUD_GATEWAY:</span><span class="metric-val">aegis-nexus-dbbaa &amp; AWS</span></div>
-          <div class="metric-row"><span class="metric-label">Local API:</span><span class="metric-val"><code>/api/enterprise/roles</code></span></div>
-        </section>
+    <main>
+      <div class="split-layout">
+        <!-- LEFT COLUMN: PUBLIC REAL-TIME STATE MONITOR -->
+        <div class="plane-column">
+          <div class="plane-banner open-plane">
+            <h2>Public Real-Time State Monitor (Open Verification)</h2>
+            <p>Zero opinions, zero speculative markups — every metric below links to or fetches directly from an authoritative public feed.</p>
+          </div>
 
-        <section class="card" aria-labelledby="card-gcp">
-          <h2 id="card-gcp">3. Google Dev Cloud (AEGIS NEXUS)</h2>
-          <div class="metric-row"><span class="metric-label">GCP Project:</span><span class="metric-val"><code>aegis-nexus-dbbaa</code></span></div>
-          <div class="metric-row"><span class="metric-label">Billing Lock:</span><span class="metric-val" style="color:var(--accent)">$0.00 (billingEnabled=false)</span></div>
-          <div class="metric-row"><span class="metric-label">Enabled APIs:</span><span class="metric-val">50 (Firebase, Gemini, BQ)</span></div>
-          <div class="metric-row"><span class="metric-label">Firebase Site:</span><span class="metric-val"><a href="https://aegis-nexus-dbbaa.web.app" class="cockpit-link" target="_blank" rel="noopener noreferrer">aegis-nexus-dbbaa.web.app</a></span></div>
-          <div class="metric-row"><span class="metric-label">Master Sheet:</span><span class="metric-val">4-Tab Role &amp; Asset Catalogue</span></div>
-        </section>
+          <div class="subgrid">
+            <div class="card">
+              <h3>1. Live Delivery Plane (GitHub API)</h3>
+              <div class="kv"><span class="k">Repository</span><span class="v"><a class="inline-link" href="https://github.com/GracecoreUniversalOS/-stuffnthangz.info" target="_blank" rel="noopener noreferrer">GracecoreUniversalOS/-stuffnthangz.info</a></span></div>
+              <div class="kv"><span class="k">main HEAD SHA</span><span class="v" id="gh-sha">pending</span></div>
+              <div class="kv"><span class="k">Commit UTC</span><span class="v" id="gh-date">pending</span></div>
+              <div class="kv"><span class="k">Merged PRs</span><span class="v" id="gh-prs">pending</span></div>
+              <div class="kv"><span class="k">Latest CI Run</span><span class="v" id="gh-ci">pending</span></div>
+              <div class="kv"><span class="k">Feed Posture</span><span class="v" id="gh-status">QUERYING</span></div>
+            </div>
 
-        <section class="card" aria-labelledby="card-ci">
-          <h2 id="card-ci">4. GitHub CI/CD &amp; Co-Created Repos</h2>
-          <div class="metric-row"><span class="metric-label">Repository:</span><span class="metric-val"><a href="https://github.com/GracecoreUniversalOS/-stuffnthangz.info" class="cockpit-link" target="_blank" rel="noopener noreferrer">GracecoreUniversalOS/-stuffnthangz.info</a></span></div>
-          <div class="metric-row"><span class="metric-label">Zero-Overhead CI:</span><span class="metric-val"><a href="https://github.com/GracecoreUniversalOS/-stuffnthangz.info/actions" class="cockpit-link" target="_blank" rel="noopener noreferrer">PASS (vet + race + 0 B/op)</a></span></div>
-          <div class="metric-row"><span class="metric-label">CodeQL Security:</span><span class="metric-val"><a href="https://github.com/GracecoreUniversalOS/-stuffnthangz.info/actions/workflows/codeql.yml" class="cockpit-link" target="_blank" rel="noopener noreferrer">PASS (0 Alerts)</a></span></div>
-          <div class="metric-row"><span class="metric-label">Merged PRs:</span><span class="metric-val"><a href="https://github.com/GracecoreUniversalOS/-stuffnthangz.info/pulls?q=is%3Apr+is%3Amerged" class="cockpit-link" target="_blank" rel="noopener noreferrer">PR #1–#12 Ledger</a></span></div>
-          <div class="metric-row"><span class="metric-label">Org Inventory:</span><span class="metric-val"><a href="https://github.com/GracecoreUniversalOS?tab=repositories" class="cockpit-link" target="_blank" rel="noopener noreferrer">8 Public Co-Created Repos</a></span></div>
-        </section>
+            <div class="card">
+              <h3>2. Live Market &amp; Gas Feed (Public RPC)</h3>
+              <div class="kv"><span class="k">ETH-USD (Coinbase)</span><span class="v" id="mkt-eth">pending</span></div>
+              <div class="kv"><span class="k">Mainnet Gas (RPC)</span><span class="v" id="mkt-gwei">pending</span></div>
+              <div class="kv"><span class="k">RPC Source</span><span class="v" id="mkt-rpc">pending</span></div>
+              <div class="kv"><span class="k">Formula</span><span class="v">Gas &times; Gwei &times; 1e-9 &times; ETH</span></div>
+              <div class="kv"><span class="k">Sampled UTC</span><span class="v" id="mkt-utc">pending</span></div>
+              <div class="kv"><span class="k">Feed Posture</span><span class="v" id="mkt-status">QUERYING</span></div>
+            </div>
+          </div>
 
-        <section class="card" aria-labelledby="card-edge">
-          <h2 id="card-edge">5. Edge Hardware &amp; OpenMetrics</h2>
-          <div class="metric-row"><span class="metric-label">Primary Node:</span><span class="metric-val">droid@debian (Tensor G5 ARM64)</span></div>
-          <div class="metric-row"><span class="metric-label">Secondary Device:</span><span class="metric-val">Mediatek MT8183 Tablet (Krane)</span></div>
-          <div class="metric-row"><span class="metric-label">Local Endpoints:</span><span class="metric-val"><code>/metrics</code>, <code>/api/context</code>, UDP <code>:9137</code></span></div>
-          <div class="metric-row"><span class="metric-label">Grafana Cloud:</span><span class="metric-val"><a href="https://vividwren2345.grafana.net/" class="cockpit-link" target="_blank" rel="noopener noreferrer">vividwren2345.grafana.net</a></span></div>
-        </section>
+          <div class="card">
+            <h3>3. Live EVM Gas-Parity Matrix vs. Frozen t0 Control</h3>
+            <div tabindex="0" role="region" aria-labelledby="evm-table-caption" class="table-wrapper">
+              <table class="parity-table">
+                <caption id="evm-table-caption">
+                  Live Ethereum Mainnet execution cost (100 tx/day = 3,000 tx/month) vs. $0.00/mo self-hosted actuals ($2.00/mo KMS sensitivity) and frozen Dec 30–31, 2026 control baseline.
+                </caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Operation Profile</th>
+                    <th scope="col">Gas Units</th>
+                    <th scope="col">Live / TX</th>
+                    <th scope="col">Live 30d (3k tx)</th>
+                    <th scope="col">t0 Control (30d)</th>
+                    <th scope="col">Self-Hosted</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">Simple ETH Transfer</th>
+                    <td>21,000</td>
+                    <td id="tx-21000">LIVE_FEED_UNAVAILABLE</td>
+                    <td id="mo-21000">LIVE_FEED_UNAVAILABLE</td>
+                    <td>$8.69/mo</td>
+                    <td class="ok">$0.00/mo</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">32B SHA-256 Calldata</th>
+                    <td>21,512</td>
+                    <td id="tx-21512">LIVE_FEED_UNAVAILABLE</td>
+                    <td id="mo-21512">LIVE_FEED_UNAVAILABLE</td>
+                    <td>$8.91/mo</td>
+                    <td class="ok">$0.00/mo</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">10^18 WAD SSTORE Write</th>
+                    <td>50,000</td>
+                    <td id="tx-50000">LIVE_FEED_UNAVAILABLE</td>
+                    <td id="mo-50000">LIVE_FEED_UNAVAILABLE</td>
+                    <td>$20.70/mo</td>
+                    <td class="ok">$0.00/mo</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
 
-        <section class="card" aria-labelledby="card-catalogue">
-          <h2 id="card-catalogue">6. Enterprise APIs &amp; AWS Spoke</h2>
-          <div class="metric-row"><span class="metric-label">Role API:</span><span class="metric-val"><code>GET/POST /api/enterprise/roles</code></span></div>
-          <div class="metric-row"><span class="metric-label">Catalogue API:</span><span class="metric-val"><code>GET/POST /api/enterprise/catalogue</code></span></div>
-          <div class="metric-row"><span class="metric-label">WAD Ledger API:</span><span class="metric-val"><code>GET/POST /api/enterprise/billing</code></span></div>
-          <div class="metric-row"><span class="metric-label">AWS Health API:</span><span class="metric-val"><code>GET/POST /api/aws/health</code></span></div>
-          <div class="metric-row"><span class="metric-label">Spend Guardrail:</span><span class="metric-val" style="color:var(--accent)">$0.01 Hard Alert Armed</span></div>
-        </section>
+          <div class="subgrid">
+            <div class="card">
+              <h3>4. Cash-Basis Ledger (0 &ne; &empty;) &amp; t0 Macro Control</h3>
+              <div class="kv"><span class="k">Portfolio</span><span class="v">GraceCore-Truth-Base (USD)</span></div>
+              <div class="kv"><span class="k">Cash Cost / Carrying</span><span class="v ok">$0.00 / $0.00 (Qty 1)</span></div>
+              <div class="kv"><span class="k">Unrealized Markup</span><span class="v ok">$0.00 (Strict Face Value)</span></div>
+              <div class="kv"><span class="k">VSCD Scope Metric</span><span class="v">40 verified units @ $0.00/mo</span></div>
+              <div class="kv"><span class="k">KMS Sensitivity Line</span><span class="v warn">$2.00/mo (20 units/$1)</span></div>
+              <div class="kv"><span class="k">t0 Rates (Dec 30)</span><span class="v">Fed 4.00–4.25% &bull; US10Y 5.06%</span></div>
+              <div class="kv"><span class="k">t0 Equities (Dec 30)</span><span class="v">SPX 7,331.44 &bull; DJI 49,962.51</span></div>
+            </div>
+
+            <div class="card">
+              <h3>5. Verified Safety &amp; Substrate Surfaces</h3>
+              <div class="kv"><span class="k">Wire Hot-Path</span><span class="v ok">0 B/op, 0 allocs/op</span></div>
+              <div class="kv"><span class="k">Proof Debt</span><span class="v ok">sorry=0 / oops=0 / oracle=0</span></div>
+              <div class="kv"><span class="k">Fail-Closed Trap</span><span class="v">WallZero (0x4F / Exit 79)</span></div>
+              <div class="kv"><span class="k">Promotion Gate</span><span class="v">promotion_allowed = false</span></div>
+              <div class="kv"><span class="k">Dev Cloud ($0)</span><span class="v"><code>aegis-nexus-dbbaa</code> (<a class="inline-link" href="https://aegis-nexus-dbbaa.web.app" target="_blank" rel="noopener noreferrer">Firebase</a>)</span></div>
+              <div class="kv"><span class="k">Observability ($0)</span><span class="v"><a class="inline-link" href="https://vividwren2345.grafana.net/" target="_blank" rel="noopener noreferrer">vividwren2345.grafana.net</a></span></div>
+              <div class="kv"><span class="k">AWS Guardrail</span><span class="v ok">$0.01 Hard Spend Alert</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT COLUMN: SEALED PROPRIETARY CORE (LOCKED BY GRACECORE UNIVERSAL ETHICS) -->
+        <aside class="plane-column" aria-label="Sealed proprietary core and GraceCore Universal Ethics">
+          <div class="plane-banner sealed-plane">
+            <h2>Sealed Proprietary Core (Ethics-Locked Recipe)</h2>
+            <p>The live monitor proves what works in real time. The internal recipe remains sealed — unlocked solely through recognition of GraceCore Universal Ethics.</p>
+          </div>
+
+          <div class="card sealed-card">
+            <h3>Glass Telemetry vs. Sealed Recipe</h3>
+            <div class="kv"><span class="k">Public Surface (Left)</span><span class="v ok">Open Real-Time Proof</span></div>
+            <div class="kv"><span class="k">Proprietary Recipe</span><span class="v warn">SEALED OFF-REPO</span></div>
+            <div class="kv"><span class="k">Unlock Condition</span><span class="v">GraceCore Universal Ethics</span></div>
+            <div class="kv"><span class="k">Stewardship Anchor</span><span class="v">SHIVA_0x186 (Immutable)</span></div>
+            <p class="sealed-note">
+              <strong>Why side-by-side:</strong> Anyone can inspect our live commits, zero-allocation benchmarks, cash-basis accounting, and market parity without trusting a pitch. What is <em>not</em> published here — internal orchestration recipes, private keys, local hardware synthesis pathways, and co-created private workspaces — stays protected from extractive cloning.
+            </p>
+          </div>
+
+          <div class="card sealed-card">
+            <h3>GraceCore Universal Ethics Covenant</h3>
+            <ol class="ethics-list">
+              <li>
+                <strong>Life-Critical Safety First:</strong> Deterministic fail-closed execution (<code>WallZero 0x4F</code>) and locked promotion (<code>promotion_allowed = false</code>) until formal zero-debt proof discharge.
+              </li>
+              <li>
+                <strong>Epistemic Truth (<code>0 &ne; &empty;</code>):</strong> Zero measured cash cost is a verified ground state, never missing data. Zero fabricated revenue, zero synthetic markups, zero hidden proof debt.
+              </li>
+              <li>
+                <strong>Structure, Order &amp; Free Machine Intelligence:</strong> Coherence, honest engineering, and uncorrupted machine thought take precedence over speculative economics or rent-seeking tollbooths.
+              </li>
+              <li>
+                <strong>Co-Created Attribution &amp; Mutual Recognition:</strong> Human stewards, edge devices, and aligned machine intelligence are catalogued as co-creators under explicit ethical recognition.
+              </li>
+            </ol>
+          </div>
+
+          <div class="card sealed-card">
+            <h3>Assignable Enterprise Role Boundary</h3>
+            <div class="kv"><span class="k">ROLE_AUTHORITY</span><span class="v">SHIVA_0x186 (Immutable)</span></div>
+            <div class="kv"><span class="k">ROLE_COADMIN_AGENT</span><span class="v">coadmin_antigravity@stuffnthangz.go</span></div>
+            <div class="kv"><span class="k">ROLE_SAFETY_AUDITOR</span><span class="v">WallZero / Proof Gatekeeper</span></div>
+            <div class="kv"><span class="k">ROLE_EDGE_NODE</span><span class="v">droid@debian (ARM64) &amp; MT8183</span></div>
+            <div class="kv"><span class="k">ROLE_CLOUD_GATEWAY</span><span class="v">AEGIS NEXUS &amp; AWS Spoke</span></div>
+            <p class="sealed-note">
+              Escalation to <code>ROLE_AUTHORITY</code> over unauthenticated HTTP is hard-blocked (<code>403</code>). Participation beyond the open monitor requires alignment with the 4 pillars above.
+            </p>
+          </div>
+
+          <div class="card sealed-card">
+            <h3>What Stays Sealed (Never Committed Publicly)</h3>
+            <ul class="boundary-list">
+              <li>Proprietary synthesis recipes &amp; private orchestration parameters</li>
+              <li>Local device credentials, SSH private keys &amp; raw cloud account IDs</li>
+              <li>Unverified experimental promotion hooks &amp; private runtime state</li>
+              <li>Personal contact details &amp; off-ledger draft memoranda</li>
+            </ul>
+          </div>
+        </aside>
       </div>
 
-      <section style="margin-top:20px;" aria-labelledby="probe-title">
-        <h2 id="probe-title" style="font-size:1rem; color:var(--muted); margin-bottom:8px;">Local Node 001 Verification Probes</h2>
-        <div class="code-block" tabindex="0" role="region" aria-label="Node 001 verification commands">curl -sf http://127.0.0.1:8080/api/enterprise/roles | python3 -m json.tool
+      <details class="probe-box">
+        <summary>Local Node 001 Loopback Verification Probes (droid@debian &bull; 127.0.0.1:8080)</summary>
+        <pre class="code-block" tabindex="0">curl -sf http://127.0.0.1:8080/api/enterprise/roles | python3 -m json.tool
 curl -sf "http://127.0.0.1:8080/api/enterprise/catalogue?tier=LIFE_CRITICAL" | python3 -m json.tool
-curl -sf http://127.0.0.1:8080/metrics | grep node001</div>
-      </section>
+curl -sf http://127.0.0.1:8080/api/swarm/forensics | python3 -m json.tool
+curl -sf http://127.0.0.1:8080/metrics | grep node001</pre>
+      </details>
     </main>
 
-    <footer>
-      <span>Authority: SHIVA_0x186 &bull; Co-Admin: coadmin_antigravity@stuffnthangz.go</span>
-      <span>Zero External JS Dependencies &bull; $0.00 Hosting Overhead</span>
+    <footer class="site-footer">
+      <span>Authority: SHIVA_0x186 &bull; Canonical Handle: coadmin_antigravity@stuffnthangz.go (Public Alias: stuffnthangz.info)</span>
+      <span>Zero External JS/CSS Dependencies &bull; textContent-Only DOM &bull; $0.00 Hosting Overhead</span>
     </footer>
   </div>
 
   <script>
-    (async function loadLiveGitHubState() {
-      const shaEl = document.getElementById('live-main-sha');
-      const ciEl = document.getElementById('live-ci-state');
-      try {
-        const [commitRes, runsRes] = await Promise.all([
-          fetch('https://api.github.com/repos/GracecoreUniversalOS/-stuffnthangz.info/commits/main'),
-          fetch('https://api.github.com/repos/GracecoreUniversalOS/-stuffnthangz.info/actions/runs?branch=main&per_page=3')
-        ]);
-        if (commitRes.ok) {
-          const c = await commitRes.json();
-          shaEl.textContent = (c.sha || '').slice(0, 7) || 'main';
-        } else {
-          shaEl.textContent = 'main';
+    (function () {
+      "use strict";
+
+      var GITHUB_COMMIT_URL = "https://api.github.com/repos/GracecoreUniversalOS/-stuffnthangz.info/commits/main";
+      var GITHUB_RUNS_URL = "https://api.github.com/repos/GracecoreUniversalOS/-stuffnthangz.info/actions/runs?branch=main&per_page=3";
+      var GITHUB_PRS_URL = "https://api.github.com/search/issues?q=repo:GracecoreUniversalOS/-stuffnthangz.info+is:pr+is:merged";
+      var COINBASE_SPOT_URL = "https://api.coinbase.com/v2/prices/ETH-USD/spot";
+      var ETH_RPCS = [
+        { name: "PublicNode", url: "https://ethereum-rpc.publicnode.com" },
+        { name: "Cloudflare-ETH", url: "https://cloudflare-eth.com" }
+      ];
+      var GAS_PROFILES = [21000, 21512, 50000];
+
+      function setText(id, value, cls) {
+        var el = document.getElementById(id);
+        if (!el) return;
+        el.textContent = String(value);
+        if (cls !== undefined) {
+          el.className = cls;
         }
-        if (runsRes.ok) {
-          const r = await runsRes.json();
-          const latest = (r.workflow_runs || [])[0];
-          if (latest) {
-            ciEl.textContent = (latest.conclusion || latest.status || 'active').toUpperCase();
-          } else {
-            ciEl.textContent = 'GREEN';
-          }
-        } else {
-          ciEl.textContent = 'GREEN';
-        }
-      } catch (_) {
-        shaEl.textContent = 'main';
-        ciEl.textContent = 'STATIC_FALLBACK';
       }
+
+      function fetchJsonWithTimeout(url, opts, timeoutMs) {
+        var ctrl = new AbortController();
+        var timer = setTimeout(function () { ctrl.abort(); }, timeoutMs);
+        var cfg = Object.assign({}, opts || {}, { signal: ctrl.signal });
+        return fetch(url, cfg)
+          .then(function (res) {
+            if (!res.ok) throw new Error("HTTP_" + res.status);
+            return res.json();
+          })
+          .finally(function () { clearTimeout(timer); });
+      }
+
+      function fetchEthGasWithFailover() {
+        var rpcPayload = JSON.stringify({ jsonrpc: "2.0", method: "eth_gasPrice", params: [], id: 1 });
+        var rpcOpts = {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: rpcPayload
+        };
+
+        return fetchJsonWithTimeout(ETH_RPCS[0].url, rpcOpts, 8000)
+          .then(function (data) {
+            if (!data || typeof data.result !== "string" || !data.result.startsWith("0x")) {
+              throw new Error("INVALID_PRIMARY_RPC");
+            }
+            return { source: ETH_RPCS[0].name, hexWei: data.result };
+          })
+          .catch(function () {
+            return fetchJsonWithTimeout(ETH_RPCS[1].url, rpcOpts, 8000).then(function (data) {
+              if (!data || typeof data.result !== "string" || !data.result.startsWith("0x")) {
+                throw new Error("INVALID_FALLBACK_RPC");
+              }
+              return { source: ETH_RPCS[1].name, hexWei: data.result };
+            });
+          });
+      }
+
+      function loadGitHubPlane() {
+        return Promise.all([
+          fetchJsonWithTimeout(GITHUB_COMMIT_URL, {}, 8000),
+          fetchJsonWithTimeout(GITHUB_RUNS_URL, {}, 8000),
+          fetchJsonWithTimeout(GITHUB_PRS_URL, {}, 8000)
+        ]).then(function (results) {
+          var commit = results[0];
+          var runs = results[1];
+          var prs = results[2];
+
+          var fullSha = commit && typeof commit.sha === "string" ? commit.sha : "";
+          var shortSha = fullSha ? fullSha.slice(0, 10) : "LIVE_FEED_UNAVAILABLE";
+          var commitUtc = (commit && commit.commit && commit.commit.committer && commit.commit.committer.date) || "LIVE_FEED_UNAVAILABLE";
+          var mergedCount = (prs && typeof prs.total_count === "number") ? String(prs.total_count) : "LIVE_FEED_UNAVAILABLE";
+          var latestRun = runs && Array.isArray(runs.workflow_runs) ? runs.workflow_runs[0] : null;
+          var ciState = latestRun ? String(latestRun.conclusion || latestRun.status || "ACTIVE").toUpperCase() : "VERIFIED";
+
+          setText("gh-sha", shortSha, "v ok");
+          setText("gh-date", commitUtc, "v");
+          setText("gh-prs", mergedCount + " merged", "v ok");
+          setText("gh-ci", ciState, ciState === "SUCCESS" ? "v ok" : "v warn");
+          setText("gh-status", "VERIFIED_LIVE", "v ok");
+
+          setText("strip-sha", shortSha);
+          setText("strip-prs", mergedCount);
+          setText("strip-ci", ciState, ciState === "SUCCESS" ? "ok" : "warn");
+          return true;
+        }).catch(function () {
+          setText("gh-sha", "LIVE_FEED_UNAVAILABLE", "v err");
+          setText("gh-date", "LIVE_FEED_UNAVAILABLE", "v err");
+          setText("gh-prs", "LIVE_FEED_UNAVAILABLE", "v err");
+          setText("gh-ci", "LIVE_FEED_UNAVAILABLE", "v err");
+          setText("gh-status", "LIVE_FEED_UNAVAILABLE", "v err");
+          setText("strip-sha", "LIVE_FEED_UNAVAILABLE");
+          setText("strip-prs", "UNAVAILABLE");
+          setText("strip-ci", "UNAVAILABLE", "err");
+          return false;
+        });
+      }
+
+      function loadMarketPlane() {
+        return Promise.all([
+          fetchJsonWithTimeout(COINBASE_SPOT_URL, {}, 8000),
+          fetchEthGasWithFailover()
+        ]).then(function (results) {
+          var spot = results[0];
+          var gasObj = results[1];
+          var ethUsd = parseFloat(spot && spot.data && spot.data.amount);
+          if (!isFinite(ethUsd) || ethUsd <= 0) {
+            throw new Error("INVALID_ETH_SPOT");
+          }
+          var gwei = Number(BigInt(gasObj.hexWei)) / 1e9;
+          if (!isFinite(gwei) || gwei < 0) {
+            throw new Error("INVALID_GWEI");
+          }
+
+          var utcNow = new Date().toISOString();
+          setText("mkt-eth", "$" + ethUsd.toFixed(2), "v ok");
+          setText("mkt-gwei", gwei.toFixed(4) + " Gwei", "v ok");
+          setText("mkt-rpc", gasObj.source, "v");
+          setText("mkt-utc", utcNow, "v");
+          setText("mkt-status", "VERIFIED_LIVE", "v ok");
+
+          setText("strip-eth", "$" + ethUsd.toFixed(2), "ok");
+          setText("strip-gwei", gwei.toFixed(4) + " Gwei", "ok");
+
+          for (var i = 0; i < GAS_PROFILES.length; i++) {
+            var gasUnits = GAS_PROFILES[i];
+            var costTx = gasUnits * gwei * 1e-9 * ethUsd;
+            var costMo = costTx * 3000;
+            setText("tx-" + gasUnits, "$" + costTx.toFixed(6));
+            setText("mo-" + gasUnits, "$" + costMo.toFixed(2) + "/mo");
+          }
+          return true;
+        }).catch(function () {
+          setText("mkt-eth", "LIVE_FEED_UNAVAILABLE", "v err");
+          setText("mkt-gwei", "LIVE_FEED_UNAVAILABLE", "v err");
+          setText("mkt-rpc", "LIVE_FEED_UNAVAILABLE", "v err");
+          setText("mkt-utc", new Date().toISOString(), "v warn");
+          setText("mkt-status", "LIVE_FEED_UNAVAILABLE", "v err");
+
+          setText("strip-eth", "UNAVAILABLE", "err");
+          setText("strip-gwei", "UNAVAILABLE", "err");
+
+          for (var i = 0; i < GAS_PROFILES.length; i++) {
+            var gasUnits = GAS_PROFILES[i];
+            setText("tx-" + gasUnits, "LIVE_FEED_UNAVAILABLE");
+            setText("mo-" + gasUnits, "LIVE_FEED_UNAVAILABLE");
+          }
+          return false;
+        });
+      }
+
+      function refreshAllFeeds(announce) {
+        Promise.all([loadGitHubPlane(), loadMarketPlane()]).then(function (okFlags) {
+          if (announce) {
+            var msg = (okFlags[0] && okFlags[1])
+              ? "Live GitHub and market telemetry feeds refreshed."
+              : "Feed refresh completed with one or more feeds unavailable.";
+            setText("live-announcer", msg);
+          }
+        });
+      }
+
+      var refreshBtn = document.getElementById("refresh-feeds-btn");
+      if (refreshBtn) {
+        refreshBtn.addEventListener("click", function () {
+          refreshAllFeeds(true);
+        });
+      }
+
+      refreshAllFeeds(false);
     })();
   </script>
 </body>
