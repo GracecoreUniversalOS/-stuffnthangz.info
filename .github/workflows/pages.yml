@@ -5,6 +5,8 @@ on:
     branches: [ "main" ]
     paths:
       - "index.html"
+      - "context.json"
+      - "handoff.md"
       - ".github/workflows/pages.yml"
   workflow_dispatch:
 
@@ -38,7 +40,7 @@ jobs:
       - name: Stage static landing artifact
         run: |
           mkdir -p _site
-          cp index.html _site/index.html
+          cp index.html context.json handoff.md _site/
 
       - name: Setup Pages
         uses: actions/configure-pages@v5
