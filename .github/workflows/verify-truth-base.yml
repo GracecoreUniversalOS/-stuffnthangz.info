@@ -37,6 +37,8 @@ jobs:
           assert data["accounting_basis"]["carrying_value_usd"] == 0.0
           assert data["accounting_basis"]["unrealized_markup_usd"] == 0.0
           assert data["chain_anchor"]["promotion_allowed"] is False
+          pd = data["chain_anchor"]["proof_debt"]
+          assert pd == {"sorry": 0, "oops": 0, "oracle": 0, "axiomatization": 0}, f"Incomplete proof_debt: {pd}"
 
           eps = data["witness_endpoints"]
           assert eps["github_commits_api"].startswith("https://api.github.com/repos/GracecoreUniversalOS/-stuffnthangz.info/")
@@ -52,6 +54,7 @@ jobs:
           handoff = pathlib.Path("handoff.md").read_text(encoding="utf-8")
           assert "coadmin_antigravity@stuffnthangz.go" in handoff
           assert "GraceCore Universal Ethics" in handoff
+          assert "axiomatization = 0" in handoff
           assert "0 != Ø" in handoff
           assert "suspicious link removed" not in handoff.lower()
 
@@ -61,6 +64,8 @@ jobs:
           assert 'rel="stylesheet"' not in html, "external stylesheets forbidden"
           assert "suspicious link removed" not in html.lower(), "truncated URL detected"
           assert "LIVE_FEED_UNAVAILABLE" in html, "fail-closed guard missing"
+          assert "axiomatization=0" in html, "4th proof-debt field missing in HTML"
+          assert "<noscript>" in html, "no-JS static reader note missing"
           assert "coadmin_antigravity@stuffnthangz.go" in html
           assert "GraceCore Universal Ethics" in html
           assert "https://api.coinbase.com/v2/prices/ETH-USD/spot" in html

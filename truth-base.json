@@ -40,9 +40,14 @@
     "unrealized_markup_usd": 0.0,
     "self_hosted_monthly_overhead_usd": 0.0,
     "kms_sensitivity_monthly_usd": 2.0,
-    "verified_scope_units": 40,
-    "vscd_zero_cash_label": "40 verified units at $0.00/mo",
-    "vscd_2usd_kms_units_per_dollar": 20.0,
+    "verified_scope_units": 42,
+    "scope_breakdown": {
+      "merged_prs": 14,
+      "catalogued_assets": 28,
+      "merged_prs_verification_api": "https://api.github.com/search/issues?q=repo:GracecoreUniversalOS/-stuffnthangz.info+is:pr+is:merged"
+    },
+    "vscd_zero_cash_label": "42 verified units at $0.00/mo",
+    "vscd_2usd_kms_units_per_dollar": 21.0,
     "rcer_benchmark_categories": [
       "Static Hosting & CI/CD Compute Equivalent",
       "Cryptographic Key Management (KMS) Rate Card ($0.06-$2.00/mo)",
@@ -99,7 +104,8 @@
     "proof_debt": {
       "sorry": 0,
       "oops": 0,
-      "oracle": 0
+      "oracle": 0,
+      "axiomatization": 0
     },
     "hot_path_allocs": "0 B/op, 0 allocs/op",
     "fail_closed_code": "0x4F",
