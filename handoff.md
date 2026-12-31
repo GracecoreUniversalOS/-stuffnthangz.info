@@ -16,7 +16,7 @@ This plain-Markdown receipt exists so any human auditor, browser, or AI model ca
 - **Asset:** `GRACECORE-INFRA-001` (`Custom Asset`, `Quantity: 1`)
 - **Cash Cost Basis / Carrying Value / Unrealized Markup:** `$0.00` / `$0.00` / `$0.00` (`0 != Ø`: measured zero cash overhead is a real baseline, never missing data)
 - **Self-Hosted Monthly Overhead:** `$0.00/mo` *(with an explicit `$2.00/mo` cloud KMS sensitivity line)*
-- **Verified Scope per Cash Dollar (`VSCD`):** `42 verified units at $0.00/mo` (`14` merged PRs `#1–#13, #16` + `28` co-created catalogued assets), or `21.0 units per $1.00/mo` under the `$2.00/mo` KMS sensitivity line.
+- **Verified Scope per Cash Dollar (`VSCD`):** `42+ verified units at $0.00/mo` *(PR `#16` baseline: `14` merged PRs `#1–#13, #16` + `28` catalogued assets; live merged PR count queried directly from GitHub Search API so static receipts never lag their own merge)*, or `21.0+ units per $1.00/mo` under the `$2.00/mo` KMS sensitivity line.
 - **Off-Ledger Replacement Benchmarks (`RCER`):** Any replacement-cost memorandum is strictly off-ledger and anchored solely to public hosting/CI rate cards, KMS rate cards (`$0.06`–`$2.00/mo`), `.info` domain/DNS fees, and BLS median software engineering wages—never speculative valuation multiples.
 
 ## 3. Reproducible EVM Gas-Parity Formula & `t0` Control Snapshot
