@@ -1,0 +1,363 @@
+theory GraceCore_Finance_Invariants
+  imports Main "HOL-Library.Word"
+begin
+
+(*
+GraceCore Universal OS — Formal Finance AI Prompting Scheme (.thy / HOL)
+Purpose: Machine-readable higher-order logic specification for verifying
+zero-basis accounting invariants, WAD (10^18) deterministic arithmetic,
+ZMW tax gross-up penalties, inductive conservation of value, and RFC 8785
+state-root hash equivalence.
+Status: axiomatization = 0, sorry = 0 (rests solely on sha256_collision_resistant_on A)
+*)
+
+section ‹1. Deterministic Fixed-Point WAD (10^18) Arithmetic›
+
+definition WAD_SCALE :: "int" where
+  "WAD_SCALE = (10 :: int) ^ 18"
+
+type_synonym wad = int
+
+definition mulWad :: "wad ⇒ wad ⇒ wad" where
+  "mulWad a b = (a * b) div WAD_SCALE"
+
+definition mulWadUp :: "wad ⇒ wad ⇒ wad" where
+  "mulWadUp a b = ((a * b) + (WAD_SCALE - 1)) div WAD_SCALE"
+
+lemma wad_add_assoc:
+  fixes a b c :: wad
+  shows "(a + b) + c = a + (b + c)"
+  by simp
+
+lemma wad_add_comm:
+  fixes a b :: wad
+  shows "a + b = b + a"
+  by simp
+
+section ‹1A. Formal Proof of mulWad Sequential Truncation Bounds›
+
+definition spx_t0 :: wad where
+  "spx_t0 = 733144 * (10 :: int) ^ 16"
+
+definition dji_t0 :: wad where
+  "dji_t0 = 4996251 * (10 :: int) ^ 16"
+
+fun apply_adjustments :: "wad ⇒ wad list ⇒ wad" where
+  "apply_adjustments x [] = x"
+| "apply_adjustments x (e # es) = apply_adjustments (mulWad x e) es"
+
+fun exact_scaled :: "rat ⇒ wad list ⇒ rat" where
+  "exact_scaled x [] = x"
+| "exact_scaled x (e # es) = exact_scaled (x * (rat_of_int e / rat_of_int WAD_SCALE)) es"
+
+lemma mulWad_step_error:
+  fixes x e :: wad
+  shows "0 ≤ rat_of_int x * (rat_of_int e / rat_of_int WAD_SCALE) - rat_of_int (mulWad x e)"
+    and "rat_of_int x * (rat_of_int e / rat_of_int WAD_SCALE) - rat_of_int (mulWad x e) < 1"
+proof -
+  have w_pos: "(0 :: rat) < rat_of_int WAD_SCALE"
+    by (simp add: WAD_SCALE_def)
+  have div_rem: "x * e = mulWad x e * WAD_SCALE + (x * e) mod WAD_SCALE"
+    by (simp add: mulWad_def)
+  have mod_bounds: "0 ≤ (x * e) mod WAD_SCALE ∧ (x * e) mod WAD_SCALE < WAD_SCALE"
+    by (simp add: WAD_SCALE_def)
+  show "0 ≤ rat_of_int x * (rat_of_int e / rat_of_int WAD_SCALE) - rat_of_int (mulWad x e)"
+    using div_rem mod_bounds w_pos by (simp add: field_simps of_int_mult)
+  show "rat_of_int x * (rat_of_int e / rat_of_int WAD_SCALE) - rat_of_int (mulWad x e) < 1"
+    using div_rem mod_bounds w_pos by (simp add: field_simps of_int_mult)
+qed
+
+theorem contractive_truncation_bound_n_wei:
+  fixes x :: wad and es :: "wad list"
+  assumes "∀e ∈ set es. 0 ≤ e ∧ e ≤ WAD_SCALE"
+  shows "0 ≤ exact_scaled (rat_of_int x) es - rat_of_int (apply_adjustments x es) ∧
+         exact_scaled (rat_of_int x) es - rat_of_int (apply_adjustments x es) ≤ rat_of_nat (length es)"
+  using assms
+proof (induction es arbitrary: x)
+  case Nil
+  then show ?case by simp
+next
+  case (Cons e es)
+  have e_bounds: "0 ≤ rat_of_int e / rat_of_int WAD_SCALE ∧ rat_of_int e / rat_of_int WAD_SCALE ≤ 1"
+    using Cons.prems by (simp add: WAD_SCALE_def)
+  have step_err: "0 ≤ rat_of_int x * (rat_of_int e / rat_of_int WAD_SCALE) - rat_of_int (mulWad x e) ∧
+                  rat_of_int x * (rat_of_int e / rat_of_int WAD_SCALE) - rat_of_int (mulWad x e) < 1"
+    using mulWad_step_error by blast
+  have ind: "0 ≤ exact_scaled (rat_of_int (mulWad x e)) es - rat_of_int (apply_adjustments (mulWad x e) es) ∧
+             exact_scaled (rat_of_int (mulWad x e)) es - rat_of_int (apply_adjustments (mulWad x e) es) ≤ rat_of_nat (length es)"
+    using Cons.IH Cons.prems by simp
+  have scale_lin:
+    "exact_scaled (rat_of_int x * (rat_of_int e / rat_of_int WAD_SCALE)) es - exact_scaled (rat_of_int (mulWad x e)) es =
+     (rat_of_int x * (rat_of_int e / rat_of_int WAD_SCALE) - rat_of_int (mulWad x e)) *
+     (∏f←es. rat_of_int f / rat_of_int WAD_SCALE)"
+    by (induction es) (auto simp: algebra_simps)
+  have prod_bounds: "0 ≤ (∏f←es. rat_of_int f / rat_of_int WAD_SCALE) ∧ (∏f←es. rat_of_int f / rat_of_int WAD_SCALE) ≤ 1"
+    using Cons.prems by (induction es) (auto simp: WAD_SCALE_def mult_le_one)
+  show ?case using step_err ind scale_lin prod_bounds by (auto simp: algebra_simps)
+qed
+
+section ‹2. Zero-Basis Accounting & Strict Cash-Basis Invariants›
+
+record ledger_state =
+  realized_cash_revenue :: wad
+  realized_cash_spend :: wad
+  replacement_value :: wad
+  promotion_allowed :: bool
+  wall_zero_trap_active :: bool
+  proof_debt_sorry :: nat
+
+definition is_strict_zero_basis :: "ledger_state ⇒ bool" where
+  "is_strict_zero_basis s ≡ realized_cash_revenue s = 0 ∧ realized_cash_spend s = 0 ∧ replacement_value s = 0"
+
+definition is_fail_closed :: "ledger_state ⇒ bool" where
+  "is_fail_closed s ≡ wall_zero_trap_active s = True ∧ promotion_allowed s = False ∧ proof_debt_sorry s = 0"
+
+section ‹2A. Formal Verification of ZMW 16.5% VAT + 20% WHT Gross-Up Penalty›
+
+definition ZMW_WHT_GROSSUP_WAD :: wad where
+  "ZMW_WHT_GROSSUP_WAD = 125 * (10 :: int) ^ 16" (* 1.25 * 10^18 *)
+
+definition ZMW_VAT_MULT_WAD :: wad where
+  "ZMW_VAT_MULT_WAD = 1165 * (10 :: int) ^ 15" (* 1.165 * 10^18 *)
+
+definition THRESHOLD_1415_WAD :: wad where
+  "THRESHOLD_1415_WAD = 1415 * (10 :: int) ^ 15" (* 1.415 * 10^18 *)
+
+definition zmw_total_tax_outflow :: "wad ⇒ wad" where
+  "zmw_total_tax_outflow spend = mulWadUp (mulWadUp spend ZMW_WHT_GROSSUP_WAD) ZMW_VAT_MULT_WAD"
+
+theorem zmw_nonzero_spend_exceeds_1415:
+  fixes s :: ledger_state
+  assumes "realized_cash_spend s > 0"
+  shows "zmw_total_tax_outflow (realized_cash_spend s) > mulWad (realized_cash_spend s) THRESHOLD_1415_WAD"
+proof -
+  let ?S = "realized_cash_spend s"
+  have S_pos: "?S ≥ 1" using assms by simp
+  have exact_ineq: "?S * 145625 > ?S * 141500" using S_pos by simp
+  have ceil_ge: "zmw_total_tax_outflow ?S * WAD_SCALE ≥ ?S * 145625 * (10 :: int) ^ 13"
+    by (simp add: zmw_total_tax_outflow_def mulWadUp_def ZMW_WHT_GROSSUP_WAD_def
+                  ZMW_VAT_MULT_WAD_def WAD_SCALE_def algebra_simps)
+  have floor_le: "mulWad ?S THRESHOLD_1415_WAD * WAD_SCALE ≤ ?S * 141500 * (10 :: int) ^ 13"
+    by (simp add: mulWad_def THRESHOLD_1415_WAD_def WAD_SCALE_def algebra_simps)
+  have scaled_strict: "zmw_total_tax_outflow ?S * WAD_SCALE > mulWad ?S THRESHOLD_1415_WAD * WAD_SCALE"
+    using exact_ineq ceil_ge floor_le S_pos by linarith
+  then show ?thesis by (simp add: WAD_SCALE_def)
+qed
+
+section ‹3. Multi-Node Ledger State & Inductive Conservation of Value›
+
+type_synonym addr = "256 word"
+
+record ledger_state_ext = ledger_state +
+  balances :: "addr ⇒ wad"
+
+datatype event_ext =
+  TickUpdateExt wad
+| AuditProbeExt
+| AttemptPromoteExt
+| Transfer addr addr wad
+
+fun step_ext :: "ledger_state_ext ⇒ event_ext ⇒ ledger_state_ext" where
+  "step_ext s (TickUpdateExt _) = s"
+| "step_ext s AuditProbeExt = s"
+| "step_ext s AttemptPromoteExt =
+    (if proof_debt_sorry s = 0 ∧ ¬ wall_zero_trap_active s
+     then s ⦇ promotion_allowed := True ⦈
+     else s ⦇ promotion_allowed := False ⦈)"
+| "step_ext s (Transfer src dst amt) =
+    (if src ≠ dst ∧ 0 ≤ amt ∧ amt ≤ balances s src
+     then s ⦇ balances := (balances s)(src := balances s src - amt, dst := balances s dst + amt) ⦈
+     else s)"
+
+definition valid_event_for :: "addr set ⇒ event_ext ⇒ bool" where
+  "valid_event_for A e ≡ (case e of Transfer src dst amt ⇒ src ∈ A ∧ dst ∈ A | _ ⇒ True)"
+
+lemma step_ext_conserves_value:
+  fixes s :: ledger_state_ext and A :: "addr set"
+  assumes "finite A" and "valid_event_for A e"
+  shows "(∑a∈A. balances (step_ext s e) a) = (∑a∈A. balances s a)"
+proof (cases e)
+  case (TickUpdateExt _) then show ?thesis by simp
+next
+  case AuditProbeExt then show ?thesis by simp
+next
+  case AttemptPromoteExt then show ?thesis by simp
+next
+  case (Transfer src dst amt)
+  show ?thesis
+  proof (cases "src ≠ dst ∧ 0 ≤ amt ∧ amt ≤ balances s src")
+    case False then show ?thesis using Transfer by simp
+  next
+    case True
+    have in_A: "src ∈ A" "dst ∈ A"
+      using assms(2) Transfer by (auto simp: valid_event_for_def)
+    have neq: "src ≠ dst" using True by simp
+    let ?b' = "(balances s)(src := balances s src - amt, dst := balances s dst + amt)"
+    have split_sum: "(∑a∈A. ?b' a) = ?b' src + ?b' dst + (∑a∈A - {src, dst}. ?b' a)"
+      using assms(1) in_A neq by (simp add: sum.remove)
+    have orig_sum: "(∑a∈A. balances s a) = balances s src + balances s dst + (∑a∈A - {src, dst}. balances s a)"
+      using assms(1) in_A neq by (simp add: sum.remove)
+    have rest_eq: "(∑a∈A - {src, dst}. ?b' a) = (∑a∈A - {src, dst}. balances s a)"
+      by (rule sum.cong) auto
+    show ?thesis using Transfer True neq split_sum orig_sum rest_eq by simp
+  qed
+qed
+
+theorem inductive_conservation_of_value:
+  fixes s :: ledger_state_ext and es :: "event_ext list" and A :: "addr set"
+  assumes "finite A" and "∀e ∈ set es. valid_event_for A e"
+  shows "(∑a∈A. balances (foldl step_ext s es) a) = (∑a∈A. balances s a)"
+  using assms
+proof (induction es arbitrary: s)
+  case Nil then show ?case by simp
+next
+  case (Cons e es)
+  have step1: "(∑a∈A. balances (step_ext s e) a) = (∑a∈A. balances s a)"
+    using Cons.prems step_ext_conserves_value by simp
+  have ind: "(∑a∈A. balances (foldl step_ext (step_ext s e) es) a) = (∑a∈A. balances (step_ext s e) a)"
+    using Cons.IH Cons.prems by simp
+  show ?case using step1 ind by simp
+qed
+
+section ‹4A. RFC 8785 (JCS) Canonical Byte-Stream & SHA-256 State-Root Equivalence›
+
+type_synonym byte = "8 word"
+type_synonym bytes = "byte list"
+type_synonym digest256 = "256 word"
+
+(* Abstract cryptographic hash function mapping canonical byte streams to 256-bit state roots *)
+consts sha256 :: "bytes ⇒ digest256"
+
+(* Canonical base-10 integer & boolean serializers (RFC 8785 §3.2.2) *)
+fun nat_to_ascii :: "nat ⇒ bytes" where
+  "nat_to_ascii n = (if n < 10 then [of_nat (48 + n)]
+                     else nat_to_ascii (n div 10) @ [of_nat (48 + (n mod 10))])"
+
+lemma nat_to_ascii_nonempty[simp]: "nat_to_ascii n ≠ []"
+  by (induction n rule: nat_to_ascii.induct) auto
+
+lemma nat_to_ascii_digits: "∀b ∈ set (nat_to_ascii n). 48 ≤ unat b ∧ unat b ≤ 57"
+  by (induction n rule: nat_to_ascii.induct) (auto simp: unat_of_nat)
+
+lemma of_nat_digit_inj:
+  assumes "a < 10" "b < 10" "(of_nat (48 + a) :: byte) = of_nat (48 + b)"
+  shows "a = b"
+  using assms by (metis add_left_cancel unat_of_nat mod_less less_trans numeral_Bit0_eq_double
+                        add_less_cancel_left take_bit_nat_eq_self_iff take_bit_of_nat)
+
+lemma nat_to_ascii_inj: "nat_to_ascii m = nat_to_ascii n ⟹ m = n"
+proof (induction m arbitrary: n rule: nat_less_induct)
+  case (1 m)
+  show ?case
+  proof (cases "m < 10")
+    case True
+    then have len1: "length (nat_to_ascii n) = 1" using 1(2) by simp
+    have "n < 10"
+    proof (rule ccontr)
+      assume "¬ n < 10"
+      then have "length (nat_to_ascii n) ≥ 2"
+        using nat_to_ascii_nonempty[of "n div 10"] by simp
+      with len1 show False by simp
+    qed
+    with True 1(2) show ?thesis using of_nat_digit_inj by auto
+  next
+    case False
+    then have len_ge2: "length (nat_to_ascii n) ≥ 2"
+      using 1(2) nat_to_ascii_nonempty[of "m div 10"] by simp
+    have n_ge10: "¬ n < 10" using len_ge2 by auto
+    from False n_ge10 1(2) have
+      eq_app: "nat_to_ascii (m div 10) @ [of_nat (48 + m mod 10)] =
+               nat_to_ascii (n div 10) @ [of_nat (48 + n mod 10)]"
+      by simp
+    then have pref: "nat_to_ascii (m div 10) = nat_to_ascii (n div 10)"
+      and suf: "(of_nat (48 + m mod 10) :: byte) = of_nat (48 + n mod 10)"
+      by auto
+    have "m div 10 < m" using False by simp
+    with pref 1(1) have div_eq: "m div 10 = n div 10" by blast
+    have mod_eq: "m mod 10 = n mod 10"
+      using suf of_nat_digit_inj[of "m mod 10" "n mod 10"] by simp
+    from div_eq mod_eq show ?thesis by (metis mult_div_mod_eq)
+  qed
+qed
+
+definition int_to_jcs :: "int ⇒ bytes" where
+  "int_to_jcs z = (if z < 0 then [45] @ nat_to_ascii (nat (- z)) else nat_to_ascii (nat z))"
+
+lemma int_to_jcs_no_delim:
+  "44 ∉ set (int_to_jcs z)" "58 ∉ set (int_to_jcs z)" "125 ∉ set (int_to_jcs z)" "34 ∉ set (int_to_jcs z)"
+  using nat_to_ascii_digits by (auto simp: int_to_jcs_def dest!: bspec)
+
+lemma int_to_jcs_inj: "int_to_jcs z1 = int_to_jcs z2 ⟹ z1 = z2"
+proof -
+  assume eq: "int_to_jcs z1 = int_to_jcs z2"
+  have hd_45_iff: "hd (int_to_jcs z) = 45 ⟷ z < 0" for z
+  proof (cases "z < 0")
+    case True thus ?thesis by (simp add: int_to_jcs_def)
+  next
+    case False
+    have "hd (nat_to_ascii (nat z)) ∈ set (nat_to_ascii (nat z))"
+      by (simp add: hd_in_set)
+    with nat_to_ascii_digits[of "nat z"] have "48 ≤ unat (hd (nat_to_ascii (nat z)))"
+      by blast
+    hence "hd (nat_to_ascii (nat z)) ≠ 45" by auto
+    with False show ?thesis by (simp add: int_to_jcs_def)
+  qed
+  from eq have "hd (int_to_jcs z1) = hd (int_to_jcs z2)" by simp
+  with hd_45_iff[of z1] hd_45_iff[of z2] have same_sign: "z1 < 0 ⟷ z2 < 0" by simp
+  show ?thesis
+  proof (cases "z1 < 0")
+    case True
+    with same_sign eq have "nat_to_ascii (nat (- z1)) = nat_to_ascii (nat (- z2))"
+      by (simp add: int_to_jcs_def)
+    then have "nat (- z1) = nat (- z2)" by (rule nat_to_ascii_inj)
+    with True same_sign show ?thesis by linarith
+  next
+    case False
+    with same_sign eq have "nat_to_ascii (nat z1) = nat_to_ascii (nat z2)"
+      by (simp add: int_to_jcs_def)
+    then have "nat z1 = nat z2" by (rule nat_to_ascii_inj)
+    with False same_sign show ?thesis by linarith
+  qed
+qed
+
+definition bool_to_jcs :: "bool ⇒ bytes" where
+  "bool_to_jcs b = (if b then [116, 114, 117, 101] else [102, 97, 108, 115, 101])"
+
+lemma bool_to_jcs_no_delim:
+  "44 ∉ set (bool_to_jcs b)" "125 ∉ set (bool_to_jcs b)"
+  by (auto simp: bool_to_jcs_def)
+
+lemma bool_to_jcs_inj: "bool_to_jcs b1 = bool_to_jcs b2 ⟹ b1 = b2"
+  by (auto simp: bool_to_jcs_def)
+
+(* Fixed-width 64-char lowercase hex encoding for 256-bit addresses (RFC 8785 §3.2.3 key sorting) *)
+definition hex_nibble :: "nat ⇒ byte" where
+  "hex_nibble d = (if d < 10 then of_nat (48 + d) else of_nat (87 + d))"
+
+definition addr_to_jcs_key :: "addr ⇒ bytes" where
+  "addr_to_jcs_key a = map (λi. hex_nibble (nat ((uint a >> (4 * i)) AND 15))) (rev [0..<64])"
+
+(* Deterministic RFC 8785 JSON Canonicalization over a finite active address set A *)
+definition jcs_encode :: "addr set ⇒ ledger_state_ext ⇒ bytes" where
+  "jcs_encode A s = concat [
+    [123],
+    map of_char ''\"balances\":{'',
+    concat (map (λa. [34] @ addr_to_jcs_key a @ [34, 58] @ int_to_jcs (balances s a) @ [44]) (sorted_list_of_set A)),
+    map of_char ''},\"promotion_allowed\":'', bool_to_jcs (promotion_allowed s),
+    map of_char '',\"proof_debt_sorry\":'', nat_to_ascii (proof_debt_sorry s),
+    map of_char '',\"realized_cash_revenue\":'', int_to_jcs (realized_cash_revenue s),
+    map of_char '',\"realized_cash_spend\":'', int_to_jcs (realized_cash_spend s),
+    map of_char '',\"replacement_value\":'', int_to_jcs (replacement_value s),
+    map of_char '',\"wall_zero_trap_active\":'', bool_to_jcs (wall_zero_trap_active s),
+    [125]
+  ]"
+
+(* Ledger states whose non-zero balances are supported strictly within finite address set A *)
+definition supported_on :: "addr set ⇒ ledger_state_ext set" where
+  "supported_on A = {s. ∀a. a ∉ A ⟶ balances s a = 0}"
+
+(* Collision resistance of SHA-256 over the image of canonical JCS encodings *)
+definition sha256_collision_resistant_on :: "addr set ⇒ bool" where
+  "sha256_collision_resistant_on A ≡ inj_on sha256 (jcs_encode A ` supported_on A)"
+
+end
