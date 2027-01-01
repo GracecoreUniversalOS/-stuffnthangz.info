@@ -1,0 +1,60 @@
+{
+  "schema_version": "1.0",
+  "protocol": "CIRP-v2.1.2-AUTO-V2.2",
+  "organization": "GracecoreUniversalOS",
+  "project": "GraceCore Universal OS // stuffnthangz.info",
+  "authority": "SHIVA_0x186 (Dr. Ansun Lee Perry)",
+  "canonical_urls": {
+    "github_repo": "https://github.com/GracecoreUniversalOS/-stuffnthangz.info",
+    "github_pages": "https://gracecoreuniversalos.github.io/-stuffnthangz.info/",
+    "context_json": "https://gracecoreuniversalos.github.io/-stuffnthangz.info/context.json",
+    "handoff_md": "https://gracecoreuniversalos.github.io/-stuffnthangz.info/handoff.md",
+    "whatsapp_coadmin_group": "https://chat.whatsapp.com/K69J6e0UkfG4nAsUYO7l3a"
+  },
+  "anchors": {
+    "seq": 39,
+    "seq_hex": "0x0027",
+    "seq038_prev_head": "7b13f513958a330fa16d46d7c3f5781213a34f07d89cccb7db16e9d623e0d926",
+    "seq039_curr_head": "94adf1fda1d8fd0102ce3b9448715cdc7ab97de4b527b6dde0cecb08bfb76f18",
+    "master_pcr0_64": "2eb5c1ef199cfbabe00b789fa54b6c453202faf67eff1d5d5092c7c275e73cd6",
+    "manifest_tag_3": "617",
+    "epoch_delta_s": 725846400,
+    "sync_carrier_hz": 1827
+  },
+  "gctl_wire_spec": {
+    "frame_bytes": 55,
+    "endianness": "big-endian",
+    "magic_hex": "0x4743544C",
+    "udp_port": 9137,
+    "wallzero_hex": "0x4F",
+    "allocs_per_frame": 0
+  },
+  "epistemic_posture": {
+    "ground_state": "0 != empty_set",
+    "proof_debt": {
+      "sorry": 0,
+      "oops": 0,
+      "axiomatization": 0,
+      "oracle": 0
+    },
+    "promotion_allowed": false
+  },
+  "node001_routes": [
+    "GET /",
+    "GET /healthz",
+    "GET /metrics",
+    "GET /api/context",
+    "GET /api/handoff",
+    "GET /api/telemetry",
+    "GET /api/telemetry/grafana",
+    "GET /api/aws/agent-toolkit",
+    "GET /api/amazon",
+    "POST /api/command/virtual",
+    "GET /api/spec",
+    "GET /api/logs",
+    "POST /api/gctl/verify",
+    "GET /api/auth/gemini/login",
+    "GET /api/auth/gemini/callback",
+    "GET /eject.tar.gz"
+  ]
+}

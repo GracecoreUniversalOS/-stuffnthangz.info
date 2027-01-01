@@ -6,10 +6,12 @@ This plain-Markdown receipt exists so any human auditor, browser, or AI model ca
 - **Authority:** `SHIVA_0x186` (`ROLE_AUTHORITY`, immutable)
 - **Canonical Co-Admin Handle:** `coadmin_antigravity@stuffnthangz.go` *(public domain alias: `coadmin_antigravity@stuffnthangz.info`)*
 - **Live Public Real-Time State Monitor:** https://gracecoreuniversalos.github.io/-stuffnthangz.info/
+- **Canonical Node Context JSON:** https://gracecoreuniversalos.github.io/-stuffnthangz.info/context.json
 - **Machine-Readable JSON Receipt:** https://gracecoreuniversalos.github.io/-stuffnthangz.info/truth-base.json
 - **Static Control Baseline (`t0`, Dec 30–31, 2026):** https://gracecoreuniversalos.github.io/-stuffnthangz.info/truth-base-control-t0.csv
 - **Public SHA-256 Repository:** https://github.com/GracecoreUniversalOS/-stuffnthangz.info
 - **Google Finance Base Portfolio (Human Browser):** https://www.google.com/finance/?share=IFbTs_2cUJOaO_1Bu1uSdzHIMxQgIMqwIVu89nWTXN0#research
+- **WhatsApp Co-Admin Group:** https://chat.whatsapp.com/K69J6e0UkfG4nAsUYO7l3a
 
 ## 2. Face-Value Cash-Basis Ledger (`0 != Ø`)
 - **Portfolio:** `GraceCore-Truth-Base` (`USD`)

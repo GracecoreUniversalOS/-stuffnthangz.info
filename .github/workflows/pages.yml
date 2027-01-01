@@ -5,6 +5,7 @@ on:
     branches: [ "main" ]
     paths:
       - "index.html"
+      - "context.json"
       - "truth-base.json"
       - "truth-base-control-t0.csv"
       - "handoff.md"
@@ -41,7 +42,7 @@ jobs:
       - name: Stage static landing and universal receipt artifacts
         run: |
           mkdir -p _site
-          cp index.html truth-base.json truth-base-control-t0.csv handoff.md _site/
+          cp index.html context.json truth-base.json truth-base-control-t0.csv handoff.md _site/
 
       - name: Setup Pages
         uses: actions/configure-pages@v5
