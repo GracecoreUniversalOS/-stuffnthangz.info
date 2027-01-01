@@ -4,6 +4,7 @@ import (
 	"bytes"
 	"crypto/sha256"
 	"encoding/hex"
+	"encoding/json"
 	"fmt"
 	"sort"
 	"testing"
@@ -47,17 +48,16 @@ func (s LedgerStateExt) EncodeJCS() []byte {
 	buf.WriteString(`{"balances":{`)
 
 	keys := make([]string, 0, len(s.Balances))
-	for k, v := range s.Balances {
-		if v != 0 {
-			keys = append(keys, k)
-		}
+	for k := range s.Balances {
+		keys = append(keys, k)
 	}
 	sort.Strings(keys)
 	for i, k := range keys {
 		if i > 0 {
 			buf.WriteByte(',')
 		}
-		fmt.Fprintf(&buf, `"%s":%d`, k, s.Balances[k])
+		keyJSON, _ := json.Marshal(k)
+		fmt.Fprintf(&buf, `%s:%d`, keyJSON, s.Balances[k])
 	}
 
 	fmt.Fprintf(&buf,
