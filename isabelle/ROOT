@@ -2,3 +2,4 @@ session GraceCore_Finance = "HOL-Library" +
   options [document = false, quick_and_dirty = false]
   theories
     GraceCore_Finance_Invariants
+    GraceCore_Google_Finance_Ingress
