@@ -76,3 +76,36 @@ jobs:
 
           print("ALL_TRUTH_BASE_AND_ETHICS_INVARIANTS_VERIFIED")
           PY
+
+      - name: Verify Isabelle zero proof debt and Section 5 t0 genesis theorem
+        run: |
+          python3 - <<'PY'
+          import glob, re, sys
+
+          def strip_nested_comments(s):
+              out, depth, i = [], 0, 0
+              while i < len(s):
+                  if s[i:i+2] == "(*":
+                      depth += 1
+                      i += 2
+                  elif s[i:i+2] == "*)" and depth > 0:
+                      depth -= 1
+                      i += 2
+                  else:
+                      if depth == 0:
+                          out.append(s[i])
+                      i += 1
+              return "".join(out)
+
+          thy_files = sorted(glob.glob("isabelle/*.thy"))
+          assert thy_files, "No Isabelle .thy files found under isabelle/"
+          for path in thy_files:
+              text = strip_nested_comments(open(path, encoding="utf-8").read())
+              if re.search(r"\b(sorry|axiomatization|oops|oracle)\b", text):
+                  print(f"Proof debt found in {path}")
+                  sys.exit(1)
+
+          fin_thy = open("isabelle/GraceCore_Finance_Invariants.thy", encoding="utf-8").read()
+          assert "theorem t0_genesis_state_root_invariant:" in fin_thy, "Missing Section 5 theorem"
+          print("ALL_ISABELLE_PROOF_DEBT_AND_SECTION5_VERIFIED")
+          PY
