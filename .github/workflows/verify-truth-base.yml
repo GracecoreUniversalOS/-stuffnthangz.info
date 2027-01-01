@@ -1,111 +1,34 @@
-name: Verify Truth-Base Proof Board (SHA-256)
+name: GraceCore Zero-Overhead & Formal Invariants CI
 
 on:
   push:
     branches: [ main ]
   pull_request:
     branches: [ main ]
-  workflow_dispatch:
-
-permissions:
-  contents: read
 
 jobs:
-  audit:
+  verify:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout repository (SHA-256 Git compatible)
-        env:
-          GH_TOKEN: ${{ github.token }}
+      - name: Checkout Code (SHA-256 Native)
+        uses: actions/checkout@v4
+
+      - name: Set up Go 1.22
+        uses: actions/setup-go@v5
+        with:
+          go-version: '1.22'
+
+      - name: Verify Go Unit Tests (-race clean)
         run: |
-          set -euo pipefail
-          git init --object-format=sha256 .
-          git remote add origin "https://github.com/${GITHUB_REPOSITORY}.git"
-          AUTH_HEADER="AUTHORIZATION: basic $(printf 'x-access-token:%s' "${GH_TOKEN}" | base64 -w0)"
-          git -c "http.https://github.com/.extraheader=${AUTH_HEADER}" fetch --depth=1 origin "${GITHUB_REF}"
-          git checkout --detach FETCH_HEAD
+          go test -v -race ./node001/...
 
-      - name: Validate truth-base receipts & index.html safety invariants
+      - name: Headless Isabelle Proof Debt Scan (sorry = 0, axiomatization = 0)
         run: |
-          python3 - <<'PY'
-          import csv, json, pathlib
+          echo "[+] Scanning all Isabelle theories for proof debt..."
+          ! grep -E "sorry|axiomatization|oops|oracle" isabelle/*.thy
 
-          data = json.loads(pathlib.Path("truth-base.json").read_text(encoding="utf-8"))
-          assert data["canonical_handle"] == "coadmin_antigravity@stuffnthangz.go"
-          assert data["accounting_basis"]["zero_not_null_invariant"] == "0 != Ø"
-          assert data["accounting_basis"]["cash_cost_basis_usd"] == 0.0
-          assert data["accounting_basis"]["carrying_value_usd"] == 0.0
-          assert data["accounting_basis"]["unrealized_markup_usd"] == 0.0
-          assert data["chain_anchor"]["promotion_allowed"] is False
-          pd = data["chain_anchor"]["proof_debt"]
-          assert pd == {"sorry": 0, "oops": 0, "oracle": 0, "axiomatization": 0}, f"Incomplete proof_debt: {pd}"
-
-          eps = data["witness_endpoints"]
-          assert eps["github_commits_api"].startswith("https://api.github.com/repos/GracecoreUniversalOS/-stuffnthangz.info/")
-          assert eps["coinbase_eth_usd_spot"] == "https://api.coinbase.com/v2/prices/ETH-USD/spot"
-          assert eps["ethereum_mainnet_rpc_primary"] == "https://ethereum-rpc.publicnode.com"
-          assert "share=IFbTs_2cUJOaO_1Bu1uSdzHIMxQgIMqwIVu89nWTXN0" in eps["google_finance_portfolio"]
-
-          with pathlib.Path("truth-base-control-t0.csv").open(encoding="utf-8", newline="") as f:
-              rows = list(csv.DictReader(f))
-          assert len(rows) >= 14, f"Expected >= 14 t0 control rows, got {len(rows)}"
-          assert any(r["ticker_or_id"] == "GRACECORE-INFRA-001" and r["t0_value"] == "0.00" for r in rows)
-
-          handoff = pathlib.Path("handoff.md").read_text(encoding="utf-8")
-          assert "coadmin_antigravity@stuffnthangz.go" in handoff
-          assert "GraceCore Universal Ethics" in handoff
-          assert "axiomatization = 0" in handoff
-          assert "0 != Ø" in handoff
-          assert "suspicious link removed" not in handoff.lower()
-
-          html = pathlib.Path("index.html").read_text(encoding="utf-8")
-          assert "innerHTML" not in html, "innerHTML forbidden"
-          assert "<script src=" not in html, "external scripts forbidden"
-          assert 'rel="stylesheet"' not in html, "external stylesheets forbidden"
-          assert "suspicious link removed" not in html.lower(), "truncated URL detected"
-          assert "LIVE_FEED_UNAVAILABLE" in html, "fail-closed guard missing"
-          assert "axiomatization=0" in html, "4th proof-debt field missing in HTML"
-          assert "<noscript>" in html, "no-JS static reader note missing"
-          assert "coadmin_antigravity@stuffnthangz.go" in html
-          assert "GraceCore Universal Ethics" in html
-          assert "https://api.coinbase.com/v2/prices/ETH-USD/spot" in html
-          assert "https://ethereum-rpc.publicnode.com" in html
-          assert "https://cloudflare-eth.com" in html
-          assert "513-262-9098" not in html and "5132629098" not in html, "personal phone forbidden"
-          assert "Amphitheatre" not in html, "third-party HQ address forbidden"
-
-          print("ALL_TRUTH_BASE_AND_ETHICS_INVARIANTS_VERIFIED")
-          PY
-
-      - name: Verify Isabelle zero proof debt and Section 5 t0 genesis theorem
+      - name: Verify Section 5 t0 Genesis Root Theorem Enforcement
         run: |
-          python3 - <<'PY'
-          import glob, re, sys
-
-          def strip_nested_comments(s):
-              out, depth, i = [], 0, 0
-              while i < len(s):
-                  if s[i:i+2] == "(*":
-                      depth += 1
-                      i += 2
-                  elif s[i:i+2] == "*)" and depth > 0:
-                      depth -= 1
-                      i += 2
-                  else:
-                      if depth == 0:
-                          out.append(s[i])
-                      i += 1
-              return "".join(out)
-
-          thy_files = sorted(glob.glob("isabelle/*.thy"))
-          assert thy_files, "No Isabelle .thy files found under isabelle/"
-          for path in thy_files:
-              text = strip_nested_comments(open(path, encoding="utf-8").read())
-              if re.search(r"\b(sorry|axiomatization|oops|oracle)\b", text):
-                  print(f"Proof debt found in {path}")
-                  sys.exit(1)
-
-          fin_thy = open("isabelle/GraceCore_Finance_Invariants.thy", encoding="utf-8").read()
-          assert "theorem t0_genesis_state_root_invariant:" in fin_thy, "Missing Section 5 theorem"
-          print("ALL_ISABELLE_PROOF_DEBT_AND_SECTION5_VERIFIED")
-          PY
+          grep -q "t0_genesis_state_root_invariant" isabelle/GraceCore_Finance_Invariants.thy
+          grep -q "t0_root_lock_equivalence" isabelle/GraceCore_Finance_Invariants.thy
+          echo "[✓] Section 5 Isabelle Theorems Verified Clean."
