@@ -241,6 +241,8 @@ func main() {
 	http.HandleFunc("/api/enterprise/billing", handleEnterpriseBilling)
 	http.HandleFunc("/api/biofilm/expansion", handleBiofilmExpansionIngress)
 	http.HandleFunc("/api/swarm/forensics", handleSwarmForensicsIngress)
+	http.HandleFunc("/api/enterprise/suite", handleEnterpriseSuiteProvisioning)
+	http.HandleFunc("/api/gemma4/connections", handleGemma4SwarmConnections)
 	http.HandleFunc("/api/finance/live", handleGoogleFinanceLive)
 	http.HandleFunc("/api/finance/ingress", handleFinanceAnomalyIngress)
 	http.HandleFunc("/api/storage/manifest", handleStorageManifestIngress)

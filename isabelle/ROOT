@@ -4,3 +4,4 @@ session GraceCore_Finance = "HOL-Library" +
     GraceCore_Finance_Invariants
     GraceCore_Google_Finance_Ingress
     GraceCore_Aegis_Nexus_Probes
+    GraceCore_Gemma4_BusinessSuite
