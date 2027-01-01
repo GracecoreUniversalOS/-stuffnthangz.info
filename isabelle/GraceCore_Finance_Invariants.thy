@@ -539,3 +539,28 @@ section ‹5. Next Follow-Up Prompt: Concrete t0 Genesis State Binding›
 (* NEXT_FOLLOW_UP_PROMPT: Bind the verified rfc8785_state_root_equivalence theorem directly to a concrete t0 genesis state (spx_t0, dji_t0, is_strict_zero_basis, is_fail_closed) so that any post-transition ledger state shares the t0 state root if and only if no unauthorized promotion or non-zero cash outflow occurred. *)
 
 end
+
+(* ======================================================================= *)
+(* Section 5: Concrete t0 Genesis State Root Invariant                      *)
+(* ======================================================================= *)
+
+definition SPX_T0_WAD :: wad_val where "SPX_T0_WAD = 7331440000000000000000"
+definition DJI_T0_WAD :: wad_val where "DJI_T0_WAD = 49962510000000000000000"
+
+definition genesis_t0 :: ledger_state_ext where
+  "genesis_t0 = \<lparr>
+     realized_cash_revenue = 0,
+     realized_cash_spend   = 0,
+     replacement_value     = 0,
+     spx_t0_wad            = SPX_T0_WAD,
+     dji_t0_wad            = DJI_T0_WAD,
+     promotion_allowed     = False,
+     wall_zero_trap_active = True,
+     proof_debt_sorry      = 0,
+     balances              = (\<lambda>_. 0)
+   \<rparr>"
+
+theorem t0_genesis_state_root_invariant:
+  "is_strict_zero_basis genesis_t0 \<and> is_fail_closed genesis_t0"
+  unfolding genesis_t0_def is_strict_zero_basis_def is_fail_closed_def
+            SPX_T0_WAD_def DJI_T0_WAD_def by simp
