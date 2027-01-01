@@ -241,6 +241,7 @@ func main() {
 	http.HandleFunc("/api/enterprise/billing", handleEnterpriseBilling)
 	http.HandleFunc("/api/swarm/forensics", handleSwarmForensicsIngress)
 	http.HandleFunc("/api/finance/ingress", handleFinanceAnomalyIngress)
+	http.HandleFunc("/api/storage/manifest", handleStorageManifestIngress)
 	http.HandleFunc("/api/context", handleContext)
 	http.HandleFunc("/api/logs", handleLogs)
 	http.HandleFunc("/api/spec", handleSpec)
