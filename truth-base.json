@@ -110,7 +110,10 @@
     },
     "hot_path_allocs": "0 B/op, 0 allocs/op",
     "fail_closed_code": "0x4F",
-    "promotion_allowed": false
+    "promotion_allowed": false,
+    "t0_genesis_jcs_sha256": "d313e38b79bf4ced0d674fe0e516a065dbdb8640e4ee93690d31ffde75bd825c",
+    "t0_genesis_jcs_bytes": 163,
+    "t0_genesis_jcs_canonical": "{\"balances\":{},\"promotion_allowed\":false,\"proof_debt_sorry\":0,\"realized_cash_revenue\":0,\"realized_cash_spend\":0,\"replacement_value\":0,\"wall_zero_trap_active\":true}"
   },
   "ethics_boundary": {
     "public_surface": "Open real-time state monitor, live API telemetry, face-value cash accounting, and wire-level verification invariants.",

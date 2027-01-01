@@ -28,7 +28,7 @@ jobs:
       - name: Validate truth-base receipts & index.html safety invariants
         run: |
           python3 - <<'PY'
-          import csv, json, pathlib
+          import csv, hashlib, json, pathlib
 
           data = json.loads(pathlib.Path("truth-base.json").read_text(encoding="utf-8"))
           assert data["canonical_handle"] == "coadmin_antigravity@stuffnthangz.go"
@@ -39,6 +39,14 @@ jobs:
           assert data["chain_anchor"]["promotion_allowed"] is False
           pd = data["chain_anchor"]["proof_debt"]
           assert pd == {"sorry": 0, "oops": 0, "oracle": 0, "axiomatization": 0}, f"Incomplete proof_debt: {pd}"
+
+          canonical_bytes = data["chain_anchor"]["t0_genesis_jcs_canonical"].encode("utf-8")
+          assert len(canonical_bytes) == 163
+          assert data["chain_anchor"]["t0_genesis_jcs_bytes"] == 163
+          recomputed_t0 = hashlib.sha256(canonical_bytes).hexdigest()
+          assert recomputed_t0 == data["chain_anchor"]["t0_genesis_jcs_sha256"], (
+              f"Recomputed {recomputed_t0} != pinned {data['chain_anchor']['t0_genesis_jcs_sha256']}"
+          )
 
           eps = data["witness_endpoints"]
           assert eps["github_commits_api"].startswith("https://api.github.com/repos/GracecoreUniversalOS/-stuffnthangz.info/")
@@ -73,6 +81,7 @@ jobs:
           assert "https://cloudflare-eth.com" in html
           assert "513-262-9098" not in html and "5132629098" not in html, "personal phone forbidden"
           assert "Amphitheatre" not in html, "third-party HQ address forbidden"
+          assert recomputed_t0 in html, "t0_genesis_jcs_sha256 missing in index.html"
 
           print("ALL_TRUTH_BASE_AND_ETHICS_INVARIANTS_VERIFIED")
           PY
