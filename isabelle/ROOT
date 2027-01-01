@@ -1,0 +1,4 @@
+session GraceCore_Finance = Main +
+  options [document = false, quick_and_dirty = false]
+  theories
+    GraceCore_Finance_Invariants
