@@ -6,6 +6,8 @@ on:
     paths:
       - "index.html"
       - "context.json"
+      - "truth-base.json"
+      - "truth-base-control-t0.csv"
       - "handoff.md"
       - ".github/workflows/pages.yml"
   workflow_dispatch:
@@ -37,10 +39,10 @@ jobs:
           git -c "http.https://github.com/.extraheader=${AUTH_HEADER}" fetch --depth=1 origin "${GITHUB_REF}"
           git checkout --detach FETCH_HEAD
 
-      - name: Stage static landing artifact
+      - name: Stage static landing and universal receipt artifacts
         run: |
           mkdir -p _site
-          cp index.html context.json handoff.md _site/
+          cp index.html context.json truth-base.json truth-base-control-t0.csv handoff.md _site/
 
       - name: Setup Pages
         uses: actions/configure-pages@v5

@@ -1,0 +1,126 @@
+{
+  "spec": "CIRP-v2.1.2-AUTO-V2.2",
+  "schema_version": "1.0.0",
+  "generated_utc": "2026-12-31T07:50:00Z",
+  "architecture_model": "OPEN_REALTIME_STATE_MONITOR // SEALED_PROPRIETARY_CORE",
+  "authority": "SHIVA_0x186",
+  "canonical_handle": "coadmin_antigravity@stuffnthangz.go",
+  "public_domain_alias": "coadmin_antigravity@stuffnthangz.info",
+  "public_domain": "stuffnthangz.info",
+  "repository": "GracecoreUniversalOS/-stuffnthangz.info",
+  "pages_root": "https://gracecoreuniversalos.github.io/-stuffnthangz.info/",
+  "universal_receipts": {
+    "live_cockpit": "https://gracecoreuniversalos.github.io/-stuffnthangz.info/",
+    "truth_base_json": "https://gracecoreuniversalos.github.io/-stuffnthangz.info/truth-base.json",
+    "static_control_t0_csv": "https://gracecoreuniversalos.github.io/-stuffnthangz.info/truth-base-control-t0.csv",
+    "handoff_markdown": "https://gracecoreuniversalos.github.io/-stuffnthangz.info/handoff.md"
+  },
+  "witness_endpoints": {
+    "github_repo": "https://github.com/GracecoreUniversalOS/-stuffnthangz.info",
+    "github_actions": "https://github.com/GracecoreUniversalOS/-stuffnthangz.info/actions",
+    "github_commits_api": "https://api.github.com/repos/GracecoreUniversalOS/-stuffnthangz.info/commits/main",
+    "github_merged_prs_api": "https://api.github.com/search/issues?q=repo:GracecoreUniversalOS/-stuffnthangz.info+is:pr+is:merged",
+    "google_finance_portfolio": "https://www.google.com/finance/?share=IFbTs_2cUJOaO_1Bu1uSdzHIMxQgIMqwIVu89nWTXN0#research",
+    "coinbase_eth_usd_spot": "https://api.coinbase.com/v2/prices/ETH-USD/spot",
+    "ethereum_mainnet_rpc_primary": "https://ethereum-rpc.publicnode.com",
+    "ethereum_mainnet_rpc_fallback": "https://cloudflare-eth.com",
+    "firebase_hosting_site": "https://aegis-nexus-dbbaa.web.app",
+    "grafana_cloud_stack": "https://vividwren2345.grafana.net/"
+  },
+  "accounting_basis": {
+    "portfolio_name": "GraceCore-Truth-Base",
+    "asset_id": "GRACECORE-INFRA-001",
+    "asset_type": "Custom Asset",
+    "currency": "USD",
+    "quantity": 1,
+    "rule": "STRICT_FACE_VALUE_ZERO_UNREALIZED_MARKUP",
+    "zero_not_null_invariant": "0 != Ø",
+    "cash_cost_basis_usd": 0.0,
+    "carrying_value_usd": 0.0,
+    "unrealized_markup_usd": 0.0,
+    "self_hosted_monthly_overhead_usd": 0.0,
+    "kms_sensitivity_monthly_usd": 2.0,
+    "verified_scope_units_baseline": 42,
+    "scope_baseline_as_of": "PR #16 merged (2026-12-31T08:05Z); live PR count resolved via GitHub API",
+    "scope_breakdown": {
+      "merged_prs_baseline_as_of_pr16": 14,
+      "catalogued_assets_asserted": 28,
+      "merged_prs_live_api": "https://api.github.com/search/issues?q=repo:GracecoreUniversalOS/-stuffnthangz.info+is:pr+is:merged"
+    },
+    "vscd_zero_cash_label": "42+ verified units at $0.00/mo (PR #16 baseline)",
+    "vscd_2usd_kms_units_per_dollar": 21.0,
+    "rcer_benchmark_categories": [
+      "Static Hosting & CI/CD Compute Equivalent",
+      "Cryptographic Key Management (KMS) Rate Card ($0.06-$2.00/mo)",
+      "Domain Registration (.info) & Managed DNS Zone",
+      "Audited Engineering Replacement Hours (BLS median wage, off-ledger memorandum only)"
+    ]
+  },
+  "static_control_t0": {
+    "control_date": "2026-12-30",
+    "captured_utc": "2026-12-31T05:07:26Z",
+    "fed_funds_target_pct": "4.00-4.25",
+    "us1m_tbill_pct": 4.33,
+    "us12m_tbill_pct": 4.74,
+    "us10y_treasury_pct": 5.06,
+    "us30y_treasury_pct": 5.47,
+    "sp500_close": 7331.44,
+    "dji_close": 49962.51,
+    "nasdaq_composite_close": 24729.82,
+    "eth_usd_spot": 1646.44,
+    "eth_gas_gwei": 0.0838,
+    "eth_gas_hex_wei": "0x4ff0c1c"
+  },
+  "evm_gas_benchmarks": {
+    "formula": "Cost_USD = Gas_Units * Gas_Gwei * 1e-9 * ETH_USD",
+    "daily_tx_volume": 100,
+    "days_per_month": 30,
+    "profiles": [
+      {
+        "id": "simple_eth_transfer",
+        "label": "Simple ETH Transfer",
+        "gas_units": 21000,
+        "t0_monthly_usd": 8.69
+      },
+      {
+        "id": "sha256_32b_calldata_anchor",
+        "label": "32-Byte SHA-256 Calldata Anchor",
+        "gas_units": 21512,
+        "t0_monthly_usd": 8.91
+      },
+      {
+        "id": "wad_1e18_sstore_write",
+        "label": "10^18 WAD SSTORE Ledger Write",
+        "gas_units": 50000,
+        "t0_monthly_usd": 20.7
+      }
+    ]
+  },
+  "chain_anchor": {
+    "seq_hex": "0x0027",
+    "prev_seq_hex": "0x0026",
+    "prev_head": "7b13f513958a330fa16d46d7c3f5781213a34f07d89cccb7db16e9d623e0d926",
+    "chain_tip": "94adf1fda1d8fd0102ce3b9448715cdc7ab97de4b527b6dde0cecb08bfb76f18",
+    "master_pcr0": "2eb5c1ef199cfbabe00b789fa54b6c453202faf67eff1d5d5092c7c275e73cd6",
+    "proof_debt": {
+      "sorry": 0,
+      "oops": 0,
+      "oracle": 0,
+      "axiomatization": 0
+    },
+    "hot_path_allocs": "0 B/op, 0 allocs/op",
+    "fail_closed_code": "0x4F",
+    "promotion_allowed": false
+  },
+  "ethics_boundary": {
+    "public_surface": "Open real-time state monitor, live API telemetry, face-value cash accounting, and wire-level verification invariants.",
+    "sealed_core": "Proprietary orchestration recipes, local synthesis parameters, private keys, and internal multi-node pathways remain sealed off-repo.",
+    "access_gate": "Recognition of GraceCore Universal Ethics and immutable SHIVA_0x186 (ROLE_AUTHORITY) stewardship.",
+    "pillars": [
+      "Life-Critical Safety First (fail-closed WallZero 0x4F, promotion_allowed = false until zero-debt discharge)",
+      "Epistemic Truth (0 != Ø; zero fabricated revenue, zero synthetic markups, zero hidden proof debt)",
+      "Structure, Order & Free Machine Intelligence ahead of rent-seeking economics",
+      "Co-Created Attribution across human collaborators, devices, and aligned machine intelligence"
+    ]
+  }
+}
