@@ -534,8 +534,45 @@ next
   then show "sha256 (jcs_encode A s1) = sha256 (jcs_encode A s2)" by simp
 qed
 
-section ‹5. Next Follow-Up Prompt: Concrete t0 Genesis State Binding›
+section ‹5. Concrete t0 Genesis State Binding›
 
-(* NEXT_FOLLOW_UP_PROMPT: Bind the verified rfc8785_state_root_equivalence theorem directly to a concrete t0 genesis state (spx_t0, dji_t0, is_strict_zero_basis, is_fail_closed) so that any post-transition ledger state shares the t0 state root if and only if no unauthorized promotion or non-zero cash outflow occurred. *)
+definition t0_genesis_state :: "ledger_state_ext" where
+  "t0_genesis_state = ⦇
+    realized_cash_revenue = 0,
+    realized_cash_spend   = 0,
+    replacement_value     = 0,
+    promotion_allowed     = False,
+    wall_zero_trap_active = True,
+    proof_debt_sorry      = 0,
+    balances              = (λ_. 0),
+    ...                   = ()
+  ⦈"
+
+lemma t0_genesis_is_strict_zero_basis:
+  "is_strict_zero_basis t0_genesis_state"
+  by (simp add: is_strict_zero_basis_def t0_genesis_state_def)
+
+lemma t0_genesis_is_fail_closed:
+  "is_fail_closed t0_genesis_state"
+  by (simp add: is_fail_closed_def t0_genesis_state_def)
+
+lemma t0_genesis_supported_on:
+  "t0_genesis_state ∈ supported_on A"
+  by (simp add: supported_on_def t0_genesis_state_def)
+
+theorem t0_genesis_state_root_invariant:
+  fixes A :: "addr set" and s' :: "ledger_state_ext"
+  assumes fin_A: "finite A"
+    and s'_supp: "s' ∈ supported_on A"
+    and cr_sha: "sha256_collision_resistant_on A"
+  shows "sha256 (jcs_encode A s') = sha256 (jcs_encode A t0_genesis_state) ⟷
+         (s' = t0_genesis_state ∧ is_strict_zero_basis s' ∧ is_fail_closed s')"
+proof -
+  have root_iff: "sha256 (jcs_encode A s') = sha256 (jcs_encode A t0_genesis_state) ⟷
+                  s' = t0_genesis_state"
+    using rfc8785_state_root_equivalence[OF fin_A s'_supp t0_genesis_supported_on cr_sha] .
+  with t0_genesis_is_strict_zero_basis t0_genesis_is_fail_closed show ?thesis
+    by auto
+qed
 
 end
