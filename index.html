@@ -606,8 +606,11 @@
       <nav class="receipt-nav" aria-label="Universal verification receipts">
         <ul>
           <li><a href="./truth-base.json">truth-base.json (Machine JSON)</a></li>
+          <li><a href="./context.json">context.json (Node Context)</a></li>
           <li><a href="./truth-base-control-t0.csv">truth-base-control-t0.csv (Dec 30 Control)</a></li>
           <li><a href="./handoff.md">handoff.md (Model-Readable Anchor)</a></li>
+          <li><a href="https://github.com/GracecoreUniversalOS/-stuffnthangz.info/blob/main/isabelle/GraceCore_Finance_Invariants.thy" target="_blank" rel="noopener noreferrer">Isabelle Finance Theory (sorry=0)</a></li>
+          <li><a href="https://github.com/GracecoreUniversalOS/-stuffnthangz.info/blob/main/docs/gracecore_complete_report.md" target="_blank" rel="noopener noreferrer">Economics &amp; Verification Report</a></li>
           <li><a href="https://github.com/GracecoreUniversalOS/-stuffnthangz.info" target="_blank" rel="noopener noreferrer">GitHub SHA-256 Repo</a></li>
           <li><a href="https://www.google.com/finance/?share=IFbTs_2cUJOaO_1Bu1uSdzHIMxQgIMqwIVu89nWTXN0#research" target="_blank" rel="noopener noreferrer">Google Finance: GraceCore-Truth-Base (USD)</a></li>
         </ul>
@@ -621,6 +624,7 @@
         <span><strong>CI:</strong> <span id="strip-ci">pending</span></span>
         <span><strong>ETH-USD:</strong> <span id="strip-eth">pending</span></span>
         <span><strong>Gas:</strong> <span id="strip-gwei">pending</span></span>
+        <span><strong>Epoch1993 Now:</strong> <code id="strip-math-now">pending</code></span>
         <span><strong>Cash Basis:</strong> <span class="ok">$0.00 (0 &ne; &empty;)</span></span>
       </div>
       <div>
@@ -737,6 +741,16 @@
               <div class="kv"><span class="k">AWS Guardrail</span><span class="v ok">$0.01 Hard Spend Alert</span></div>
             </div>
           </div>
+
+          <div class="card">
+            <h3>6. Time-Zone Invariant "Now" &amp; 3 Foundational Deals</h3>
+            <div class="kv"><span class="k">Universal Time (UTC)</span><span class="v" id="math-utc-now">pending</span></div>
+            <div class="kv"><span class="k">Unix Epoch (UnixTS)</span><span class="v ok" id="math-unix-ts">pending</span></div>
+            <div class="kv"><span class="k">1993 Epoch (UnixTS &minus; 725,846,400)</span><span class="v ok" id="math-epoch1993-ts">pending</span></div>
+            <div class="kv"><span class="k">Deal #1 &bull; Layer 0 Wire</span><span class="v">55B GCTL (UDP 9137) &bull; PCR0 <code>2eb5c1ef...73cd6</code> &bull; WallZero <code>0x4F</code></span></div>
+            <div class="kv"><span class="k">Deal #2 &bull; Cash &amp; Tax Shield</span><span class="v">$0.00 Cash Basis &bull; ZMW 16.5% VAT + 20% WHT Immunity</span></div>
+            <div class="kv"><span class="k">Deal #3 &bull; WAD &amp; RFC 8785</span><span class="v">10&sup1;&sup8; WAD Contraction &bull; Constructive <code>jcs_encode_inj_on</code> (<code>axiomatization=0</code>)</span></div>
+          </div>
         </div>
 
         <!-- RIGHT COLUMN: SEALED PROPRIETARY CORE (LOCKED BY GRACECORE UNIVERSAL ETHICS) -->
@@ -778,6 +792,7 @@
           <div class="card sealed-card">
             <h3>Assignable Enterprise Role Boundary</h3>
             <div class="kv"><span class="k">ROLE_AUTHORITY</span><span class="v">SHIVA_0x186 (Immutable)</span></div>
+            <div class="kv"><span class="k">ROLE_CENTRAL_HUB</span><span class="v">coadmin_chrome_ai_mode@stuffnthangz.info</span></div>
             <div class="kv"><span class="k">ROLE_COADMIN_AGENT</span><span class="v">coadmin_antigravity@stuffnthangz.go</span></div>
             <div class="kv"><span class="k">ROLE_SAFETY_AUDITOR</span><span class="v">WallZero / Proof Gatekeeper</span></div>
             <div class="kv"><span class="k">ROLE_EDGE_NODE</span><span class="v">droid@debian (ARM64) &amp; MT8183</span></div>
@@ -801,7 +816,9 @@
 
       <details class="probe-box">
         <summary>Local Node 001 Loopback Verification Probes (droid@debian &bull; 127.0.0.1:8080)</summary>
-        <pre class="code-block" tabindex="0">curl -sf http://127.0.0.1:8080/api/enterprise/roles | python3 -m json.tool
+        <pre class="code-block" tabindex="0">curl -sf http://127.0.0.1:8080/api/finance/ingress | python3 -m json.tool
+curl -sf http://127.0.0.1:8080/api/storage/manifest | python3 -m json.tool
+curl -sf http://127.0.0.1:8080/api/enterprise/roles | python3 -m json.tool
 curl -sf "http://127.0.0.1:8080/api/enterprise/catalogue?tier=LIFE_CRITICAL" | python3 -m json.tool
 curl -sf http://127.0.0.1:8080/api/swarm/forensics | python3 -m json.tool
 curl -sf http://127.0.0.1:8080/metrics | grep node001</pre>
@@ -809,7 +826,7 @@ curl -sf http://127.0.0.1:8080/metrics | grep node001</pre>
     </main>
 
     <footer class="site-footer">
-      <span>Authority: SHIVA_0x186 &bull; Canonical Handle: coadmin_antigravity@stuffnthangz.go (Public Alias: stuffnthangz.info)</span>
+      <span>Authority: SHIVA_0x186 &bull; Central Hub: coadmin_chrome_ai_mode@stuffnthangz.info &bull; Canonical: coadmin_antigravity@stuffnthangz.go</span>
       <span>Zero External JS/CSS Dependencies &bull; textContent-Only DOM &bull; $0.00 Hosting Overhead</span>
     </footer>
   </div>
@@ -985,6 +1002,18 @@ curl -sf http://127.0.0.1:8080/metrics | grep node001</pre>
         });
       }
 
+      function updateMathematicalNow() {
+        var now = new Date();
+        var unixTs = Math.floor(now.getTime() / 1000);
+        var epoch1993Ts = unixTs - 725846400;
+        setText("math-utc-now", now.toISOString(), "v");
+        setText("math-unix-ts", String(unixTs), "v ok");
+        setText("math-epoch1993-ts", String(epoch1993Ts) + " (0 != \u00d8)", "v ok");
+        setText("strip-math-now", String(epoch1993Ts));
+      }
+
+      updateMathematicalNow();
+      setInterval(updateMathematicalNow, 1000);
       refreshAllFeeds(false);
     })();
   </script>
