@@ -360,4 +360,182 @@ definition supported_on :: "addr set ⇒ ledger_state_ext set" where
 definition sha256_collision_resistant_on :: "addr set ⇒ bool" where
   "sha256_collision_resistant_on A ≡ inj_on sha256 (jcs_encode A ` supported_on A)"
 
+section ‹4B. Constructive Proof of JCS Injectivity & State-Root Equivalence›
+
+lemma nat_to_ascii_no_delim:
+  "44 ∉ set (nat_to_ascii n)" "125 ∉ set (nat_to_ascii n)"
+  using nat_to_ascii_digits by (auto dest!: bspec)
+
+lemma append_delim_inj:
+  assumes "d ∉ set xs1" "d ∉ set xs2" and "xs1 @ d # ys1 = xs2 @ d # ys2"
+  shows "xs1 = xs2 ∧ ys1 = ys2"
+  using assms
+proof (induction xs1 arbitrary: xs2)
+  case Nil then show ?case by (cases xs2) auto
+next
+  case (Cons x xs1) then show ?case by (cases xs2) auto
+qed
+
+lemma addr_to_jcs_key_len[simp]: "length (addr_to_jcs_key a) = 64"
+  by (simp add: addr_to_jcs_key_def)
+
+lemma balances_entries_inj:
+  fixes ks :: "addr list" and b1 b2 :: "addr ⇒ wad"
+  assumes "concat (map (λa. [34] @ addr_to_jcs_key a @ [34, 58] @ int_to_jcs (b1 a) @ [44]) ks) =
+           concat (map (λa. [34] @ addr_to_jcs_key a @ [34, 58] @ int_to_jcs (b2 a) @ [44]) ks)"
+  shows "∀a ∈ set ks. b1 a = b2 a"
+  using assms
+proof (induction ks)
+  case Nil then show ?case by simp
+next
+  case (Cons a ks)
+  let ?tail1 = "concat (map (λx. [34] @ addr_to_jcs_key x @ [34, 58] @ int_to_jcs (b1 x) @ [44]) ks)"
+  let ?tail2 = "concat (map (λx. [34] @ addr_to_jcs_key x @ [34, 58] @ int_to_jcs (b2 x) @ [44]) ks)"
+  have eq_stripped: "int_to_jcs (b1 a) @ 44 # ?tail1 = int_to_jcs (b2 a) @ 44 # ?tail2"
+    using Cons.prems by simp
+  have split: "int_to_jcs (b1 a) = int_to_jcs (b2 a) ∧ ?tail1 = ?tail2"
+    using append_delim_inj[OF int_to_jcs_no_delim(1) int_to_jcs_no_delim(1) eq_stripped] .
+  have head_eq: "b1 a = b2 a" using int_to_jcs_inj split by blast
+  have tail_eq: "∀x ∈ set ks. b1 x = b2 x" using Cons.IH split by blast
+  show ?case using head_eq tail_eq by simp
+qed
+
+theorem jcs_encode_inj_on:
+  assumes fin_A: "finite A"
+  shows "inj_on (jcs_encode A) (supported_on A)"
+proof (rule inj_onI)
+  fix s1 s2 :: ledger_state_ext
+  assume s1_supp: "s1 ∈ supported_on A"
+    and s2_supp: "s2 ∈ supported_on A"
+    and enc_eq: "jcs_encode A s1 = jcs_encode A s2"
+
+  let ?B1 = "concat (map (λa. [34] @ addr_to_jcs_key a @ [34, 58] @ int_to_jcs (balances s1 a) @ [44]) (sorted_list_of_set A))"
+  let ?B2 = "concat (map (λa. [34] @ addr_to_jcs_key a @ [34, 58] @ int_to_jcs (balances s2 a) @ [44]) (sorted_list_of_set A))"
+
+  have no_rbrace_B1: "125 ∉ set ?B1"
+    using int_to_jcs_no_delim(3) by (auto simp: addr_to_jcs_key_def hex_nibble_def unat_of_nat)
+  have no_rbrace_B2: "125 ∉ set ?B2"
+    using int_to_jcs_no_delim(3) by (auto simp: addr_to_jcs_key_def hex_nibble_def unat_of_nat)
+
+  have stripped_hdr:
+    "?B1 @ 125 # (map of_char '',\"promotion_allowed\":'' @ bool_to_jcs (promotion_allowed s1) @
+       map of_char '',\"proof_debt_sorry\":'' @ nat_to_ascii (proof_debt_sorry s1) @
+       map of_char '',\"realized_cash_revenue\":'' @ int_to_jcs (realized_cash_revenue s1) @
+       map of_char '',\"realized_cash_spend\":'' @ int_to_jcs (realized_cash_spend s1) @
+       map of_char '',\"replacement_value\":'' @ int_to_jcs (replacement_value s1) @
+       map of_char '',\"wall_zero_trap_active\":'' @ bool_to_jcs (wall_zero_trap_active s1) @ [125]) =
+     ?B2 @ 125 # (map of_char '',\"promotion_allowed\":'' @ bool_to_jcs (promotion_allowed s2) @
+       map of_char '',\"proof_debt_sorry\":'' @ nat_to_ascii (proof_debt_sorry s2) @
+       map of_char '',\"realized_cash_revenue\":'' @ int_to_jcs (realized_cash_revenue s2) @
+       map of_char '',\"realized_cash_spend\":'' @ int_to_jcs (realized_cash_spend s2) @
+       map of_char '',\"replacement_value\":'' @ int_to_jcs (replacement_value s2) @
+       map of_char '',\"wall_zero_trap_active\":'' @ bool_to_jcs (wall_zero_trap_active s2) @ [125])"
+    using enc_eq by (simp add: jcs_encode_def)
+
+  from append_delim_inj[OF no_rbrace_B1 no_rbrace_B2 stripped_hdr]
+  have balances_eq: "?B1 = ?B2"
+    and rest1:
+      "bool_to_jcs (promotion_allowed s1) @ 44 # (map of_char '',\"proof_debt_sorry\":'' @ nat_to_ascii (proof_debt_sorry s1) @
+         map of_char '',\"realized_cash_revenue\":'' @ int_to_jcs (realized_cash_revenue s1) @
+         map of_char '',\"realized_cash_spend\":'' @ int_to_jcs (realized_cash_spend s1) @
+         map of_char '',\"replacement_value\":'' @ int_to_jcs (replacement_value s1) @
+         map of_char '',\"wall_zero_trap_active\":'' @ bool_to_jcs (wall_zero_trap_active s1) @ [125]) =
+       bool_to_jcs (promotion_allowed s2) @ 44 # (map of_char '',\"proof_debt_sorry\":'' @ nat_to_ascii (proof_debt_sorry s2) @
+         map of_char '',\"realized_cash_revenue\":'' @ int_to_jcs (realized_cash_revenue s2) @
+         map of_char '',\"realized_cash_spend\":'' @ int_to_jcs (realized_cash_spend s2) @
+         map of_char '',\"replacement_value\":'' @ int_to_jcs (replacement_value s2) @
+         map of_char '',\"wall_zero_trap_active\":'' @ bool_to_jcs (wall_zero_trap_active s2) @ [125])"
+    by auto
+
+  have bal_on_A: "∀a ∈ A. balances s1 a = balances s2 a"
+    using balances_entries_inj[OF balances_eq] set_sorted_list_of_set[OF fin_A] by blast
+
+  have bal_eq: "balances s1 = balances s2"
+  proof (rule ext)
+    fix a :: addr
+    show "balances s1 a = balances s2 a"
+      using bal_on_A s1_supp s2_supp by (cases "a ∈ A") (auto simp: supported_on_def)
+  qed
+
+  from append_delim_inj[OF bool_to_jcs_no_delim(1) bool_to_jcs_no_delim(1) rest1]
+  have prom_bytes: "bool_to_jcs (promotion_allowed s1) = bool_to_jcs (promotion_allowed s2)"
+    and rest2:
+      "nat_to_ascii (proof_debt_sorry s1) @ 44 # (map of_char '',\"realized_cash_revenue\":'' @ int_to_jcs (realized_cash_revenue s1) @
+         map of_char '',\"realized_cash_spend\":'' @ int_to_jcs (realized_cash_spend s1) @
+         map of_char '',\"replacement_value\":'' @ int_to_jcs (replacement_value s1) @
+         map of_char '',\"wall_zero_trap_active\":'' @ bool_to_jcs (wall_zero_trap_active s1) @ [125]) =
+       nat_to_ascii (proof_debt_sorry s2) @ 44 # (map of_char '',\"realized_cash_revenue\":'' @ int_to_jcs (realized_cash_revenue s2) @
+         map of_char '',\"realized_cash_spend\":'' @ int_to_jcs (realized_cash_spend s2) @
+         map of_char '',\"replacement_value\":'' @ int_to_jcs (replacement_value s2) @
+         map of_char '',\"wall_zero_trap_active\":'' @ bool_to_jcs (wall_zero_trap_active s2) @ [125])"
+    by auto
+
+  from append_delim_inj[OF nat_to_ascii_no_delim(1) nat_to_ascii_no_delim(1) rest2]
+  have sorry_bytes: "nat_to_ascii (proof_debt_sorry s1) = nat_to_ascii (proof_debt_sorry s2)"
+    and rest3:
+      "int_to_jcs (realized_cash_revenue s1) @ 44 # (map of_char '',\"realized_cash_spend\":'' @ int_to_jcs (realized_cash_spend s1) @
+         map of_char '',\"replacement_value\":'' @ int_to_jcs (replacement_value s1) @
+         map of_char '',\"wall_zero_trap_active\":'' @ bool_to_jcs (wall_zero_trap_active s1) @ [125]) =
+       int_to_jcs (realized_cash_revenue s2) @ 44 # (map of_char '',\"realized_cash_spend\":'' @ int_to_jcs (realized_cash_spend s2) @
+         map of_char '',\"replacement_value\":'' @ int_to_jcs (replacement_value s2) @
+         map of_char '',\"wall_zero_trap_active\":'' @ bool_to_jcs (wall_zero_trap_active s2) @ [125])"
+    by auto
+
+  from append_delim_inj[OF int_to_jcs_no_delim(1) int_to_jcs_no_delim(1) rest3]
+  have rev_bytes: "int_to_jcs (realized_cash_revenue s1) = int_to_jcs (realized_cash_revenue s2)"
+    and rest4:
+      "int_to_jcs (realized_cash_spend s1) @ 44 # (map of_char '',\"replacement_value\":'' @ int_to_jcs (replacement_value s1) @
+         map of_char '',\"wall_zero_trap_active\":'' @ bool_to_jcs (wall_zero_trap_active s1) @ [125]) =
+       int_to_jcs (realized_cash_spend s2) @ 44 # (map of_char '',\"replacement_value\":'' @ int_to_jcs (replacement_value s2) @
+         map of_char '',\"wall_zero_trap_active\":'' @ bool_to_jcs (wall_zero_trap_active s2) @ [125])"
+    by auto
+
+  from append_delim_inj[OF int_to_jcs_no_delim(1) int_to_jcs_no_delim(1) rest4]
+  have spend_bytes: "int_to_jcs (realized_cash_spend s1) = int_to_jcs (realized_cash_spend s2)"
+    and rest5:
+      "int_to_jcs (replacement_value s1) @ 44 # (map of_char '',\"wall_zero_trap_active\":'' @ bool_to_jcs (wall_zero_trap_active s1) @ [125]) =
+       int_to_jcs (replacement_value s2) @ 44 # (map of_char '',\"wall_zero_trap_active\":'' @ bool_to_jcs (wall_zero_trap_active s2) @ [125])"
+    by auto
+
+  from append_delim_inj[OF int_to_jcs_no_delim(1) int_to_jcs_no_delim(1) rest5]
+  have repl_bytes: "int_to_jcs (replacement_value s1) = int_to_jcs (replacement_value s2)"
+    and rest6: "bool_to_jcs (wall_zero_trap_active s1) = bool_to_jcs (wall_zero_trap_active s2)"
+    by auto
+
+  have prom_eq: "promotion_allowed s1 = promotion_allowed s2" using bool_to_jcs_inj[OF prom_bytes] .
+  have sorry_eq: "proof_debt_sorry s1 = proof_debt_sorry s2" using nat_to_ascii_inj[OF sorry_bytes] .
+  have rev_eq: "realized_cash_revenue s1 = realized_cash_revenue s2" using int_to_jcs_inj[OF rev_bytes] .
+  have spend_eq: "realized_cash_spend s1 = realized_cash_spend s2" using int_to_jcs_inj[OF spend_bytes] .
+  have repl_eq: "replacement_value s1 = replacement_value s2" using int_to_jcs_inj[OF repl_bytes] .
+  have trap_eq: "wall_zero_trap_active s1 = wall_zero_trap_active s2" using bool_to_jcs_inj[OF rest6] .
+
+  show "s1 = s2"
+    using bal_eq prom_eq sorry_eq rev_eq spend_eq repl_eq trap_eq
+    by (cases s1; cases s2) simp
+qed
+
+theorem rfc8785_state_root_equivalence:
+  fixes A :: "addr set" and s1 s2 :: ledger_state_ext
+  assumes fin_A: "finite A"
+    and s1_supp: "s1 ∈ supported_on A"
+    and s2_supp: "s2 ∈ supported_on A"
+    and cr_sha: "sha256_collision_resistant_on A"
+  shows "sha256 (jcs_encode A s1) = sha256 (jcs_encode A s2) ⟷ s1 = s2"
+proof
+  assume hash_eq: "sha256 (jcs_encode A s1) = sha256 (jcs_encode A s2)"
+  have jcs_eq: "jcs_encode A s1 = jcs_encode A s2"
+    using cr_sha hash_eq s1_supp s2_supp
+    unfolding sha256_collision_resistant_on_def inj_on_def by blast
+  show "s1 = s2"
+    using jcs_encode_inj_on[OF fin_A] jcs_eq s1_supp s2_supp
+    unfolding inj_on_def by blast
+next
+  assume "s1 = s2"
+  then show "sha256 (jcs_encode A s1) = sha256 (jcs_encode A s2)" by simp
+qed
+
+section ‹5. Next Follow-Up Prompt: Concrete t0 Genesis State Binding›
+
+(* NEXT_FOLLOW_UP_PROMPT: Bind the verified rfc8785_state_root_equivalence theorem directly to a concrete t0 genesis state (spx_t0, dji_t0, is_strict_zero_basis, is_fail_closed) so that any post-transition ledger state shares the t0 state root if and only if no unauthorized promotion or non-zero cash outflow occurred. *)
+
 end
