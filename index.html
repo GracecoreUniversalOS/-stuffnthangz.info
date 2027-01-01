@@ -817,12 +817,18 @@
 
       <details class="probe-box">
         <summary>Local Node 001 Loopback Verification Probes (droid@debian &bull; 127.0.0.1:8080)</summary>
-        <pre class="code-block" tabindex="0">curl -sf http://127.0.0.1:8080/api/finance/ingress | python3 -m json.tool
+        <pre class="code-block" tabindex="0">curl -sf http://127.0.0.1:8080/api/finance/live | python3 -m json.tool
+curl -sf http://127.0.0.1:8080/api/biofilm/expansion | python3 -m json.tool
+curl -sf http://127.0.0.1:8080/api/finance/ingress | python3 -m json.tool
 curl -sf http://127.0.0.1:8080/api/storage/manifest | python3 -m json.tool
 curl -sf http://127.0.0.1:8080/api/enterprise/roles | python3 -m json.tool
 curl -sf "http://127.0.0.1:8080/api/enterprise/catalogue?tier=LIFE_CRITICAL" | python3 -m json.tool
 curl -sf http://127.0.0.1:8080/api/swarm/forensics | python3 -m json.tool
 curl -sf http://127.0.0.1:8080/metrics | grep node001</pre>
+        <div style="margin-top: 0.75rem;">
+          <button type="button" id="probe-local-live-btn" class="refresh-btn">Probe Local /api/finance/live</button>
+          <pre id="local-probe-output" class="code-block" tabindex="0" aria-live="polite" hidden></pre>
+        </div>
       </details>
     </main>
 
@@ -1011,6 +1017,30 @@ curl -sf http://127.0.0.1:8080/metrics | grep node001</pre>
         setText("math-unix-ts", String(unixTs), "v ok");
         setText("math-epoch1993-ts", String(epoch1993Ts) + " (0 != \u00d8)", "v ok");
         setText("strip-math-now", String(epoch1993Ts));
+      }
+
+      var probeBtn = document.getElementById("probe-local-live-btn");
+      var probeOut = document.getElementById("local-probe-output");
+      if (probeBtn && probeOut) {
+        probeBtn.addEventListener("click", function () {
+          probeOut.hidden = false;
+          if (window.location.hostname !== "127.0.0.1" && window.location.hostname !== "localhost") {
+            probeOut.textContent = "LOCAL_LOOPBACK_ONLY: Open via http://127.0.0.1:8080/ or run the curl command above on droid@debian.";
+            return;
+          }
+          probeOut.textContent = "PROBING /api/finance/live...";
+          fetch("/api/finance/live", { cache: "no-store" })
+            .then(function (r) {
+              if (!r.ok) throw new Error("HTTP " + r.status);
+              return r.json();
+            })
+            .then(function (data) {
+              probeOut.textContent = JSON.stringify(data, null, 2);
+            })
+            .catch(function () {
+              probeOut.textContent = "LIVE_FEED_UNAVAILABLE";
+            });
+        });
       }
 
       updateMathematicalNow();
