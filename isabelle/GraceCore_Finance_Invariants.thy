@@ -326,7 +326,7 @@ next
   case (Transfer src dst amt)
   show ?thesis
   proof (cases "src \<noteq> dst \<and> 0 \<le> amt \<and> amt \<le> balances s src")
-    case False then show ?thesis using Transfer by simp
+    case False then show ?thesis using Transfer by auto
   next
     case True
     have in_A: "src \<in> A" "dst \<in> A"
