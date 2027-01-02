@@ -6,6 +6,7 @@
 >
 > Instead of compliance slide decks, every claim is live and verifiable:
 > - Watch the 4-min briefing: https://www.youtube.com/watch?v=gIX5tz01YG8
+> - Listen to *Sequence #027 (HARDCØRE GRACE W/Ø MERCY)*: https://open.spotify.com/episode/2ygtfQHZX7foWQVUNLAN2u
 > - Inspect the live Proof Monitor: https://gracecoreuniversalos.github.io/-stuffnthangz.info/
 > - Run the offline Python/Go/Isabelle verifier: https://github.com/GracecoreUniversalOS/-stuffnthangz.info
 >
