@@ -575,4 +575,30 @@ proof -
     by auto
 qed
 
+section \<open>6. Non-Overlapping JCS Entry Join & Fail-Closed Guarded Step\<close>
+
+fun jcs_join_entries :: "bytes list \<Rightarrow> bytes" where
+  "jcs_join_entries [] = []"
+| "jcs_join_entries [x] = x"
+| "jcs_join_entries (x # y # xs) = x @ [44] @ jcs_join_entries (y # xs)"
+
+lemma jcs_join_entries_append_comma:
+  "xs \<noteq> [] \<Longrightarrow>
+   jcs_join_entries (xs @ [y]) = jcs_join_entries xs @ [44] @ y"
+  by (induction xs rule: jcs_join_entries.induct) auto
+
+definition step_ext_guarded :: "ledger_state_ext \<Rightarrow> event_ext \<Rightarrow> ledger_state_ext" where
+  "step_ext_guarded s ev = (if wall_zero_trap_active s then s else step_ext s ev)"
+
+lemma step_ext_guarded_trap_noop:
+  "wall_zero_trap_active s \<Longrightarrow> step_ext_guarded s ev = s"
+  by (simp add: step_ext_guarded_def)
+
+lemma step_ext_guarded_conserves_value:
+  assumes "finite A"
+    and "(\<forall>src dst amt. ev = Transfer src dst amt \<longrightarrow> src \<in> A \<and> dst \<in> A)"
+  shows "(\<Sum>a\<in>A. balances (step_ext_guarded s ev) a) = (\<Sum>a\<in>A. balances s a)"
+  using assms step_ext_conserves_value
+  unfolding step_ext_guarded_def by auto
+
 end
