@@ -246,6 +246,7 @@ func main() {
 	http.HandleFunc("/api/finance/live", handleGoogleFinanceLive)
 	http.HandleFunc("/api/finance/ingress", handleFinanceAnomalyIngress)
 	http.HandleFunc("/api/storage/manifest", handleStorageManifestIngress)
+	http.HandleFunc("/api/intent/anchor", handleIntentAnchor)
 	http.HandleFunc("/api/context", handleContext)
 	http.HandleFunc("/api/logs", handleLogs)
 	http.HandleFunc("/api/spec", handleSpec)
