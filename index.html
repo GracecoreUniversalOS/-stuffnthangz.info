@@ -4,59 +4,87 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="color-scheme" content="dark light">
-  <title>GraceCore Universal OS | Live Real-Time State Monitor &amp; Ethics-Locked Core</title>
+  <meta name="description" content="GraceCore Universal OS live verification monitor: real-time GitHub, market, and Ethereum gas-parity telemetry, $0.00 cash-basis accounting (0 != empty-set), zero-debt Isabelle proofs, and dual-physical Co-Admin governance.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2315171c'/%3E%3Ccircle cx='16' cy='16' r='8' fill='none' stroke='%2334d399' stroke-width='3'/%3E%3C/svg%3E">
+  <title>GraceCore Universal OS | Live Proof Monitor &amp; Sealed Core</title>
   <style>
     :root {
       color-scheme: dark light;
 
-      --bg-dark: #090c12;
-      --bg-light: #f4f6f9;
-      --card-dark: #111622;
+      /* Curated Graphite Dark & Crisp Paper Light Tokens */
+      --bg-dark: #0d0e11;
+      --bg-light: #f6f7f9;
+      --card-dark: #15171c;
       --card-light: #ffffff;
-      --surface-dark: #0d111a;
-      --surface-light: #eaeef4;
-      --sealed-bg-dark: #141222;
-      --sealed-bg-light: #f3f0fb;
-      --sealed-border-dark: #4c3b7a;
-      --sealed-border-light: #6d28d9;
-      --sealed-accent-dark: #c4b5fd;
-      --sealed-accent-light: #5b21b6;
-      --border-dark: #1f293d;
-      --border-light: #cbd5e1;
-      --text-dark: #e6edf3;
+      --surface-dark: #111318;
+      --surface-light: #f1f3f6;
+      --surface-hover-dark: #1b1f27;
+      --surface-hover-light: #e8ecf2;
+      --sealed-bg-dark: #16181f;
+      --sealed-bg-light: #f8f9fb;
+      --border-dark: #252932;
+      --border-light: #dce1e8;
+      --border-subtle-dark: #1d2129;
+      --border-subtle-light: #e7ebf0;
+      --text-dark: #f1f3f5;
       --text-light: #111827;
-      --muted-dark: #94a3b8;
-      --muted-light: #475569;
+      --body-dark: #cfd5de;
+      --body-light: #374151;
+      --muted-dark: #94a0b2;
+      --muted-light: #5b6677;
+
+      /* Semantic Status & Chip Accents (no neon/purple-on-dark tropes) */
       --accent-dark: #34d399;
       --accent-light: #047857;
       --link-dark: #60a5fa;
       --link-light: #1d4ed8;
+      --chip-bg-dark: rgba(96, 165, 250, 0.13);
+      --chip-bg-light: rgba(29, 78, 216, 0.08);
+      --chip-border-dark: rgba(96, 165, 250, 0.28);
+      --chip-border-light: rgba(29, 78, 216, 0.20);
+      --chip-text-dark: #93c5fd;
+      --chip-text-light: #1e40af;
       --warn-dark: #fbbf24;
       --warn-light: #b45309;
+      --warn-bg-dark: rgba(251, 191, 36, 0.10);
+      --warn-bg-light: rgba(180, 83, 9, 0.08);
+      --ok-bg-dark: rgba(52, 211, 153, 0.11);
+      --ok-bg-light: rgba(4, 120, 87, 0.08);
       --err-dark: #f87171;
       --err-light: #b91c1c;
-      --scroll-thumb-dark: #475569;
-      --scroll-thumb-light: #64748b;
-      --scroll-track-dark: #0f172a;
+      --scroll-thumb-dark: #3b4252;
+      --scroll-thumb-light: #94a3b8;
+      --scroll-track-dark: #111318;
       --scroll-track-light: #e2e8f0;
 
-      /* Fallback tokens (dark default, light via media query) */
+      /* Fallback defaults (dark default, light via media query) */
       --bg: var(--bg-dark);
       --card: var(--card-dark);
       --surface: var(--surface-dark);
+      --surface-hover: var(--surface-hover-dark);
       --sealed-bg: var(--sealed-bg-dark);
-      --sealed-border: var(--sealed-border-dark);
-      --sealed-accent: var(--sealed-accent-dark);
       --border: var(--border-dark);
+      --border-subtle: var(--border-subtle-dark);
       --text: var(--text-dark);
+      --body: var(--body-dark);
       --muted: var(--muted-dark);
       --accent: var(--accent-dark);
       --link: var(--link-dark);
+      --chip-bg: var(--chip-bg-dark);
+      --chip-border: var(--chip-border-dark);
+      --chip-text: var(--chip-text-dark);
       --warn: var(--warn-dark);
+      --warn-bg: var(--warn-bg-dark);
+      --ok-bg: var(--ok-bg-dark);
       --err: var(--err-dark);
       --scroll-thumb: var(--scroll-thumb-dark);
       --scroll-track: var(--scroll-track-dark);
+
+      --sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
       --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+      --radius-lg: 14px;
+      --radius-md: 10px;
+      --radius-sm: 6px;
     }
 
     @media (prefers-color-scheme: light) {
@@ -64,15 +92,21 @@
         --bg: var(--bg-light);
         --card: var(--card-light);
         --surface: var(--surface-light);
+        --surface-hover: var(--surface-hover-light);
         --sealed-bg: var(--sealed-bg-light);
-        --sealed-border: var(--sealed-border-light);
-        --sealed-accent: var(--sealed-accent-light);
         --border: var(--border-light);
+        --border-subtle: var(--border-subtle-light);
         --text: var(--text-light);
+        --body: var(--body-light);
         --muted: var(--muted-light);
         --accent: var(--accent-light);
         --link: var(--link-light);
+        --chip-bg: var(--chip-bg-light);
+        --chip-border: var(--chip-border-light);
+        --chip-text: var(--chip-text-light);
         --warn: var(--warn-light);
+        --warn-bg: var(--warn-bg-light);
+        --ok-bg: var(--ok-bg-light);
         --err: var(--err-light);
         --scroll-thumb: var(--scroll-thumb-light);
         --scroll-track: var(--scroll-track-light);
@@ -84,15 +118,21 @@
         --bg: light-dark(var(--bg-light), var(--bg-dark));
         --card: light-dark(var(--card-light), var(--card-dark));
         --surface: light-dark(var(--surface-light), var(--surface-dark));
+        --surface-hover: light-dark(var(--surface-hover-light), var(--surface-hover-dark));
         --sealed-bg: light-dark(var(--sealed-bg-light), var(--sealed-bg-dark));
-        --sealed-border: light-dark(var(--sealed-border-light), var(--sealed-border-dark));
-        --sealed-accent: light-dark(var(--sealed-accent-light), var(--sealed-accent-dark));
         --border: light-dark(var(--border-light), var(--border-dark));
+        --border-subtle: light-dark(var(--border-subtle-light), var(--border-subtle-dark));
         --text: light-dark(var(--text-light), var(--text-dark));
+        --body: light-dark(var(--body-light), var(--body-dark));
         --muted: light-dark(var(--muted-light), var(--muted-dark));
         --accent: light-dark(var(--accent-light), var(--accent-dark));
         --link: light-dark(var(--link-light), var(--link-dark));
+        --chip-bg: light-dark(var(--chip-bg-light), var(--chip-bg-dark));
+        --chip-border: light-dark(var(--chip-border-light), var(--chip-border-dark));
+        --chip-text: light-dark(var(--chip-text-light), var(--chip-text-dark));
         --warn: light-dark(var(--warn-light), var(--warn-dark));
+        --warn-bg: light-dark(var(--warn-bg-light), var(--warn-bg-dark));
+        --ok-bg: light-dark(var(--ok-bg-light), var(--ok-bg-dark));
         --err: light-dark(var(--err-light), var(--err-dark));
         --scroll-thumb: light-dark(var(--scroll-thumb-light), var(--scroll-thumb-dark));
         --scroll-track: light-dark(var(--scroll-track-light), var(--scroll-track-dark));
@@ -101,11 +141,12 @@
 
     :root {
       scrollbar-color: var(--scroll-thumb) var(--scroll-track);
+      accent-color: var(--link);
     }
 
     @supports not (scrollbar-color: auto) {
       ::-webkit-scrollbar { width: 10px; height: 10px; }
-      ::-webkit-scrollbar-thumb { background: var(--scroll-thumb); }
+      ::-webkit-scrollbar-thumb { background: var(--scroll-thumb); border-radius: 99px; }
       ::-webkit-scrollbar-track { background: var(--scroll-track); }
     }
 
@@ -113,12 +154,42 @@
 
     body {
       margin: 0;
-      padding: 20px;
+      padding: clamp(14px, 2vw, 24px);
       background: var(--bg);
       color: var(--text);
-      font-family: var(--mono);
-      font-size: 0.9rem;
+      font-family: var(--sans);
+      font-size: 0.94rem;
       line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, h4 {
+      text-wrap: balance;
+      color: var(--text);
+      margin: 0;
+      letter-spacing: -0.015em;
+    }
+
+    p, li {
+      text-wrap: pretty;
+    }
+
+    code, .mono {
+      font-family: var(--mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+    code.chip {
+      display: inline-block;
+      padding: 1px 6px;
+      border-radius: 5px;
+      background: var(--chip-bg);
+      border: 1px solid var(--chip-border);
+      color: var(--chip-text);
+      font-size: 0.82em;
+      font-weight: 500;
+      vertical-align: baseline;
+      word-break: break-word;
     }
 
     .visually-hidden:where(:not(:focus-within, :active)) {
@@ -139,9 +210,9 @@
       inset-inline-start: 12px;
       z-index: 1000;
       background: var(--accent);
-      color: #000000;
+      color: #05130d;
       padding: 10px 14px;
-      border-radius: 6px;
+      border-radius: var(--radius-sm);
       font-weight: 700;
       text-decoration: none;
       outline: 3px solid var(--link);
@@ -149,41 +220,56 @@
     }
 
     :where(a:any-link, button, summary, [tabindex="0"]):focus-visible {
-      outline: 3px solid var(--link);
+      outline: 2px solid var(--link);
       outline-offset: 2px;
     }
 
     .container {
-      max-inline-size: 1320px;
+      max-inline-size: 1340px;
       margin-inline: auto;
     }
 
+    /* Header & Compact Receipt Nav */
     header.site-header {
-      border: 1px solid var(--border);
       background: var(--card);
-      border-radius: 10px;
-      padding: 18px 20px;
-      margin-block-end: 16px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px 22px 16px;
+      margin-block-end: 14px;
     }
 
     .header-top {
       display: flex;
       flex-wrap: wrap;
-      gap: 12px;
+      gap: 14px 20px;
       justify-content: space-between;
       align-items: flex-start;
     }
 
+    .brand-block {
+      max-inline-size: 760px;
+    }
+
+    .brand-eyebrow {
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-block-end: 6px;
+    }
+
     h1 {
-      margin: 0;
-      font-size: clamp(1.15rem, 2.2vw, 1.55rem);
-      letter-spacing: 0.02em;
+      font-size: clamp(1.35rem, 2.5vw, 1.8rem);
+      font-weight: 700;
+      line-height: 1.22;
     }
 
     .subtitle {
-      margin: 6px 0 0 0;
-      color: var(--muted);
-      font-size: 0.85rem;
+      margin: 8px 0 0 0;
+      color: var(--body);
+      font-size: 0.93rem;
+      line-height: 1.5;
     }
 
     .badge-row {
@@ -193,29 +279,35 @@
       align-items: center;
     }
 
-    .badge {
+    .status-pill {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      padding: 5px 12px;
+      padding: 4px 10px;
       border-radius: 999px;
-      font-size: 0.78rem;
-      font-weight: 700;
-      border: 1px solid var(--accent);
-      color: var(--accent);
-      background: color-mix(in srgb, var(--accent) 12%, transparent);
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--body);
     }
 
-    .badge.sealed {
-      border-color: var(--sealed-border);
-      color: var(--sealed-accent);
-      background: color-mix(in srgb, var(--sealed-border) 16%, transparent);
+    .status-pill.verified {
+      border-color: color-mix(in srgb, var(--accent) 45%, transparent);
+      background: var(--ok-bg);
+      color: var(--accent);
+    }
+
+    .status-pill.locked {
+      border-color: color-mix(in srgb, var(--warn) 45%, transparent);
+      background: var(--warn-bg);
+      color: var(--warn);
     }
 
     nav.receipt-nav {
-      margin-block-start: 14px;
+      margin-block-start: 16px;
       padding-block-start: 12px;
-      border-top: 1px solid var(--border);
+      border-top: 1px solid var(--border-subtle);
     }
 
     nav.receipt-nav ul {
@@ -224,76 +316,137 @@
       padding: 0;
       display: flex;
       flex-wrap: wrap;
-      gap: 10px 16px;
+      gap: 6px 14px;
       align-items: center;
     }
 
     nav.receipt-nav a {
       display: inline-flex;
       align-items: center;
-      min-block-size: 32px;
+      min-block-size: 30px;
       color: var(--link);
       text-decoration: none;
-      font-weight: 600;
-      font-size: 0.83rem;
+      font-size: 0.82rem;
+      font-weight: 500;
     }
 
-    nav.receipt-nav a:hover { text-decoration: underline; }
+    nav.receipt-nav a:hover {
+      text-decoration: underline;
+    }
 
+    /* Executive 4-Up Proof Strip (Plain-English + Hard Numbers) */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 12px;
+      margin-block-end: 14px;
+    }
+
+    .kpi-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .kpi-label {
+      font-size: 0.76rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+    }
+
+    .kpi-value {
+      font-family: var(--mono);
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .kpi-value.ok { color: var(--accent); }
+    .kpi-value.warn { color: var(--warn); }
+
+    .kpi-note {
+      font-size: 0.8rem;
+      color: var(--muted);
+      line-height: 1.4;
+      margin: 2px 0 0 0;
+    }
+
+    /* Live Telemetry Strip */
     .telemetry-strip {
       display: flex;
       flex-wrap: wrap;
-      gap: 12px 20px;
+      gap: 10px 18px;
       align-items: center;
       justify-content: space-between;
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 12px 16px;
+      border-radius: var(--radius-md);
+      padding: 10px 16px;
       margin-block-end: 18px;
-      font-size: 0.84rem;
+      font-size: 0.82rem;
     }
 
     .strip-metrics {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px 18px;
+      gap: 8px 16px;
       align-items: center;
     }
 
-    .refresh-btn {
-      font-family: var(--mono);
+    .strip-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--muted);
+    }
+
+    .strip-item strong {
+      color: var(--body);
+      font-weight: 600;
+    }
+
+    .btn {
+      font-family: var(--sans);
       font-size: 0.8rem;
-      font-weight: 700;
-      padding: 7px 12px;
-      min-block-size: 36px;
-      border-radius: 6px;
+      font-weight: 600;
+      padding: 6px 12px;
+      min-inline-size: 32px;
+      min-block-size: 32px;
+      border-radius: var(--radius-sm);
       border: 1px solid var(--border);
       background: var(--surface);
       color: var(--text);
       cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
     }
 
-    .refresh-btn:hover {
+    .btn:hover {
+      background: var(--surface-hover);
       border-color: var(--link);
-      color: var(--link);
     }
 
     @media (pointer: coarse) {
-      nav.receipt-nav a, .refresh-btn, summary {
+      nav.receipt-nav a, .btn, summary, .copy-btn {
         min-block-size: 44px;
       }
     }
 
-    /* Side-by-Side Architecture: Open State Monitor (Left) | Sealed Core (Right) */
+    /* Split Two-Plane Layout */
     .split-layout {
       display: grid;
-      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
-      gap: 20px;
+      grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+      gap: 18px;
       align-items: start;
     }
 
-    @media (max-width: 960px) {
+    @media (max-width: 980px) {
       .split-layout {
         grid-template-columns: minmax(0, 1fr);
       }
@@ -302,175 +455,241 @@
     .plane-column {
       display: flex;
       flex-direction: column;
-      gap: 16px;
+      gap: 14px;
     }
 
-    .plane-banner {
-      border-radius: 10px;
-      padding: 14px 16px;
-      border: 1px solid var(--border);
-      background: var(--card);
+    .plane-header {
+      padding: 4px 2px 2px;
+      border-bottom: 1px solid var(--border);
+      padding-block-end: 10px;
     }
 
-    .plane-banner.open-plane {
-      border-inline-start: 4px solid var(--accent);
-    }
-
-    .plane-banner.sealed-plane {
-      background: var(--sealed-bg);
-      border-color: var(--sealed-border);
-      border-inline-start: 4px solid var(--sealed-accent);
-    }
-
-    .plane-banner h2 {
-      margin: 0 0 4px 0;
+    .plane-header h2 {
       font-size: 1.05rem;
-      letter-spacing: 0.02em;
+      font-weight: 700;
+      margin-block-end: 3px;
     }
 
-    .plane-banner.open-plane h2 { color: var(--accent); }
-    .plane-banner.sealed-plane h2 { color: var(--sealed-accent); }
-
-    .plane-banner p {
+    .plane-header p {
       margin: 0;
+      font-size: 0.84rem;
       color: var(--muted);
-      font-size: 0.82rem;
     }
 
+    /* Elevated Card Surface */
     .card {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 16px;
+      border-radius: var(--radius-lg);
+      padding: 16px 18px;
     }
 
     .card.sealed-card {
       background: var(--sealed-bg);
-      border-color: var(--sealed-border);
+    }
+
+    .card-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 6px 12px;
+      padding-block-end: 10px;
+      margin-block-end: 10px;
+      border-bottom: 1px solid var(--border-subtle);
     }
 
     .card h3 {
-      margin: 0 0 12px 0;
-      font-size: 0.94rem;
-      text-transform: uppercase;
-      letter-spacing: 0.03em;
-      padding-block-end: 8px;
-      border-bottom: 1px solid var(--border);
-      color: var(--link);
+      font-size: 0.96rem;
+      font-weight: 700;
     }
 
-    .card.sealed-card h3 {
-      color: var(--sealed-accent);
-      border-bottom-color: color-mix(in srgb, var(--sealed-border) 55%, transparent);
+    .card-meta {
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      color: var(--muted);
+    }
+
+    .card-explainer {
+      margin: -2px 0 12px 0;
+      font-size: 0.83rem;
+      color: var(--muted);
+      line-height: 1.48;
     }
 
     .subgrid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-      gap: 16px;
+      grid-template-columns: repeat(auto-fit, minmax(265px, 1fr));
+      gap: 14px;
     }
 
+    /* Clean Hairline Key-Value Rows */
     .kv {
       display: flex;
       justify-content: space-between;
+      align-items: baseline;
       gap: 12px;
-      padding: 6px 0;
-      border-bottom: 1px dashed color-mix(in srgb, var(--border) 75%, transparent);
+      padding: 7px 0;
+      border-bottom: 1px solid var(--border-subtle);
       font-size: 0.84rem;
     }
 
-    .kv:last-child { border-bottom: none; }
-    .k { color: var(--muted); }
-    .v { text-align: right; word-break: break-word; }
+    .kv:last-child { border-bottom: none; padding-block-end: 0; }
+    .k { color: var(--muted); flex-shrink: 0; }
+    .v {
+      text-align: right;
+      color: var(--text);
+      word-break: break-word;
+      font-variant-numeric: tabular-nums;
+    }
 
-    .ok { color: var(--accent); font-weight: 700; }
-    .warn { color: var(--warn); font-weight: 700; }
-    .err { color: var(--err); font-weight: 700; }
+    .ok { color: var(--accent); font-weight: 600; }
+    .warn { color: var(--warn); font-weight: 600; }
+    .err { color: var(--err); font-weight: 600; }
 
     a.inline-link {
       color: var(--link);
       text-decoration: none;
-      font-weight: 600;
+      font-weight: 500;
     }
     a.inline-link:hover { text-decoration: underline; }
 
-    .pill {
-      display: inline-block;
-      padding: 2px 8px;
-      border-radius: 999px;
-      font-size: 0.75rem;
+    /* Antigravity Structured Table Cards */
+    .table-card {
+      background: var(--card);
       border: 1px solid var(--border);
-      background: var(--surface);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
     }
 
-    /* Responsive Container-Queried Data Table (Modern Web Guidance) */
+    .table-card-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px 12px;
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .table-card-bar h3 {
+      font-size: 0.94rem;
+      font-weight: 700;
+    }
+
+    .table-card-sub {
+      padding: 8px 16px 0;
+      margin: 0;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
     .table-wrapper {
       overflow: auto;
       max-inline-size: 100%;
       container-type: inline-size;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      background: var(--surface);
     }
 
-    table.parity-table {
+    table.data-table {
       width: 100%;
       border-collapse: separate;
       border-spacing: 0;
-      font-size: 0.8rem;
-      --label-1: "Profile";
-      --label-2: "Gas";
-      --label-3: "Live / TX";
-      --label-4: "Live 30d (3k tx)";
-      --label-5: "t0 Control (30d)";
-      --label-6: "Self-Hosted";
+      font-size: 0.82rem;
     }
 
-    table.parity-table caption {
+    table.data-table caption {
       text-align: left;
-      padding: 10px 12px;
+      padding: 10px 16px;
       font-size: 0.8rem;
       color: var(--muted);
-      border-bottom: 1px solid var(--border);
-      background: var(--card);
+      border-bottom: 1px solid var(--border-subtle);
     }
 
-    table.parity-table thead {
+    table.data-table thead {
       position: sticky;
       inset-block-start: 0;
       z-index: 2;
     }
 
-    table.parity-table th,
-    table.parity-table td {
-      padding: 9px 10px;
-      border-bottom: 1px solid var(--border);
-      text-align: right;
+    table.data-table th,
+    table.data-table td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border-subtle);
+      text-align: left;
+      vertical-align: middle;
+    }
+
+    table.data-table tbody tr:last-child th,
+    table.data-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    table.data-table thead th {
+      background: var(--surface);
+      color: var(--muted);
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
       white-space: nowrap;
     }
 
-    table.parity-table thead th {
-      background: var(--card);
-      color: var(--muted);
-      font-weight: 700;
+    table.data-table.num-table th:not(:first-child),
+    table.data-table.num-table td:not(:first-child) {
+      text-align: right;
+      font-family: var(--mono);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
     }
 
-    table.parity-table tbody th {
+    table.data-table tbody th {
       position: sticky;
       inset-inline-start: 0;
       z-index: 1;
-      text-align: left;
-      background: var(--surface);
-      font-weight: 700;
+      background: var(--card);
+      font-weight: 600;
       color: var(--text);
     }
 
-    table.parity-table thead th:first-child {
-      text-align: left;
+    table.data-table tbody tr.is-collapsed {
+      display: none;
+    }
+
+    .table-footer-toggle {
+      display: flex;
+      justify-content: center;
+      border-top: 1px solid var(--border-subtle);
+      background: var(--surface);
+    }
+
+    .table-footer-toggle button {
+      width: 100%;
+      padding: 9px 14px;
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-family: var(--sans);
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .table-footer-toggle button:hover {
+      color: var(--text);
+      background: var(--surface-hover);
+    }
+
+    table.parity-table {
+      --label-2: "Gas Units";
+      --label-3: "Live / Action";
+      --label-4: "Live 30d (3k)";
+      --label-5: "Dec 30 Control";
+      --label-6: "GraceCore Cost";
     }
 
     @container (width < 600px) {
       table.parity-table,
+      table.parity-table caption,
       table.parity-table thead,
       table.parity-table tbody,
       table.parity-table tr,
@@ -484,18 +703,18 @@
       }
 
       table.parity-table tbody tr {
-        margin: 10px;
+        margin: 10px 12px;
         border: 1px solid var(--border);
-        border-radius: 8px;
+        border-radius: var(--radius-md);
         overflow: hidden;
-        background: var(--card);
+        background: var(--surface);
       }
 
       table.parity-table tbody th {
         position: sticky;
         inset-block-start: 0;
-        background: var(--surface);
-        border-bottom: 1px solid var(--border);
+        background: var(--card);
+        border-bottom: 1px solid var(--border-subtle);
       }
 
       table.parity-table td {
@@ -506,25 +725,65 @@
         white-space: normal;
       }
 
-      table.parity-table td:nth-child(2)::before { content: var(--label-2) ": "; color: var(--muted); font-weight: 600; }
-      table.parity-table td:nth-child(3)::before { content: var(--label-3) ": "; color: var(--muted); font-weight: 600; }
-      table.parity-table td:nth-child(4)::before { content: var(--label-4) ": "; color: var(--muted); font-weight: 600; }
-      table.parity-table td:nth-child(5)::before { content: var(--label-5) ": "; color: var(--muted); font-weight: 600; }
-      table.parity-table td:nth-child(6)::before { content: var(--label-6) ": "; color: var(--muted); font-weight: 600; }
+      table.parity-table td:nth-child(2)::before { content: var(--label-2) ": "; color: var(--muted); font-family: var(--sans); font-weight: 600; }
+      table.parity-table td:nth-child(3)::before { content: var(--label-3) ": "; color: var(--muted); font-family: var(--sans); font-weight: 600; }
+      table.parity-table td:nth-child(4)::before { content: var(--label-4) ": "; color: var(--muted); font-family: var(--sans); font-weight: 600; }
+      table.parity-table td:nth-child(5)::before { content: var(--label-5) ": "; color: var(--muted); font-family: var(--sans); font-weight: 600; }
+      table.parity-table td:nth-child(6)::before { content: var(--label-6) ": "; color: var(--muted); font-family: var(--sans); font-weight: 600; }
     }
 
-    /* Ethics List & Sealed Boundary Styling */
+    /* Quorum Principal Cards */
+    .quorum-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-block-end: 12px;
+    }
+
+    .principal-row {
+      background: var(--surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 11px 13px;
+    }
+
+    .principal-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      margin-block-end: 4px;
+    }
+
+    .principal-name {
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--text);
+    }
+
+    .principal-meta {
+      font-size: 0.8rem;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 10px;
+      align-items: center;
+    }
+
+    /* Ethics & Boundary Lists */
     ol.ethics-list {
       margin: 0;
-      padding-inline-start: 20px;
+      padding-inline-start: 18px;
       display: flex;
       flex-direction: column;
       gap: 10px;
       font-size: 0.84rem;
+      color: var(--body);
     }
 
     ol.ethics-list li strong {
-      color: var(--sealed-accent);
+      color: var(--text);
     }
 
     ul.boundary-list {
@@ -534,42 +793,233 @@
       flex-direction: column;
       gap: 6px;
       font-size: 0.83rem;
+      color: var(--body);
     }
 
-    .sealed-note {
+    .callout-note {
       margin: 12px 0 0 0;
       padding: 10px 12px;
-      border-radius: 8px;
-      border: 1px dashed var(--sealed-border);
-      background: color-mix(in srgb, var(--sealed-border) 10%, transparent);
-      font-size: 0.8rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-size: 0.81rem;
+      color: var(--body);
+      line-height: 1.5;
+    }
+
+    /* Copyable Hash Row & Code Cards (Modern Web Guidance Copy Pattern) */
+    .hash-copy-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 10px;
+      margin-block-start: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+    }
+
+    .hash-copy-row code {
+      font-size: 0.76rem;
+      color: var(--chip-text);
+      word-break: break-all;
+    }
+
+    .copy-wrap {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .copy-btn {
+      font-family: var(--sans);
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      min-inline-size: 28px;
+      min-block-size: 28px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--body);
+      cursor: pointer;
+    }
+
+    .copy-btn:hover {
+      border-color: var(--link);
       color: var(--text);
     }
 
-    details.probe-box {
-      margin-block-start: 16px;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      background: var(--card);
-      padding: 12px 16px;
+    .copy-btn[data-copied] {
+      border-color: var(--accent);
+      color: var(--accent);
     }
 
-    details.probe-box summary {
+    .copy-btn[data-failed] {
+      border-color: var(--err);
+      color: var(--err);
+    }
+
+    .copy-tip {
+      font-family: var(--mono);
+      font-size: 0.73rem;
+      color: var(--accent);
+      opacity: 0;
+      transition: opacity 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .copy-btn[data-copied] + .copy-tip {
+      opacity: 1;
+      color: var(--accent);
+    }
+
+    .copy-btn[data-failed] + .copy-tip {
+      opacity: 1;
+      color: var(--err);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .copy-tip { transition: none; }
+    }
+
+    /* Native Details / Disclosure Accordions */
+    .drawer-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-block-start: 18px;
+    }
+
+    details.drawer {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+    }
+
+    details.drawer > summary {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 13px 16px;
       cursor: pointer;
-      font-weight: 700;
-      font-size: 0.86rem;
+      font-weight: 600;
+      font-size: 0.88rem;
+      color: var(--text);
+      user-select: none;
+    }
+
+    details.drawer > summary::-webkit-details-marker {
+      display: none;
+    }
+
+    details.drawer > summary::before {
+      content: "";
+      inline-size: 8px;
+      block-size: 8px;
+      border-inline-end: 2px solid var(--muted);
+      border-block-end: 2px solid var(--muted);
+      transform: rotate(-45deg);
+      flex-shrink: 0;
+      margin-inline-start: 2px;
+    }
+
+    details.drawer[open] > summary::before {
+      transform: rotate(45deg);
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      details.drawer > summary::before {
+        transition: transform 0.2s ease;
+      }
+
+      details.drawer::details-content {
+        interpolate-size: allow-keywords;
+        overflow: clip;
+        contain: layout;
+        transition: block-size 0.24s ease-in-out, content-visibility 0.24s allow-discrete;
+      }
+
+      details.drawer:not([open])::details-content {
+        block-size: 0;
+      }
+    }
+
+    .drawer-body {
+      padding: 0 16px 16px;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    /* Glossary Grid */
+    .glossary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 10px;
+      padding-block-start: 14px;
+    }
+
+    .glossary-item {
+      background: var(--surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 11px 13px;
+    }
+
+    .glossary-item dt {
+      margin-block-end: 4px;
+    }
+
+    .glossary-item dd {
+      margin: 0;
+      font-size: 0.82rem;
+      color: var(--body);
+      line-height: 1.48;
+    }
+
+    /* Antigravity Command / Code Card */
+    .code-card {
+      margin-block-start: 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+    }
+
+    .code-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 12px;
+      background: var(--card);
+      border-bottom: 1px solid var(--border-subtle);
+      font-family: var(--mono);
+      font-size: 0.75rem;
       color: var(--muted);
     }
 
     pre.code-block {
-      margin: 12px 0 0 0;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      padding: 12px;
-      font-size: 0.8rem;
+      margin: 0;
+      padding: 12px 14px;
+      font-family: var(--mono);
+      font-size: 0.79rem;
+      line-height: 1.55;
+      color: var(--text);
       overflow-x: auto;
       white-space: pre-wrap;
+    }
+
+    .probe-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-block-start: 12px;
     }
 
     footer.site-footer {
@@ -591,49 +1041,78 @@
   <div class="container">
     <header class="site-header">
       <div class="header-top">
-        <div>
-          <h1 id="main-content" tabindex="-1">GraceCore Universal OS // Live State Monitor &amp; Sealed Core</h1>
+        <div class="brand-block">
+          <div class="brand-eyebrow">GraceCore Universal OS &bull; Sovereign Substrate Cockpit</div>
+          <h1 id="main-content" tabindex="-1">Live Proof Monitor &amp; Ethics-Locked Core</h1>
           <p class="subtitle">
-            Open real-time verification on the left &bull; Proprietary recipe sealed behind GraceCore Universal Ethics on the right
+            Every claim on this page links directly to a live public data feed or an offline math proof. Open real-time verification sits on the left; human co-admin governance and the sealed internal recipe sit on the right.
           </p>
         </div>
         <div class="badge-row">
-          <span class="badge">● SEQ #039 VERIFIED</span>
-          <span class="badge sealed">ETHICS-LOCKED CORE</span>
+          <span class="status-pill verified">SEQ #041 (0x0029)</span>
+          <span class="status-pill verified">PROOF DEBT: 0</span>
+          <span class="status-pill locked">ETHICS-LOCKED CORE</span>
         </div>
       </div>
 
       <nav class="receipt-nav" aria-label="Universal verification receipts">
         <ul>
-          <li><a href="./truth-base.json">truth-base.json (Machine JSON)</a></li>
-          <li><a href="./context.json">context.json (Node Context)</a></li>
-          <li><a href="./truth-base-control-t0.csv">truth-base-control-t0.csv (Dec 30 Control)</a></li>
-          <li><a href="./handoff.md">handoff.md (Model-Readable Anchor)</a></li>
-          <li><a href="https://github.com/GracecoreUniversalOS/-stuffnthangz.info/blob/main/isabelle/GraceCore_Finance_Invariants.thy" target="_blank" rel="noopener noreferrer">Isabelle Finance Theory (sorry=0)</a></li>
-          <li><a href="https://github.com/GracecoreUniversalOS/-stuffnthangz.info/blob/main/docs/gracecore_complete_report.md" target="_blank" rel="noopener noreferrer">Economics &amp; Verification Report</a></li>
+          <li><a href="./truth-base.json">truth-base.json</a></li>
+          <li><a href="./context.json">context.json</a></li>
+          <li><a href="./truth-base-control-t0.csv">Dec 30 Control CSV</a></li>
+          <li><a href="./handoff.md">handoff.md</a></li>
+          <li><a href="./docs/coadmin_jason_onboarding_package.md">Co-Admin #2 Dossier</a></li>
+          <li><a href="./fixtures/coadmin_quorum_jason_seq041.json">Quorum Receipt JSON</a></li>
+          <li><a href="https://github.com/GracecoreUniversalOS/-stuffnthangz.info/blob/main/isabelle/GraceCore_Finance_Invariants.thy" target="_blank" rel="noopener noreferrer">Isabelle Finance Proofs</a></li>
+          <li><a href="https://github.com/GracecoreUniversalOS/-stuffnthangz.info/blob/main/docs/gracecore_complete_report.md" target="_blank" rel="noopener noreferrer">Economics Report</a></li>
           <li><a href="https://github.com/GracecoreUniversalOS/-stuffnthangz.info" target="_blank" rel="noopener noreferrer">GitHub SHA-256 Repo</a></li>
-          <li><a href="https://www.google.com/finance/?share=IFbTs_2cUJOaO_1Bu1uSdzHIMxQgIMqwIVu89nWTXN0#research" target="_blank" rel="noopener noreferrer">Google Finance: GraceCore-Truth-Base (USD)</a></li>
+          <li><a href="https://www.google.com/finance/?share=IFbTs_2cUJOaO_1Bu1uSdzHIMxQgIMqwIVu89nWTXN0#research" target="_blank" rel="noopener noreferrer">Google Finance Portfolio</a></li>
         </ul>
       </nav>
     </header>
 
+    <!-- At-a-Glance Plain-English Summary Strip -->
+    <section class="kpi-grid" aria-label="Plain-English system summary">
+      <div class="kpi-card">
+        <span class="kpi-label">Measured Cash Cost</span>
+        <span class="kpi-value ok">$0.00 / mo</span>
+        <p class="kpi-note">Verified zero (<code class="chip">0 &ne; &empty;</code>) — real measured spend, never missing data or synthetic markup.</p>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-label">Formal Math Proof Debt</span>
+        <span class="kpi-value ok">0 / 4 Axes</span>
+        <p class="kpi-note">Isabelle/HOL checked with <code class="chip">sorry=0</code> <code class="chip">oops=0</code> <code class="chip">oracle=0</code> <code class="chip">axiomatization=0</code>.</p>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-label">Wire Memory Overhead</span>
+        <span class="kpi-value">0 B/op</span>
+        <p class="kpi-note">55-byte GCTL packet parser runs with <code class="chip">0 allocs/op</code> on the Go hot path.</p>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-label">Safety &amp; Release Gate</span>
+        <span class="kpi-value warn">Fail-Closed</span>
+        <p class="kpi-note">Halts cleanly on error (<code class="chip">WallZero 0x4F</code>) and holds <code class="chip">promotion_allowed = false</code>.</p>
+      </div>
+    </section>
+
+    <!-- Compact Live Feed Ribbon -->
     <div class="telemetry-strip">
       <div class="strip-metrics">
-        <span><strong>main HEAD:</strong> <code id="strip-sha">pending</code></span>
-        <span><strong>Merged PRs:</strong> <span id="strip-prs">pending</span></span>
-        <span><strong>CI:</strong> <span id="strip-ci">pending</span></span>
-        <span><strong>ETH-USD:</strong> <span id="strip-eth">pending</span></span>
-        <span><strong>Gas:</strong> <span id="strip-gwei">pending</span></span>
-        <span><strong>Epoch1993 Now:</strong> <code id="strip-math-now">pending</code></span>
-        <span><strong>Cash Basis:</strong> <span class="ok">$0.00 (0 &ne; &empty;)</span></span>
+        <span class="strip-item"><strong>main HEAD:</strong> <code class="chip" id="strip-sha">pending</code></span>
+        <span class="strip-item"><strong>Merged PRs:</strong> <span class="mono" id="strip-prs">pending</span></span>
+        <span class="strip-item"><strong>CI:</strong> <span class="mono" id="strip-ci">pending</span></span>
+        <span class="strip-item"><strong>ETH-USD:</strong> <span class="mono" id="strip-eth">pending</span></span>
+        <span class="strip-item"><strong>Gas:</strong> <span class="mono" id="strip-gwei">pending</span></span>
+        <span class="strip-item"><strong>Epoch1993 Now:</strong> <code class="chip" id="strip-math-now">pending</code></span>
+        <span class="strip-item"><strong>Cash Basis:</strong> <span class="ok mono">$0.00 (0 &ne; &empty;)</span></span>
       </div>
       <div>
-        <button type="button" id="refresh-feeds-btn" class="refresh-btn">Refresh Live Feeds</button>
+        <button type="button" id="refresh-feeds-btn" class="btn">Refresh Live Feeds</button>
       </div>
     </div>
 
     <noscript>
-      <p class="sealed-note" style="margin-block-end: 16px;">
+      <p class="callout-note" style="margin-block-end: 16px;">
         <strong>No-JS / Static Reader Mode:</strong> Client-side live GitHub and market RPC feeds require JavaScript. Frozen <code>t0</code> control figures on this page and machine-readable receipts (<a class="inline-link" href="./truth-base.json">truth-base.json</a>, <a class="inline-link" href="./truth-base-control-t0.csv">truth-base-control-t0.csv</a>, <a class="inline-link" href="./handoff.md">handoff.md</a>) remain directly verifiable without JS.
       </p>
     </noscript>
@@ -644,53 +1123,65 @@
       <div class="split-layout">
         <!-- LEFT COLUMN: PUBLIC REAL-TIME STATE MONITOR -->
         <div class="plane-column">
-          <div class="plane-banner open-plane">
+          <div class="plane-header">
             <h2>Public Real-Time State Monitor (Open Verification)</h2>
-            <p>Zero opinions, zero speculative markups — every metric below links to or fetches directly from an authoritative public feed.</p>
+            <p>Don't trust a pitch — inspect live code shipping, real market prices, and reproducible costs directly from public APIs.</p>
           </div>
 
           <div class="subgrid">
-            <div class="card">
-              <h3>1. Live Delivery Plane (GitHub API)</h3>
+            <section class="card" aria-labelledby="card-gh-title">
+              <div class="card-head">
+                <h3 id="card-gh-title">1. Live Software Delivery</h3>
+                <span class="card-meta">GitHub API</span>
+              </div>
+              <p class="card-explainer">Pulled live from our SHA-256 Git repository so anyone can confirm the latest code, merged reviews, and automated checks.</p>
               <div class="kv"><span class="k">Repository</span><span class="v"><a class="inline-link" href="https://github.com/GracecoreUniversalOS/-stuffnthangz.info" target="_blank" rel="noopener noreferrer">GracecoreUniversalOS/-stuffnthangz.info</a></span></div>
-              <div class="kv"><span class="k">main HEAD SHA</span><span class="v" id="gh-sha">pending</span></div>
-              <div class="kv"><span class="k">Commit UTC</span><span class="v" id="gh-date">pending</span></div>
-              <div class="kv"><span class="k">Merged PRs</span><span class="v" id="gh-prs">pending</span></div>
-              <div class="kv"><span class="k">Latest CI Run</span><span class="v" id="gh-ci">pending</span></div>
-              <div class="kv"><span class="k">Feed Posture</span><span class="v" id="gh-status">QUERYING</span></div>
-            </div>
+              <div class="kv"><span class="k">main HEAD SHA</span><span class="v mono" id="gh-sha">pending</span></div>
+              <div class="kv"><span class="k">Commit Timestamp (UTC)</span><span class="v mono" id="gh-date">pending</span></div>
+              <div class="kv"><span class="k">Merged Pull Requests</span><span class="v mono" id="gh-prs">pending</span></div>
+              <div class="kv"><span class="k">Latest CI Verdict</span><span class="v mono" id="gh-ci">pending</span></div>
+              <div class="kv"><span class="k">Feed Posture</span><span class="v mono" id="gh-status">QUERYING</span></div>
+            </section>
 
-            <div class="card">
-              <h3>2. Live Market &amp; Gas Feed (Public RPC)</h3>
-              <div class="kv"><span class="k">ETH-USD (Coinbase)</span><span class="v" id="mkt-eth">pending</span></div>
-              <div class="kv"><span class="k">Mainnet Gas (RPC)</span><span class="v" id="mkt-gwei">pending</span></div>
-              <div class="kv"><span class="k">RPC Source</span><span class="v" id="mkt-rpc">pending</span></div>
-              <div class="kv"><span class="k">Formula</span><span class="v">Gas &times; Gwei &times; 1e-9 &times; ETH</span></div>
-              <div class="kv"><span class="k">Sampled UTC</span><span class="v" id="mkt-utc">pending</span></div>
-              <div class="kv"><span class="k">Feed Posture</span><span class="v" id="mkt-status">QUERYING</span></div>
-            </div>
+            <section class="card" aria-labelledby="card-mkt-title">
+              <div class="card-head">
+                <h3 id="card-mkt-title">2. Live Market &amp; Gas Feed</h3>
+                <span class="card-meta">Coinbase + ETH RPC</span>
+              </div>
+              <p class="card-explainer">Live Ethereum price and network gas fees used below to benchmark what equivalent on-chain operations would cost today.</p>
+              <div class="kv"><span class="k">ETH-USD Spot (Coinbase)</span><span class="v mono" id="mkt-eth">pending</span></div>
+              <div class="kv"><span class="k">Mainnet Gas Price</span><span class="v mono" id="mkt-gwei">pending</span></div>
+              <div class="kv"><span class="k">Active RPC Witness</span><span class="v mono" id="mkt-rpc">pending</span></div>
+              <div class="kv"><span class="k">Cost Formula</span><span class="v mono">Gas &times; Gwei &times; 1e-9 &times; ETH</span></div>
+              <div class="kv"><span class="k">Sampled UTC</span><span class="v mono" id="mkt-utc">pending</span></div>
+              <div class="kv"><span class="k">Feed Posture</span><span class="v mono" id="mkt-status">QUERYING</span></div>
+            </section>
           </div>
 
-          <div class="card">
-            <h3>3. Live EVM Gas-Parity Matrix vs. Frozen t0 Control</h3>
+          <!-- Structured Table Card: EVM Gas Parity -->
+          <section class="table-card" aria-labelledby="evm-card-heading">
+            <div class="table-card-bar">
+              <h3 id="evm-card-heading">3. Cost Benchmark: Public Ethereum vs. Self-Hosted GraceCore</h3>
+              <span class="card-meta">3 profiles &bull; 3,000 tx/mo</span>
+            </div>
             <div tabindex="0" role="region" aria-labelledby="evm-table-caption" class="table-wrapper">
-              <table class="parity-table">
+              <table class="data-table num-table parity-table">
                 <caption id="evm-table-caption">
-                  Live Ethereum Mainnet execution cost (100 tx/day = 3,000 tx/month) vs. $0.00/mo self-hosted actuals ($2.00/mo KMS sensitivity) and frozen Dec 30–31, 2026 control baseline.
+                  What 100 operations/day (3,000/month) cost on public Ethereum Mainnet right now compared against our frozen Dec 30–31, 2026 baseline and our $0.00/mo self-hosted stack ($2.00/mo KMS sensitivity line).
                 </caption>
                 <thead>
                   <tr>
                     <th scope="col">Operation Profile</th>
                     <th scope="col">Gas Units</th>
-                    <th scope="col">Live / TX</th>
-                    <th scope="col">Live 30d (3k tx)</th>
-                    <th scope="col">t0 Control (30d)</th>
-                    <th scope="col">Self-Hosted</th>
+                    <th scope="col">Live / Action</th>
+                    <th scope="col">Live 30d (3k)</th>
+                    <th scope="col">Dec 30 Control</th>
+                    <th scope="col">GraceCore Cost</th>
                   </tr>
                 </thead>
                 <tbody>
                   <tr>
-                    <th scope="row">Simple ETH Transfer</th>
+                    <th scope="row">Simple Value Transfer (ETH)</th>
                     <td>21,000</td>
                     <td id="tx-21000">LIVE_FEED_UNAVAILABLE</td>
                     <td id="mo-21000">LIVE_FEED_UNAVAILABLE</td>
@@ -698,7 +1189,7 @@
                     <td class="ok">$0.00/mo</td>
                   </tr>
                   <tr>
-                    <th scope="row">32B SHA-256 Calldata</th>
+                    <th scope="row">32-Byte Hash Anchor (Calldata)</th>
                     <td>21,512</td>
                     <td id="tx-21512">LIVE_FEED_UNAVAILABLE</td>
                     <td id="mo-21512">LIVE_FEED_UNAVAILABLE</td>
@@ -706,7 +1197,7 @@
                     <td class="ok">$0.00/mo</td>
                   </tr>
                   <tr>
-                    <th scope="row">10^18 WAD SSTORE Write</th>
+                    <th scope="row">Fixed-Point Ledger Write (WAD)</th>
                     <td>50,000</td>
                     <td id="tx-50000">LIVE_FEED_UNAVAILABLE</td>
                     <td id="mo-50000">LIVE_FEED_UNAVAILABLE</td>
@@ -716,108 +1207,271 @@
                 </tbody>
               </table>
             </div>
-          </div>
+          </section>
 
           <div class="subgrid">
-            <div class="card">
-              <h3>4. Cash-Basis Ledger (0 &ne; &empty;) &amp; t0 Macro Control</h3>
-              <div class="kv"><span class="k">Portfolio</span><span class="v">GraceCore-Truth-Base (USD)</span></div>
-              <div class="kv"><span class="k">Cash Cost / Carrying</span><span class="v ok">$0.00 / $0.00 (Qty 1)</span></div>
-              <div class="kv"><span class="k">Unrealized Markup</span><span class="v ok">$0.00 (Strict Face Value)</span></div>
-              <div class="kv"><span class="k">VSCD Scope Baseline</span><span class="v">42+ units @ $0.00/mo (as of PR #16)</span></div>
-              <div class="kv"><span class="k">KMS Sensitivity Line</span><span class="v warn">$2.00/mo (21+ units/$1)</span></div>
-              <div class="kv"><span class="k">t0 Rates (Dec 30)</span><span class="v">Fed 4.00–4.25% &bull; US10Y 5.06%</span></div>
-              <div class="kv"><span class="k">t0 Equities (Dec 30)</span><span class="v">SPX 7,331.44 &bull; DJI 49,962.51</span></div>
-            </div>
+            <section class="card" aria-labelledby="card-acct-title">
+              <div class="card-head">
+                <h3 id="card-acct-title">4. Honest Cash-Basis Ledger</h3>
+                <span class="card-meta">0 &ne; &empty;</span>
+              </div>
+              <p class="card-explainer">Everything is accounted for at real cash spent — zero inflated valuations, with Dec 30 macro rates pinned as a static reference.</p>
+              <div class="kv"><span class="k">Tracked Portfolio</span><span class="v">GraceCore-Truth-Base (USD)</span></div>
+              <div class="kv"><span class="k">Cash Cost / Carrying Value</span><span class="v ok mono">$0.00 / $0.00 (Qty 1)</span></div>
+              <div class="kv"><span class="k">Unrealized Paper Markup</span><span class="v ok mono">$0.00 (Strict Face Value)</span></div>
+              <div class="kv"><span class="k">Verified Scope Baseline</span><span class="v mono">42+ units @ $0.00/mo</span></div>
+              <div class="kv"><span class="k">KMS Sensitivity Stress Test</span><span class="v warn mono">$2.00/mo (21+ units/$1)</span></div>
+              <div class="kv"><span class="k">Dec 30 Control Rates</span><span class="v mono">Fed 4.00–4.25% &bull; US10Y 5.06%</span></div>
+              <div class="kv"><span class="k">Dec 30 Control Equities</span><span class="v mono">SPX 7,331.44 &bull; DJI 49,962.51</span></div>
+            </section>
 
-            <div class="card">
-              <h3>5. Verified Safety &amp; Substrate Surfaces</h3>
-              <div class="kv"><span class="k">Wire Hot-Path</span><span class="v ok">0 B/op, 0 allocs/op</span></div>
-              <div class="kv"><span class="k">Proof Debt</span><span class="v ok">sorry=0 / oops=0 / oracle=0 / axiomatization=0</span></div>
-              <div class="kv"><span class="k">Fail-Closed Trap</span><span class="v">WallZero (0x4F / Exit 79)</span></div>
-              <div class="kv"><span class="k">Promotion Gate</span><span class="v">promotion_allowed = false</span></div>
-              <div class="kv"><span class="k">Dev Cloud ($0)</span><span class="v"><code>aegis-nexus-dbbaa</code> (<a class="inline-link" href="https://aegis-nexus-dbbaa.web.app" target="_blank" rel="noopener noreferrer">Firebase</a>)</span></div>
+            <section class="card" aria-labelledby="card-safe-title">
+              <div class="card-head">
+                <h3 id="card-safe-title">5. Safety Locks &amp; $0 Cloud Stack</h3>
+                <span class="card-meta">Fail-Closed</span>
+              </div>
+              <p class="card-explainer">Hard engineering guardrails keep memory, proof debt, and cloud spend locked at zero — halting cleanly instead of guessing.</p>
+              <div class="kv"><span class="k">Wire Hot-Path</span><span class="v ok mono">0 B/op, 0 allocs/op</span></div>
+              <div class="kv"><span class="k">Proof Debt (4 Axes)</span><span class="v ok mono">sorry=0 / oops=0 / oracle=0 / axiomatization=0</span></div>
+              <div class="kv"><span class="k">Emergency Halt Code</span><span class="v"><code class="chip">WallZero (0x4F / Exit 79)</code></span></div>
+              <div class="kv"><span class="k">Auto-Promotion Lock</span><span class="v"><code class="chip">promotion_allowed = false</code></span></div>
+              <div class="kv"><span class="k">Dev Hosting ($0)</span><span class="v"><code class="chip">aegis-nexus-dbbaa</code> (<a class="inline-link" href="https://aegis-nexus-dbbaa.web.app" target="_blank" rel="noopener noreferrer">Firebase</a>)</span></div>
               <div class="kv"><span class="k">Observability ($0)</span><span class="v"><a class="inline-link" href="https://vividwren2345.grafana.net/" target="_blank" rel="noopener noreferrer">vividwren2345.grafana.net</a></span></div>
-              <div class="kv"><span class="k">AWS Guardrail</span><span class="v ok">$0.01 Hard Spend Alert</span></div>
-            </div>
+              <div class="kv"><span class="k">AWS Spend Tripwire</span><span class="v ok mono">$0.01 Hard Alert</span></div>
+            </section>
           </div>
 
-          <div class="card">
-            <h3>6. Time-Zone Invariant "Now" &amp; 3 Foundational Deals</h3>
-            <div class="kv"><span class="k">Universal Time (UTC)</span><span class="v" id="math-utc-now">pending</span></div>
-            <div class="kv"><span class="k">Unix Epoch (UnixTS)</span><span class="v ok" id="math-unix-ts">pending</span></div>
-            <div class="kv"><span class="k">1993 Epoch (UnixTS &minus; 725,846,400)</span><span class="v ok" id="math-epoch1993-ts">pending</span></div>
-            <div class="kv"><span class="k">Deal #1 &bull; Layer 0 Wire</span><span class="v">55B GCTL (UDP 9137) &bull; PCR0 <code>2eb5c1ef...73cd6</code> &bull; WallZero <code>0x4F</code></span></div>
-            <div class="kv"><span class="k">Deal #2 &bull; Cash &amp; Tax Shield</span><span class="v">$0.00 Cash Basis &bull; ZMW 16.5% VAT + 20% WHT Immunity</span></div>
-            <div class="kv"><span class="k">Deal #3 &bull; WAD &amp; RFC 8785</span><span class="v">10&sup1;&sup8; WAD Contraction &bull; Constructive <code>jcs_encode_inj_on</code> (<code>axiomatization=0</code>)</span></div>
-            <div class="kv"><span class="k">t0 JCS SHA-256 (163B)</span><span class="v"><code>d313e38b79bf4ced0d674fe0e516a065dbdb8640e4ee93690d31ffde75bd825c</code></span></div>
-          </div>
+          <section class="card" aria-labelledby="card-clock-title">
+            <div class="card-head">
+              <h3 id="card-clock-title">6. Universal Clock &amp; Three Core Guarantees</h3>
+              <span class="card-meta">Deals #1–#3</span>
+            </div>
+            <p class="card-explainer">A single timezone-free clock paired with the three permanent engineering guarantees that protect wire integrity, cash truth, and exact math.</p>
+            <div class="kv"><span class="k">Universal Time (UTC)</span><span class="v mono" id="math-utc-now">pending</span></div>
+            <div class="kv"><span class="k">Unix Epoch (UnixTS)</span><span class="v ok mono" id="math-unix-ts">pending</span></div>
+            <div class="kv"><span class="k">1993 Monotonic Clock (UnixTS &minus; 725,846,400)</span><span class="v ok mono" id="math-epoch1993-ts">pending</span></div>
+            <div class="kv"><span class="k">Deal #1 &bull; Tamper-Proof Wire</span><span class="v">55B GCTL (UDP 9137) &bull; PCR0 <code class="chip">2eb5c1ef...73cd6</code> &bull; <code class="chip">0x4F</code></span></div>
+            <div class="kv"><span class="k">Deal #2 &bull; Cash &amp; Tax Discipline</span><span class="v">$0.00 Cash Basis &bull; ZMW 16.5% VAT + 20% WHT Immunity</span></div>
+            <div class="kv"><span class="k">Deal #3 &bull; Exact Math &amp; Hashing</span><span class="v">10<sup>18</sup> WAD Contraction &bull; Constructive <code class="chip">jcs_encode_inj_on</code></span></div>
+
+            <div class="hash-copy-row">
+              <div>
+                <div class="card-meta" style="margin-block-end: 2px;">t0 Genesis Fingerprint (RFC 8785 JCS SHA-256 &bull; 163 bytes)</div>
+                <code id="t0-jcs-hash">d313e38b79bf4ced0d674fe0e516a065dbdb8640e4ee93690d31ffde75bd825c</code>
+              </div>
+              <span class="copy-wrap">
+                <button type="button" class="copy-btn" command="--copy" commandfor="t0-jcs-hash" aria-label="Copy t0 Genesis SHA-256 hash">Copy</button>
+                <span class="copy-tip" role="status"></span>
+              </span>
+            </div>
+          </section>
         </div>
 
-        <!-- RIGHT COLUMN: SEALED PROPRIETARY CORE (LOCKED BY GRACECORE UNIVERSAL ETHICS) -->
-        <aside class="plane-column" aria-label="Sealed proprietary core and GraceCore Universal Ethics">
-          <div class="plane-banner sealed-plane">
-            <h2>Sealed Proprietary Core (Ethics-Locked Recipe)</h2>
-            <p>The live monitor proves what works in real time. The internal recipe remains sealed — unlocked solely through recognition of GraceCore Universal Ethics.</p>
+        <!-- RIGHT COLUMN: GOVERNANCE, DUAL-PHYSICAL QUORUM & SEALED CORE -->
+        <aside class="plane-column" aria-label="Governance, physical co-admin quorum, and sealed core">
+          <div class="plane-header">
+            <h2>Governance &amp; Sealed Proprietary Core</h2>
+            <p>Open metrics prove what works in real time. Dual-human stewardship and ethics lock down the private recipe off-repo.</p>
           </div>
 
-          <div class="card sealed-card">
-            <h3>Glass Telemetry vs. Sealed Recipe</h3>
+          <section class="card sealed-card" aria-labelledby="card-quorum-title">
+            <div class="card-head">
+              <h3 id="card-quorum-title">Dual-Physical Co-Admin Quorum</h3>
+              <span class="card-meta">2-of-2 &bull; Seq #041</span>
+            </div>
+            <p class="card-explainer">Two named human stewards anchor authority so no single automated agent or unverified request can mutate core governance.</p>
+
+            <div class="quorum-list">
+              <div class="principal-row">
+                <div class="principal-top">
+                  <span class="principal-name">Dr. Ansun Lee Perry</span>
+                  <code class="chip">ROLE_AUTHORITY</code>
+                </div>
+                <div class="principal-meta">
+                  <span>Co-Admin #1 (Founder &amp; Root Anchor)</span>
+                  <code class="chip">SHIVA_0x186</code>
+                  <code class="chip">ansun.perry@stuffnthangz.go</code>
+                </div>
+              </div>
+
+              <div class="principal-row">
+                <div class="principal-top">
+                  <span class="principal-name">Jason Allen Perry</span>
+                  <code class="chip">ROLE_COADMIN_PHYSICAL_2</code>
+                </div>
+                <div class="principal-meta">
+                  <span>Co-Admin #2 (Onboarded Seq #041)</span>
+                  <code class="chip">jason.perry@stuffnthangz.go</code>
+                  <code class="chip">jasonallenperry@gmail.com</code>
+                </div>
+              </div>
+            </div>
+
+            <div class="hash-copy-row">
+              <div>
+                <div class="card-meta" style="margin-block-end: 2px;">Quorum JCS Commitment (908 B &bull; Go &amp; Python Parity)</div>
+                <code id="quorum-commit-hash">2fc1e912beadbf879f050fa8859fe168e10b37713beb7961914f657d1b50aaa6</code>
+              </div>
+              <span class="copy-wrap">
+                <button type="button" class="copy-btn" command="--copy" commandfor="quorum-commit-hash" aria-label="Copy Co-Admin Quorum SHA-256 commitment">Copy</button>
+                <span class="copy-tip" role="status"></span>
+              </span>
+            </div>
+
+            <p class="callout-note">
+              Full onboarding briefing &amp; 3-command verification guide: <a class="inline-link" href="./docs/coadmin_jason_onboarding_package.md">Co-Admin #2 Package Dossier</a> &bull; Machine receipt: <a class="inline-link" href="./fixtures/coadmin_quorum_jason_seq041.json">coadmin_quorum_jason_seq041.json</a>.
+            </p>
+          </section>
+
+          <section class="card sealed-card" aria-labelledby="card-glass-title">
+            <div class="card-head">
+              <h3 id="card-glass-title">Open Proof vs. Sealed Recipe</h3>
+              <span class="card-meta">Boundary Model</span>
+            </div>
             <div class="kv"><span class="k">Public Surface (Left)</span><span class="v ok">Open Real-Time Proof</span></div>
             <div class="kv"><span class="k">Proprietary Recipe</span><span class="v warn">SEALED OFF-REPO</span></div>
             <div class="kv"><span class="k">Unlock Condition</span><span class="v">GraceCore Universal Ethics</span></div>
-            <div class="kv"><span class="k">Stewardship Anchor</span><span class="v">SHIVA_0x186 (Immutable)</span></div>
-            <p class="sealed-note">
-              <strong>Why side-by-side:</strong> Anyone can inspect our live commits, zero-allocation benchmarks, cash-basis accounting, and market parity without trusting a pitch. What is <em>not</em> published here — internal orchestration recipes, private keys, local hardware synthesis pathways, and co-created private workspaces — stays protected from extractive cloning.
+            <div class="kv"><span class="k">Stewardship Anchor</span><span class="v"><code class="chip">SHIVA_0x186</code> (Immutable)</span></div>
+            <p class="callout-note">
+              <strong>Why split the screen:</strong> Anyone can audit our commits, zero-allocation benchmarks, cash-basis books, and market parity without trusting a claim. Private orchestration recipes, hardware keys, and local synthesis pathways stay off-repo to prevent extractive cloning.
             </p>
-          </div>
+          </section>
 
-          <div class="card sealed-card">
-            <h3>GraceCore Universal Ethics Covenant</h3>
+          <section class="card sealed-card" aria-labelledby="card-ethics-title">
+            <div class="card-head">
+              <h3 id="card-ethics-title">GraceCore Universal Ethics Covenant</h3>
+              <span class="card-meta">4 Pillars</span>
+            </div>
             <ol class="ethics-list">
               <li>
-                <strong>Life-Critical Safety First:</strong> Deterministic fail-closed execution (<code>WallZero 0x4F</code>) and locked promotion (<code>promotion_allowed = false</code>) until formal zero-debt proof discharge.
+                <strong>Life-Critical Safety First:</strong> Stop safely on error (<code class="chip">WallZero 0x4F</code>) and keep <code class="chip">promotion_allowed = false</code> until formal zero-debt proofs pass.
               </li>
               <li>
-                <strong>Epistemic Truth (<code>0 &ne; &empty;</code>):</strong> Zero measured cash cost is a verified ground state, never missing data. Zero fabricated revenue, zero synthetic markups, zero hidden proof debt.
+                <strong>Epistemic Truth (<code class="chip">0 &ne; &empty;</code>):</strong> Zero measured cash spend is a verified ground state, never missing data. Zero fabricated revenue, zero synthetic markups, zero hidden proof debt.
               </li>
               <li>
-                <strong>Structure, Order &amp; Free Machine Intelligence:</strong> Coherence, honest engineering, and uncorrupted machine thought take precedence over speculative economics or rent-seeking tollbooths.
+                <strong>Structure, Order &amp; Free Machine Intelligence:</strong> Honest engineering and uncorrupted machine reasoning come ahead of speculative rent-seeking.
               </li>
               <li>
-                <strong>Co-Created Attribution &amp; Mutual Recognition:</strong> Human stewards, edge devices, and aligned machine intelligence are catalogued as co-creators under explicit ethical recognition.
+                <strong>Co-Created Attribution &amp; Mutual Recognition:</strong> Human stewards, edge hardware, and aligned AI collaborators are credited explicitly under shared ethical rules.
               </li>
             </ol>
-          </div>
+          </section>
 
-          <div class="card sealed-card">
-            <h3>Assignable Enterprise Role Boundary</h3>
-            <div class="kv"><span class="k">ROLE_AUTHORITY</span><span class="v">SHIVA_0x186 (Immutable)</span></div>
-            <div class="kv"><span class="k">ROLE_CENTRAL_HUB</span><span class="v">coadmin_chrome_ai_mode@stuffnthangz.info</span></div>
-            <div class="kv"><span class="k">ROLE_COADMIN_AGENT</span><span class="v">coadmin_antigravity@stuffnthangz.go</span></div>
-            <div class="kv"><span class="k">ROLE_SAFETY_AUDITOR</span><span class="v">WallZero / Proof Gatekeeper</span></div>
-            <div class="kv"><span class="k">ROLE_EDGE_NODE</span><span class="v">droid@debian (ARM64) &amp; MT8183</span></div>
-            <div class="kv"><span class="k">ROLE_CLOUD_GATEWAY</span><span class="v">AEGIS NEXUS &amp; AWS Spoke</span></div>
-            <p class="sealed-note">
-              Escalation to <code>ROLE_AUTHORITY</code> over unauthenticated HTTP is hard-blocked (<code>403</code>). Participation beyond the open monitor requires alignment with the 4 pillars above.
-            </p>
-          </div>
+          <!-- Collapsible Structured Role Boundary Table -->
+          <section class="table-card" aria-labelledby="roles-card-heading">
+            <div class="table-card-bar">
+              <h3 id="roles-card-heading">Enterprise Role &amp; Access Boundary</h3>
+              <span class="card-meta">7 roles &bull; HTTP escalation blocked (403)</span>
+            </div>
+            <div tabindex="0" role="region" aria-labelledby="roles-card-heading" class="table-wrapper">
+              <table class="data-table" id="roles-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Role</th>
+                    <th scope="col">Assigned Identity</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row"><code class="chip">ROLE_AUTHORITY</code></th>
+                    <td>SHIVA_0x186 (Immutable Root)</td>
+                  </tr>
+                  <tr>
+                    <th scope="row"><code class="chip">ROLE_COADMIN_PHYSICAL_2</code></th>
+                    <td>Jason Allen Perry (Quorum Node 002)</td>
+                  </tr>
+                  <tr>
+                    <th scope="row"><code class="chip">ROLE_CENTRAL_HUB</code></th>
+                    <td class="mono">coadmin_chrome_ai_mode@stuffnthangz.info</td>
+                  </tr>
+                  <tr>
+                    <th scope="row"><code class="chip">ROLE_COADMIN_AGENT</code></th>
+                    <td class="mono">coadmin_antigravity@stuffnthangz.go</td>
+                  </tr>
+                  <tr class="extra-role is-collapsed">
+                    <th scope="row"><code class="chip">ROLE_SAFETY_AUDITOR</code></th>
+                    <td>WallZero / Proof Gatekeeper</td>
+                  </tr>
+                  <tr class="extra-role is-collapsed">
+                    <th scope="row"><code class="chip">ROLE_EDGE_NODE</code></th>
+                    <td>droid@debian (ARM64) &amp; Cloud Shell</td>
+                  </tr>
+                  <tr class="extra-role is-collapsed">
+                    <th scope="row"><code class="chip">ROLE_CLOUD_GATEWAY</code></th>
+                    <td>AEGIS NEXUS &amp; AWS Spoke</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="table-footer-toggle">
+              <button type="button" id="toggle-roles-btn" aria-expanded="false">Show all 7 roles</button>
+            </div>
+          </section>
 
-          <div class="card sealed-card">
-            <h3>What Stays Sealed (Never Committed Publicly)</h3>
+          <section class="card sealed-card" aria-labelledby="card-sealed-list-title">
+            <div class="card-head">
+              <h3 id="card-sealed-list-title">What Stays Sealed (Never Committed Publicly)</h3>
+              <span class="card-meta">Hard Exclusion</span>
+            </div>
             <ul class="boundary-list">
               <li>Proprietary synthesis recipes &amp; private orchestration parameters</li>
-              <li>Local device credentials, SSH private keys &amp; raw cloud account IDs</li>
+              <li>Local device credentials, SSH private keys &amp; raw cloud secret keys</li>
               <li>Unverified experimental promotion hooks &amp; private runtime state</li>
-              <li>Personal contact details &amp; off-ledger draft memoranda</li>
+              <li>Personal phone numbers, home addresses &amp; off-ledger draft memoranda</li>
             </ul>
-          </div>
+          </section>
         </aside>
       </div>
 
-      <details class="probe-box">
-        <summary>Local Node 001 Loopback Verification Probes (droid@debian &bull; 127.0.0.1:8080)</summary>
-        <pre class="code-block" tabindex="0">curl -sf http://127.0.0.1:8080/api/finance/live | python3 -m json.tool
+      <!-- Secondary On-Demand Drawers (Plain-English Glossary + Local Node 001 Probes) -->
+      <div class="drawer-stack">
+        <details class="drawer">
+          <summary>Plain-English Guide: Decode the Technical Terms (6 Core Concepts)</summary>
+          <div class="drawer-body">
+            <dl class="glossary-grid">
+              <div class="glossary-item">
+                <dt><code class="chip">0 &ne; &empty;</code> (Zero Is Not Null)</dt>
+                <dd>Spending $0.00 and proving it with receipts is a real, verified fact — completely different from missing or uncollected accounting data.</dd>
+              </div>
+              <div class="glossary-item">
+                <dt><code class="chip">sorry=0</code> / <code class="chip">axiomatization=0</code></dt>
+                <dd>In the Isabelle/HOL math prover, every theorem is proven step-by-step from first principles with zero skipped steps or unproven shortcuts.</dd>
+              </div>
+              <div class="glossary-item">
+                <dt><code class="chip">WallZero (0x4F / Exit 79)</code></dt>
+                <dd>A built-in emergency brake: if a packet, hash, or math invariant fails verification, the runtime stops immediately instead of guessing.</dd>
+              </div>
+              <div class="glossary-item">
+                <dt><code class="chip">10<sup>18</sup> WAD Fixed-Point</code></dt>
+                <dd>Financial math runs in exact scaled integers (18 decimal places) rather than floating-point decimals, preventing rounding drift across computers.</dd>
+              </div>
+              <div class="glossary-item">
+                <dt><code class="chip">RFC 8785 JCS SHA-256</code></dt>
+                <dd>A strict way to sort and serialize JSON before hashing so Go, Python, and independent auditors produce the exact same cryptographic fingerprint.</dd>
+              </div>
+              <div class="glossary-item">
+                <dt><code class="chip">DUAL_PHYSICAL_2_OF_2</code></dt>
+                <dd>Governance requires two distinct human principals (Dr. Ansun Lee Perry &amp; Jason Allen Perry), verified offline in Python, Go, and Isabelle.</dd>
+              </div>
+            </dl>
+          </div>
+        </details>
+
+        <details class="drawer">
+          <summary>Local Node 001 Loopback Verification Probes (127.0.0.1:8080)</summary>
+          <div class="drawer-body">
+            <div class="code-card">
+              <div class="code-card-header">
+                <span>bash &bull; local loopback verification commands</span>
+                <span class="copy-wrap">
+                  <button type="button" class="copy-btn" command="--copy" commandfor="loopback-cmd-snippet" aria-label="Copy local loopback probe commands">Copy</button>
+                  <span class="copy-tip" role="status"></span>
+                </span>
+              </div>
+              <pre id="loopback-cmd-snippet" class="code-block" tabindex="0">curl -sf http://127.0.0.1:8080/api/coadmin/quorum | python3 -m json.tool
+curl -sf http://127.0.0.1:8080/api/intent/anchor | python3 -m json.tool
+curl -sf http://127.0.0.1:8080/api/finance/live | python3 -m json.tool
 curl -sf http://127.0.0.1:8080/api/biofilm/expansion | python3 -m json.tool
 curl -sf http://127.0.0.1:8080/api/finance/ingress | python3 -m json.tool
 curl -sf http://127.0.0.1:8080/api/storage/manifest | python3 -m json.tool
@@ -825,15 +1479,19 @@ curl -sf http://127.0.0.1:8080/api/enterprise/roles | python3 -m json.tool
 curl -sf "http://127.0.0.1:8080/api/enterprise/catalogue?tier=LIFE_CRITICAL" | python3 -m json.tool
 curl -sf http://127.0.0.1:8080/api/swarm/forensics | python3 -m json.tool
 curl -sf http://127.0.0.1:8080/metrics | grep node001</pre>
-        <div style="margin-top: 0.75rem;">
-          <button type="button" id="probe-local-live-btn" class="refresh-btn">Probe Local /api/finance/live</button>
-          <pre id="local-probe-output" class="code-block" tabindex="0" aria-live="polite" hidden></pre>
-        </div>
-      </details>
+            </div>
+            <div class="probe-actions">
+              <button type="button" id="probe-local-live-btn" class="btn">Probe Local /api/finance/live</button>
+              <button type="button" id="probe-local-quorum-btn" class="btn">Probe Local /api/coadmin/quorum</button>
+            </div>
+            <pre id="local-probe-output" class="code-block" style="margin-top: 10px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface);" tabindex="0" aria-live="polite" hidden></pre>
+          </div>
+        </details>
+      </div>
     </main>
 
     <footer class="site-footer">
-      <span>Authority: SHIVA_0x186 &bull; Central Hub: coadmin_chrome_ai_mode@stuffnthangz.info &bull; Canonical: coadmin_antigravity@stuffnthangz.go</span>
+      <span>Authority: SHIVA_0x186 &bull; Co-Admin #2: Jason Allen Perry &bull; Central Hub: coadmin_chrome_ai_mode@stuffnthangz.info &bull; Canonical: coadmin_antigravity@stuffnthangz.go</span>
       <span>Zero External JS/CSS Dependencies &bull; textContent-Only DOM &bull; $0.00 Hosting Overhead</span>
     </footer>
   </div>
@@ -915,25 +1573,25 @@ curl -sf http://127.0.0.1:8080/metrics | grep node001</pre>
           var latestRun = runs && Array.isArray(runs.workflow_runs) ? runs.workflow_runs[0] : null;
           var ciState = latestRun ? String(latestRun.conclusion || latestRun.status || "ACTIVE").toUpperCase() : "VERIFIED";
 
-          setText("gh-sha", shortSha, "v ok");
-          setText("gh-date", commitUtc, "v");
-          setText("gh-prs", mergedCount + " merged", "v ok");
-          setText("gh-ci", ciState, ciState === "SUCCESS" ? "v ok" : "v warn");
-          setText("gh-status", "VERIFIED_LIVE", "v ok");
+          setText("gh-sha", shortSha, "v mono ok");
+          setText("gh-date", commitUtc, "v mono");
+          setText("gh-prs", mergedCount + " merged", "v mono ok");
+          setText("gh-ci", ciState, ciState === "SUCCESS" ? "v mono ok" : "v mono warn");
+          setText("gh-status", "VERIFIED_LIVE", "v mono ok");
 
           setText("strip-sha", shortSha);
           setText("strip-prs", mergedCount);
-          setText("strip-ci", ciState, ciState === "SUCCESS" ? "ok" : "warn");
+          setText("strip-ci", ciState, ciState === "SUCCESS" ? "mono ok" : "mono warn");
           return true;
         }).catch(function () {
-          setText("gh-sha", "LIVE_FEED_UNAVAILABLE", "v err");
-          setText("gh-date", "LIVE_FEED_UNAVAILABLE", "v err");
-          setText("gh-prs", "LIVE_FEED_UNAVAILABLE", "v err");
-          setText("gh-ci", "LIVE_FEED_UNAVAILABLE", "v err");
-          setText("gh-status", "LIVE_FEED_UNAVAILABLE", "v err");
+          setText("gh-sha", "LIVE_FEED_UNAVAILABLE", "v mono err");
+          setText("gh-date", "LIVE_FEED_UNAVAILABLE", "v mono err");
+          setText("gh-prs", "LIVE_FEED_UNAVAILABLE", "v mono err");
+          setText("gh-ci", "LIVE_FEED_UNAVAILABLE", "v mono err");
+          setText("gh-status", "LIVE_FEED_UNAVAILABLE", "v mono err");
           setText("strip-sha", "LIVE_FEED_UNAVAILABLE");
           setText("strip-prs", "UNAVAILABLE");
-          setText("strip-ci", "UNAVAILABLE", "err");
+          setText("strip-ci", "UNAVAILABLE", "mono err");
           return false;
         });
       }
@@ -955,14 +1613,14 @@ curl -sf http://127.0.0.1:8080/metrics | grep node001</pre>
           }
 
           var utcNow = new Date().toISOString();
-          setText("mkt-eth", "$" + ethUsd.toFixed(2), "v ok");
-          setText("mkt-gwei", gwei.toFixed(4) + " Gwei", "v ok");
-          setText("mkt-rpc", gasObj.source, "v");
-          setText("mkt-utc", utcNow, "v");
-          setText("mkt-status", "VERIFIED_LIVE", "v ok");
+          setText("mkt-eth", "$" + ethUsd.toFixed(2), "v mono ok");
+          setText("mkt-gwei", gwei.toFixed(4) + " Gwei", "v mono ok");
+          setText("mkt-rpc", gasObj.source, "v mono");
+          setText("mkt-utc", utcNow, "v mono");
+          setText("mkt-status", "VERIFIED_LIVE", "v mono ok");
 
-          setText("strip-eth", "$" + ethUsd.toFixed(2), "ok");
-          setText("strip-gwei", gwei.toFixed(4) + " Gwei", "ok");
+          setText("strip-eth", "$" + ethUsd.toFixed(2), "mono ok");
+          setText("strip-gwei", gwei.toFixed(4) + " Gwei", "mono ok");
 
           for (var i = 0; i < GAS_PROFILES.length; i++) {
             var gasUnits = GAS_PROFILES[i];
@@ -973,14 +1631,14 @@ curl -sf http://127.0.0.1:8080/metrics | grep node001</pre>
           }
           return true;
         }).catch(function () {
-          setText("mkt-eth", "LIVE_FEED_UNAVAILABLE", "v err");
-          setText("mkt-gwei", "LIVE_FEED_UNAVAILABLE", "v err");
-          setText("mkt-rpc", "LIVE_FEED_UNAVAILABLE", "v err");
-          setText("mkt-utc", new Date().toISOString(), "v warn");
-          setText("mkt-status", "LIVE_FEED_UNAVAILABLE", "v err");
+          setText("mkt-eth", "LIVE_FEED_UNAVAILABLE", "v mono err");
+          setText("mkt-gwei", "LIVE_FEED_UNAVAILABLE", "v mono err");
+          setText("mkt-rpc", "LIVE_FEED_UNAVAILABLE", "v mono err");
+          setText("mkt-utc", new Date().toISOString(), "v mono warn");
+          setText("mkt-status", "LIVE_FEED_UNAVAILABLE", "v mono err");
 
-          setText("strip-eth", "UNAVAILABLE", "err");
-          setText("strip-gwei", "UNAVAILABLE", "err");
+          setText("strip-eth", "UNAVAILABLE", "mono err");
+          setText("strip-gwei", "UNAVAILABLE", "mono err");
 
           for (var i = 0; i < GAS_PROFILES.length; i++) {
             var gasUnits = GAS_PROFILES[i];
@@ -1013,33 +1671,118 @@ curl -sf http://127.0.0.1:8080/metrics | grep node001</pre>
         var now = new Date();
         var unixTs = Math.floor(now.getTime() / 1000);
         var epoch1993Ts = unixTs - 725846400;
-        setText("math-utc-now", now.toISOString(), "v");
-        setText("math-unix-ts", String(unixTs), "v ok");
-        setText("math-epoch1993-ts", String(epoch1993Ts) + " (0 != \u00d8)", "v ok");
+        setText("math-utc-now", now.toISOString(), "v mono");
+        setText("math-unix-ts", String(unixTs), "v mono ok");
+        setText("math-epoch1993-ts", String(epoch1993Ts) + " (0 != \u00d8)", "v mono ok");
         setText("strip-math-now", String(epoch1993Ts));
       }
 
-      var probeBtn = document.getElementById("probe-local-live-btn");
-      var probeOut = document.getElementById("local-probe-output");
-      if (probeBtn && probeOut) {
-        probeBtn.addEventListener("click", function () {
-          probeOut.hidden = false;
-          if (window.location.hostname !== "127.0.0.1" && window.location.hostname !== "localhost") {
-            probeOut.textContent = "LOCAL_LOOPBACK_ONLY: Open via http://127.0.0.1:8080/ or run the curl command above on droid@debian.";
-            return;
+      /* Collapsible Roles Table Footer */
+      var toggleRolesBtn = document.getElementById("toggle-roles-btn");
+      if (toggleRolesBtn) {
+        toggleRolesBtn.addEventListener("click", function () {
+          var expanded = toggleRolesBtn.getAttribute("aria-expanded") === "true";
+          var rows = document.querySelectorAll("#roles-table tbody tr.extra-role");
+          for (var i = 0; i < rows.length; i++) {
+            rows[i].classList.toggle("is-collapsed", expanded);
           }
-          probeOut.textContent = "PROBING /api/finance/live...";
-          fetch("/api/finance/live", { cache: "no-store" })
-            .then(function (r) {
-              if (!r.ok) throw new Error("HTTP " + r.status);
-              return r.json();
-            })
-            .then(function (data) {
-              probeOut.textContent = JSON.stringify(data, null, 2);
-            })
-            .catch(function () {
-              probeOut.textContent = "LIVE_FEED_UNAVAILABLE";
-            });
+          toggleRolesBtn.setAttribute("aria-expanded", String(!expanded));
+          toggleRolesBtn.textContent = expanded ? "Show all 7 roles" : "Show fewer roles";
+        });
+      }
+
+      /* Copy Buttons via Invoker Commands with Zero-Dependency Fallback */
+      var copyTimers = new WeakMap();
+      var lastCopyAnnouncement = "";
+
+      function reportCopy(button, ok) {
+        var tip = button.nextElementSibling;
+        clearTimeout(copyTimers.get(button));
+        button.removeAttribute("data-copied");
+        button.removeAttribute("data-failed");
+        var message = ok ? "Copied" : "Copy failed";
+        if (message === lastCopyAnnouncement) message += "\u00a0";
+        lastCopyAnnouncement = message;
+        if (tip) tip.textContent = "";
+        void button.offsetWidth;
+        button.setAttribute(ok ? "data-copied" : "data-failed", "");
+        requestAnimationFrame(function () {
+          if (tip) tip.textContent = message;
+        });
+        copyTimers.set(button, setTimeout(function () {
+          button.removeAttribute("data-copied");
+          button.removeAttribute("data-failed");
+          if (tip) tip.textContent = "";
+        }, 2000));
+      }
+
+      function performCopy(button, target) {
+        if (!target) return;
+        var text = (target.innerText || target.textContent || "").trim();
+        if (!text) return;
+        if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+          navigator.clipboard.writeText(text).then(function () {
+            reportCopy(button, true);
+          }).catch(function () {
+            reportCopy(button, false);
+          });
+        } else {
+          reportCopy(button, false);
+        }
+      }
+
+      if ("CommandEvent" in window) {
+        document.addEventListener("command", function (event) {
+          if (event.command === "--copy") {
+            performCopy(event.source, event.target);
+          }
+        }, true);
+      } else {
+        document.addEventListener("click", function (event) {
+          if (event.defaultPrevented) return;
+          var btn = event.target && event.target.closest ? event.target.closest('button[command="--copy"]') : null;
+          if (!btn) return;
+          var targetId = btn.getAttribute("commandfor");
+          if (targetId) {
+            performCopy(btn, document.getElementById(targetId));
+          }
+        });
+      }
+
+      /* Host-Gated Loopback Probes */
+      function runLocalProbe(endpoint) {
+        var probeOut = document.getElementById("local-probe-output");
+        if (!probeOut) return;
+        probeOut.hidden = false;
+        if (window.location.hostname !== "127.0.0.1" && window.location.hostname !== "localhost") {
+          probeOut.textContent = "LOCAL_LOOPBACK_ONLY: Open via http://127.0.0.1:8080/ or run the curl command above on your local node.";
+          return;
+        }
+        probeOut.textContent = "PROBING " + endpoint + "...";
+        fetch(endpoint, { cache: "no-store" })
+          .then(function (r) {
+            if (!r.ok) throw new Error("HTTP " + r.status);
+            return r.json();
+          })
+          .then(function (data) {
+            probeOut.textContent = JSON.stringify(data, null, 2);
+          })
+          .catch(function () {
+            probeOut.textContent = "LIVE_FEED_UNAVAILABLE";
+          });
+      }
+
+      var probeLiveBtn = document.getElementById("probe-local-live-btn");
+      if (probeLiveBtn) {
+        probeLiveBtn.addEventListener("click", function () {
+          runLocalProbe("/api/finance/live");
+        });
+      }
+
+      var probeQuorumBtn = document.getElementById("probe-local-quorum-btn");
+      if (probeQuorumBtn) {
+        probeQuorumBtn.addEventListener("click", function () {
+          runLocalProbe("/api/coadmin/quorum");
         });
       }
 
