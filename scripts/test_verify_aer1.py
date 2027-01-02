@@ -10,11 +10,15 @@ from verify_aer1 import (
     compute_merkle_root,
     sha256_hex,
     verify_bundle,
+    verify_file,
     main as aer1_main,
 )
 
 
-def make_valid_bundle() -> dict:
+def make_valid_bundle(
+    merkle_version: str = "seq-output-v1",
+    provenance_class: str = "EXECUTED BY ZAMBO",
+) -> dict:
     steps = [
         ('{"action":"init","seq":0}', "rcpt-000"),
         ('{"action":"verify_t0","seq":1}', "rcpt-001"),
@@ -32,12 +36,15 @@ def make_valid_bundle() -> dict:
                 "output_hash": out_hash,
             }
         )
-        leaves.append(hashlib.sha256(f"{seq}:{out_hash}".encode("utf-8")).digest())
+        if merkle_version == "receipt-id-v0":
+            leaves.append(hashlib.sha256(rid.encode("utf-8")).digest())
+        else:
+            leaves.append(hashlib.sha256(f"{seq}:{out_hash}".encode("utf-8")).digest())
 
     return {
-        "merkle_version": "seq-output-v1",
+        "merkle_version": merkle_version,
         "content_trust_boundary": CONTENT_TRUST_BOUNDARY,
-        "provenance_class": "EXECUTED BY ZAMBO",
+        "provenance_class": provenance_class,
         "receipts": receipts,
         "workflow_close": {
             "receipt_count": len(receipts),
@@ -51,6 +58,28 @@ class VerifyAER1Tests(unittest.TestCase):
     def test_valid_seq_output_v1_bundle_passes(self) -> None:
         ok, errs = verify_bundle(make_valid_bundle())
         self.assertTrue(ok, errs)
+
+    def test_receipt_id_v0_odd_leaf_passes(self) -> None:
+        bundle = make_valid_bundle(
+            merkle_version="receipt-id-v0",
+            provenance_class="LOGGED BY AGENT",
+        )
+        ok, errs = verify_bundle(bundle)
+        self.assertTrue(ok, errs)
+
+    def test_empty_receipts_fails(self) -> None:
+        bundle = make_valid_bundle()
+        bundle["receipts"] = []
+        ok, errs = verify_bundle(bundle)
+        self.assertFalse(ok)
+        self.assertTrue(any("non-empty list" in e for e in errs))
+
+    def test_duplicate_seq_fails(self) -> None:
+        bundle = make_valid_bundle()
+        bundle["receipts"][1]["seq"] = 0
+        ok, errs = verify_bundle(bundle)
+        self.assertFalse(ok)
+        self.assertTrue(any("out of order" in e for e in errs))
 
     def test_tampered_canonical_bytes_fails(self) -> None:
         bundle = make_valid_bundle()
@@ -87,6 +116,14 @@ class VerifyAER1Tests(unittest.TestCase):
         ok, errs = verify_bundle(bundle)
         self.assertFalse(ok)
         self.assertTrue(any("merkle_root mismatch" in e for e in errs))
+
+    def test_non_json_file_fails(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            bad_json = pathlib.Path(tmp) / "corrupt.json"
+            bad_json.write_text("{not valid json", encoding="utf-8")
+            ok, errs = verify_file(bad_json)
+            self.assertFalse(ok)
+            self.assertTrue(any("failed to read/parse" in e for e in errs))
 
     def test_cli_exit_codes(self) -> None:
         bundle = make_valid_bundle()
