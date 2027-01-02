@@ -118,3 +118,8 @@ jobs:
           assert "theorem t0_genesis_state_root_invariant:" in fin_thy, "Missing Section 5 theorem"
           print("ALL_ISABELLE_PROOF_DEBT_AND_SECTION5_VERIFIED")
           PY
+
+      - name: Verify offline AER-1 handover bundle gate
+        run: |
+          python3 -m unittest discover -s scripts -p "test_*.py" -v
+          python3 scripts/verify_aer1.py fixtures/aer1_seq040_bundle.json
