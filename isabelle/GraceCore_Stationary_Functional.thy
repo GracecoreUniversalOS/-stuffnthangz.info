@@ -1,9 +1,9 @@
 (* ======================================================================= *)
 (* GraceCore Stationary Functional & WallZero Absorbing Guard Proof        *)
-(* Imports Main (includes HOL.Rat), pure ASCII symbols, sorry = 0          *)
+(* Imports Main and HOL.Rat, pure ASCII symbols, sorry = 0                 *)
 (* ======================================================================= *)
 theory GraceCore_Stationary_Functional
-  imports Main
+  imports Main "HOL.Rat"
 begin
 
 section \<open>1. Stationary Bifurcation Certificate & Lyapunov Dissipation\<close>

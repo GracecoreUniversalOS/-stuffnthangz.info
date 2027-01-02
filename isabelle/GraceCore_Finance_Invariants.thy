@@ -1,5 +1,5 @@
 theory GraceCore_Finance_Invariants
-  imports Main "HOL-Library.Word"
+  imports Main "HOL.Rat" "HOL-Library.Word"
 begin
 
 (*
