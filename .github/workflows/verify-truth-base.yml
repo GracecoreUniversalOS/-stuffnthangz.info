@@ -109,18 +109,52 @@ jobs:
           thy_files = sorted(glob.glob("isabelle/*.thy"))
           assert thy_files, "No Isabelle .thy files found under isabelle/"
           for path in thy_files:
-              text = strip_nested_comments(open(path, encoding="utf-8").read())
+              raw = open(path, encoding="utf-8").read()
+              assert raw.isascii(), f"Non-ASCII symbol found in {path}"
+              text = strip_nested_comments(raw)
               if re.search(r"\b(sorry|axiomatization|oops|oracle)\b", text):
                   print(f"Proof debt found in {path}")
                   sys.exit(1)
 
           fin_thy = open("isabelle/GraceCore_Finance_Invariants.thy", encoding="utf-8").read()
           assert "theorem t0_genesis_state_root_invariant:" in fin_thy, "Missing Section 5 theorem"
-          print("ALL_ISABELLE_PROOF_DEBT_AND_SECTION5_VERIFIED")
+          stat_thy = open("isabelle/GraceCore_Stationary_Functional.thy", encoding="utf-8").read()
+          assert "imports Main" in stat_thy, "GraceCore_Stationary_Functional must import Main"
+          assert "theorem stationary_dissipation_non_positive:" in stat_thy
+          assert "lemma wall_zero_absorbing:" in stat_thy
+          root_txt = open("isabelle/ROOT", encoding="utf-8").read()
+          assert "GraceCore_Stationary_Functional" in root_txt, "Missing ROOT registration"
+          print("ALL_ISABELLE_PROOF_DEBT_AND_STATIONARY_SOURCE_VERIFIED")
           PY
 
-      - name: Verify offline AER-1 and A2A EIV release gates
+      - name: Verify offline AER-1, A2A EIV, IC-WZ-v1.0.0, and cross-language gates
         run: |
           python3 -m unittest discover -s scripts -p "test_*.py" -v
           python3 scripts/verify_aer1.py fixtures/aer1_seq040_bundle.json
           python3 scripts/verify_a2a_gate.py fixtures/eiv_destruction_proof.json
+
+          python3 scripts/verify_ic_wz.py \
+            --schema schemas/invariant-compression-v1.schema.json \
+            --receipt-out /tmp/ic_wz_receipt.json \
+            fixtures/ic_wz_v1_valid.json
+
+          # Adversarial fixtures MUST fail closed (exit 1)
+          ! python3 scripts/verify_ic_wz.py fixtures/ic_wz_v1_adversarial_bad_root.json
+          ! python3 scripts/verify_ic_wz.py fixtures/ic_wz_v1_adversarial_overflow_xi.json
+          ! python3 scripts/verify_ic_wz.py fixtures/ic_wz_v1_adversarial_fixture_default.json
+
+          python3 scripts/verify_cross_language_gates.py \
+            --receipt-out /tmp/cross_lang_receipt.json
+
+          sha256sum /tmp/ic_wz_receipt.json /tmp/cross_lang_receipt.json
+          if [ -n "${GITHUB_STEP_SUMMARY:-}" ]; then
+            {
+              echo "### Offline Verification Receipts (Zero-Dependency CI)"
+              echo '```json'
+              cat /tmp/ic_wz_receipt.json
+              echo '```'
+              echo '```json'
+              cat /tmp/cross_lang_receipt.json
+              echo '```'
+            } >> "$GITHUB_STEP_SUMMARY"
+          fi
