@@ -1,0 +1,192 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://gracecoreuniversalos.github.io/-stuffnthangz.info/schemas/invariant-compression-v1.schema.json",
+  "title": "GraceCore Invariant Compression & WallZero Schema (IC-WZ-v1.0.0)",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "anchor_mode",
+    "anchor_root_sha256",
+    "t0_genesis_jcs_canonical",
+    "pcr0_attestation",
+    "payload_jcs_sha256",
+    "wall_zero_boundary",
+    "extracted_units"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "IC-WZ-v1.0.0"
+    },
+    "anchor_mode": {
+      "type": "string",
+      "enum": ["COMPUTED_SHA256", "FIXTURE_DEFAULT"],
+      "description": "Admission gates require COMPUTED_SHA256; FIXTURE_DEFAULT is rejected."
+    },
+    "anchor_root_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$",
+      "description": "Computed SHA-256 digest of t0_genesis_jcs_canonical."
+    },
+    "t0_genesis_jcs_canonical": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Exact RFC 8785 JCS canonical bytes of the t0 genesis ledger state."
+    },
+    "pcr0_attestation": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$",
+      "description": "Canonical 32-byte Master PCR0 hex digest."
+    },
+    "payload_jcs_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$",
+      "description": "Computed SHA-256 digest over RFC 8785 JCS encoding of the payload body (excluding payload_jcs_sha256)."
+    },
+    "wall_zero_boundary": {
+      "type": "object",
+      "required": [
+        "leading_zero_guard",
+        "trailing_zero_guard",
+        "absorbing_trap",
+        "proof_debt_sorry"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "leading_zero_guard": {
+          "type": "string",
+          "pattern": "^0{16}$"
+        },
+        "trailing_zero_guard": {
+          "type": "string",
+          "pattern": "^0{16}$"
+        },
+        "absorbing_trap": {
+          "const": true
+        },
+        "proof_debt_sorry": {
+          "const": 0
+        }
+      }
+    },
+    "extracted_units": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "unit_id",
+          "unit_name",
+          "mathematical_domain",
+          "compression_method",
+          "compressed_invariant",
+          "witness_parameters_wad",
+          "test_vectors"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "unit_id": {
+            "type": "string",
+            "pattern": "^IC-WZ-[0-9]{3}$"
+          },
+          "unit_name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "mathematical_domain": {
+            "type": "string",
+            "minLength": 1
+          },
+          "compression_method": {
+            "type": "string",
+            "enum": [
+              "LYAPUNOV_DISSIPATION",
+              "BIFURCATION_NORMAL_FORM",
+              "RFC8785_JCS_STATE_ROOT",
+              "WALL_ZERO_ABSORBING_GUARD"
+            ]
+          },
+          "compressed_invariant": {
+            "type": "string",
+            "minLength": 1
+          },
+          "witness_parameters_wad": {
+            "type": "object",
+            "required": [
+              "param_a",
+              "param_b",
+              "param_c",
+              "param_dls",
+              "sigma_min",
+              "kappa_g"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "param_a": { "type": "string", "pattern": "^-?[0-9]+$" },
+              "param_b": { "type": "string", "pattern": "^-?[0-9]+$" },
+              "param_c": { "type": "string", "pattern": "^-?[0-9]+$" },
+              "param_dls": { "type": "string", "pattern": "^-?[0-9]+$" },
+              "sigma_min": { "type": "string", "pattern": "^-?[0-9]+$" },
+              "kappa_g": { "type": "string", "pattern": "^-?[0-9]+$" }
+            }
+          },
+          "test_vectors": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "required": [
+                "vector_id",
+                "boundary_pad_pre",
+                "inputs_wad",
+                "boundary_pad_post",
+                "expected_regime"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "vector_id": {
+                  "type": "string",
+                  "pattern": "^TV-[0-9]{3}-[A-Z0-9-]+$"
+                },
+                "boundary_pad_pre": {
+                  "type": "string",
+                  "pattern": "^0{16}$"
+                },
+                "inputs_wad": {
+                  "type": "object",
+                  "required": [
+                    "param_a",
+                    "param_b",
+                    "param_c",
+                    "param_dls",
+                    "sigma_min",
+                    "kappa_g",
+                    "xi_wad"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "param_a": { "type": "string", "pattern": "^-?[0-9]+$" },
+                    "param_b": { "type": "string", "pattern": "^-?[0-9]+$" },
+                    "param_c": { "type": "string", "pattern": "^-?[0-9]+$" },
+                    "param_dls": { "type": "string", "pattern": "^-?[0-9]+$" },
+                    "sigma_min": { "type": "string", "pattern": "^-?[0-9]+$" },
+                    "kappa_g": { "type": "string", "pattern": "^-?[0-9]+$" },
+                    "xi_wad": { "type": "string", "pattern": "^-?[0-9]+$" }
+                  }
+                },
+                "boundary_pad_post": {
+                  "type": "string",
+                  "pattern": "^0{16}$"
+                },
+                "expected_regime": {
+                  "type": "string",
+                  "enum": ["STATIONARY_VERIFIED", "WALL_ZERO_TRAP"]
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

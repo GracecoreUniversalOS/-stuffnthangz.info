@@ -6,3 +6,4 @@ session GraceCore_Finance = "HOL-Library" +
     GraceCore_Aegis_Nexus_Probes
     GraceCore_Gemma4_BusinessSuite
     GraceCore_Intent_Anchor
+    GraceCore_Stationary_Functional
