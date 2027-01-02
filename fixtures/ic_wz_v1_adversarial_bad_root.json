@@ -1,0 +1,78 @@
+{
+  "schema_version": "IC-WZ-v1.0.0",
+  "anchor_mode": "COMPUTED_SHA256",
+  "anchor_root_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+  "t0_genesis_jcs_canonical": "{\"balances\":{},\"promotion_allowed\":false,\"proof_debt_sorry\":0,\"realized_cash_revenue\":0,\"realized_cash_spend\":0,\"replacement_value\":0,\"wall_zero_trap_active\":true}",
+  "pcr0_attestation": "2eb5c1ef199cfbabe00b789fa54b6c453202faf67eff1d5d5092c7c275e73cd6",
+  "wall_zero_boundary": {
+    "leading_zero_guard": "0000000000000000",
+    "trailing_zero_guard": "0000000000000000",
+    "absorbing_trap": true,
+    "proof_debt_sorry": 0
+  },
+  "extracted_units": [
+    {
+      "unit_id": "IC-WZ-001",
+      "unit_name": "Symmetric Pitchfork Stationary Lyapunov Guard",
+      "mathematical_domain": "Nonlinear Dynamical Systems / WAD Fixed-Point",
+      "compression_method": "LYAPUNOV_DISSIPATION",
+      "compressed_invariant": "a=0, b=0, c=1, d_LS<0, sigma_min>0, kappa_G>=1, |xi|<=1e25 => V_dot = d_LS * xi^4 <= 0",
+      "witness_parameters_wad": {
+        "param_a": "0",
+        "param_b": "0",
+        "param_c": "1000000000000000000",
+        "param_dls": "-500000000000000000",
+        "sigma_min": "100000000000000000",
+        "kappa_g": "1000000000000000000"
+      },
+      "test_vectors": [
+        {
+          "vector_id": "TV-001-STATIONARY-EQUILIBRIUM",
+          "boundary_pad_pre": "0000000000000000",
+          "inputs_wad": {
+            "param_a": "0",
+            "param_b": "0",
+            "param_c": "1000000000000000000",
+            "param_dls": "-500000000000000000",
+            "sigma_min": "100000000000000000",
+            "kappa_g": "1000000000000000000",
+            "xi_wad": "1000000000000000000"
+          },
+          "boundary_pad_post": "0000000000000000",
+          "expected_regime": "STATIONARY_VERIFIED"
+        },
+        {
+          "vector_id": "TV-002-SADDLE-NODE-FORCING-BREACH",
+          "boundary_pad_pre": "0000000000000000",
+          "inputs_wad": {
+            "param_a": "1000000000000000",
+            "param_b": "0",
+            "param_c": "1000000000000000000",
+            "param_dls": "-500000000000000000",
+            "sigma_min": "100000000000000000",
+            "kappa_g": "1000000000000000000",
+            "xi_wad": "1000000000000000000"
+          },
+          "boundary_pad_post": "0000000000000000",
+          "expected_regime": "WALL_ZERO_TRAP"
+        },
+        {
+          "vector_id": "TV-003-MAX-BOUNDARY-STATIONARY",
+          "boundary_pad_pre": "0000000000000000",
+          "inputs_wad": {
+            "param_a": "0",
+            "param_b": "0",
+            "param_c": "1000000000000000000",
+            "param_dls": "-10000000000000000000000000000",
+            "sigma_min": "1",
+            "kappa_g": "1000000000000000000",
+            "xi_wad": "-10000000000000000000000000"
+          },
+          "boundary_pad_post": "0000000000000000",
+          "expected_regime": "STATIONARY_VERIFIED"
+        }
+      ]
+    }
+  ],
+  "payload_jcs_sha256": "b6965eda0f66ac629ae8be918e6c274f0e762f7348cafa84fdf73c6d91263ec9"
+}
