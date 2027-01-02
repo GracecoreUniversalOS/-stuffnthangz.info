@@ -1022,6 +1022,92 @@
       margin-block-start: 12px;
     }
 
+    /* Video Briefing & Timestamped Chapter Cards */
+    .briefing-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 16px 18px;
+      margin-block-end: 18px;
+    }
+
+    .briefing-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px 16px;
+      padding-block-end: 10px;
+      margin-block-end: 12px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .briefing-head p {
+      margin: 4px 0 0 0;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    .briefing-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 14px;
+      min-block-size: 34px;
+      border-radius: var(--radius-sm);
+      border: 1px solid color-mix(in srgb, var(--link) 45%, transparent);
+      background: var(--chip-bg);
+      color: var(--chip-text);
+      font-size: 0.82rem;
+      font-weight: 600;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .briefing-cta:hover {
+      border-color: var(--link);
+      text-decoration: none;
+    }
+
+    .chapter-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+    }
+
+    a.chapter-link {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding: 10px 12px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-subtle);
+      background: var(--surface);
+      text-decoration: none;
+      color: var(--text);
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    a.chapter-link:hover {
+      background: var(--surface-hover);
+      border-color: var(--link);
+    }
+
+    .chapter-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    .chapter-desc {
+      font-size: 0.78rem;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+
     footer.site-footer {
       margin-block-start: 22px;
       padding-block-start: 14px;
@@ -1063,6 +1149,7 @@
           <li><a href="./handoff.md">handoff.md</a></li>
           <li><a href="./docs/coadmin_jason_onboarding_package.md">Co-Admin #2 Dossier</a></li>
           <li><a href="./fixtures/coadmin_quorum_jason_seq041.json">Quorum Receipt JSON</a></li>
+          <li><a href="https://www.youtube.com/watch?v=gIX5tz01YG8" target="_blank" rel="noopener noreferrer">Video Briefing</a></li>
           <li><a href="https://github.com/GracecoreUniversalOS/-stuffnthangz.info/blob/main/isabelle/GraceCore_Finance_Invariants.thy" target="_blank" rel="noopener noreferrer">Isabelle Finance Proofs</a></li>
           <li><a href="https://github.com/GracecoreUniversalOS/-stuffnthangz.info/blob/main/docs/gracecore_complete_report.md" target="_blank" rel="noopener noreferrer">Economics Report</a></li>
           <li><a href="https://github.com/GracecoreUniversalOS/-stuffnthangz.info" target="_blank" rel="noopener noreferrer">GitHub SHA-256 Repo</a></li>
@@ -1120,6 +1207,39 @@
     <p class="visually-hidden" role="status" aria-live="polite" id="live-announcer"></p>
 
     <main>
+      <!-- Plain-English Video Briefing & Timestamped Chapters -->
+      <section class="briefing-card" aria-labelledby="briefing-title">
+        <div class="briefing-head">
+          <div>
+            <h2 id="briefing-title" style="font-size: 1rem; font-weight: 700;">Briefing: Intelligence by Definition (Zero-Capital Verified OS)</h2>
+            <p>Walkthrough of the $0.00 battery-backed ARM64 origin, Deming's 94% system-design rule, and the Tier 5 remote medical clinic stress test.</p>
+          </div>
+          <a class="briefing-cta" href="https://www.youtube.com/watch?v=gIX5tz01YG8" target="_blank" rel="noopener noreferrer">Watch Briefing on YouTube &rarr;</a>
+        </div>
+        <div class="chapter-grid">
+          <a class="chapter-link" href="https://www.youtube.com/watch?v=gIX5tz01YG8&amp;t=25s" target="_blank" rel="noopener noreferrer">
+            <span class="chapter-top"><span>Zero-Capital ARM64 Origin</span><code class="chip">0:25</code></span>
+            <span class="chapter-desc">10 read-only sequences sealed on a single battery-backed ARM64 node with $0.00 venture cash.</span>
+          </a>
+          <a class="chapter-link" href="https://www.youtube.com/watch?v=gIX5tz01YG8&amp;t=80s" target="_blank" rel="noopener noreferrer">
+            <span class="chapter-top"><span>Life-Critical Fail-Closed OS</span><code class="chip">1:20</code></span>
+            <span class="chapter-desc">Why deterministic verification on Debian 13 / ARM64 matters when failure is unacceptable.</span>
+          </a>
+          <a class="chapter-link" href="https://www.youtube.com/watch?v=gIX5tz01YG8&amp;t=116s" target="_blank" rel="noopener noreferrer">
+            <span class="chapter-top"><span>Master Conjunction &amp; WallZero</span><code class="chip">1:56</code></span>
+            <span class="chapter-desc">Replaces paperwork sign-offs with hard math locks and immediate shutdown traps (2:29).</span>
+          </a>
+          <a class="chapter-link" href="https://www.youtube.com/watch?v=gIX5tz01YG8&amp;t=175s" target="_blank" rel="noopener noreferrer">
+            <span class="chapter-top"><span>Tier 5 Clinic Grid-Outage Test</span><code class="chip">2:55</code></span>
+            <span class="chapter-desc">Deming's 94% system-design principle tested against a 3-day grid failure on generator power.</span>
+          </a>
+          <a class="chapter-link" href="https://www.youtube.com/watch?v=gIX5tz01YG8&amp;t=267s" target="_blank" rel="noopener noreferrer">
+            <span class="chapter-top"><span>The Givenness Mandate</span><code class="chip">4:27</code></span>
+            <span class="chapter-desc">Zero fees, zero equity — an open firewall protecting independent physics &amp; medical research.</span>
+          </a>
+        </div>
+      </section>
+
       <div class="split-layout">
         <!-- LEFT COLUMN: PUBLIC REAL-TIME STATE MONITOR -->
         <div class="plane-column">

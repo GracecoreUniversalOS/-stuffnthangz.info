@@ -17,6 +17,18 @@ Most software platforms ask you to trust a slide deck, a vendor dashboard, or an
 - **Math before promotion (`sorry = 0`).** Core invariants (fixed-point `10^18` WAD accounting, RFC 8785 canonical JSON injectivity, and dual-physical quorum transitions) are formalized in Isabelle/HOL with zero proof debt (`sorry = 0`, `oops = 0`, `oracle = 0`, `axiomatization = 0`).
 - **Fail-closed safety (`WallZero 0x4F`).** If a proof, hash, or boundary check fails, the runtime stops safely (`exit 79`) rather than guessing or degrading silently.
 
+### Watch: *Intelligence by Definition* (4m 45s Architectural Briefing)
+
+Full video: https://www.youtube.com/watch?v=gIX5tz01YG8
+
+| Timestamp | Chapter | Core Takeaway |
+| :--- | :--- | :--- |
+| **[0:25](https://www.youtube.com/watch?v=gIX5tz01YG8&t=25s)** | **Zero-Capital ARM64 Origin** | Sealed across 10 read-only sequences on a battery-backed ARM64 node in northern Kentucky (`$0.00` venture cash). |
+| **[1:20](https://www.youtube.com/watch?v=gIX5tz01YG8&t=80s)** | **Life-Critical Fail-Closed OS** | Deterministic execution on Debian 13 / ARM64 without hyperscale cloud lock-in. |
+| **[1:56](https://www.youtube.com/watch?v=gIX5tz01YG8&t=116s)** | **Master Conjunction & WallZero** | Replaces compliance paperwork with hard math locks and immediate shutdown traps ([2:29](https://www.youtube.com/watch?v=gIX5tz01YG8&t=149s)). |
+| **[2:55](https://www.youtube.com/watch?v=gIX5tz01YG8&t=175s)** | **Tier 5 Clinic Grid-Outage Test** | Applies Deming's 94% system-design rule (`2:36`) to a remote medical clinic surviving a 3-day grid failure on generator power. |
+| **[4:27](https://www.youtube.com/watch?v=gIX5tz01YG8&t=267s)** | **The Givenness Mandate** | Released with zero fees and zero equity requirements as an open firewall for independent physics and medical researchers. |
+
 ---
 
 ## 2. Your Seat: Physical Co-Admin #2 (`COADMIN_002`)
