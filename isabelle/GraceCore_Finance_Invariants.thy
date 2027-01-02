@@ -116,8 +116,11 @@ next
   have ih: "0 \<le> (\<Prod>g\<leftarrow>fs. rat_of_int g / rat_of_int WAD_SCALE) \<and>
             (\<Prod>g\<leftarrow>fs. rat_of_int g / rat_of_int WAD_SCALE) \<le> 1"
     using Cons.IH Cons.prems by simp
-  from f_ge f_le ih show ?case
-    by (auto simp: mult_nonneg_nonneg mult_le_one)
+  have p1: "0 \<le> (rat_of_int f / rat_of_int WAD_SCALE) * (\<Prod>g\<leftarrow>fs. rat_of_int g / rat_of_int WAD_SCALE)"
+    using f_ge ih by (blast intro: mult_nonneg_nonneg)
+  have p2: "(rat_of_int f / rat_of_int WAD_SCALE) * (\<Prod>g\<leftarrow>fs. rat_of_int g / rat_of_int WAD_SCALE) \<le> 1"
+    using f_ge f_le ih by (blast intro: mult_le_one)
+  from p1 p2 show ?case by simp
 qed
 
 theorem contractive_truncation_bound_n_wei:
@@ -139,25 +142,36 @@ next
     using Cons.prems by simp
   have ind: "0 \<le> exact_scaled (rat_of_int (mulWad x e)) es - rat_of_int (apply_adjustments (mulWad x e) es) \<and>
              exact_scaled (rat_of_int (mulWad x e)) es - rat_of_int (apply_adjustments (mulWad x e) es) \<le> rat_of_nat (length es)"
-    using Cons.IH[OF es_prems] by simp
+    using Cons.IH[of "mulWad x e", OF es_prems] .
   have prod_bounds: "0 \<le> ?p \<and> ?p \<le> 1"
     using prod_scale_bounds[OF es_prems] .
   have dp_ge: "0 \<le> ?d * ?p"
-    using step_err prod_bounds by (simp add: mult_nonneg_nonneg)
+    using step_err prod_bounds by (blast intro: mult_nonneg_nonneg)
+  have d_le_1: "?d \<le> 1"
+    using step_err by linarith
   have dp_le: "?d * ?p \<le> 1"
-    using step_err prod_bounds by (simp add: mult_le_one)
+    using step_err d_le_1 prod_bounds by (blast intro: mult_le_one)
   have scale_lin:
     "exact_scaled (rat_of_int x * (rat_of_int e / rat_of_int WAD_SCALE)) es -
      exact_scaled (rat_of_int (mulWad x e)) es = ?d * ?p"
     by (simp add: exact_scaled_eq_prod left_diff_distrib)
+  have step_eq:
+    "exact_scaled (rat_of_int x) (e # es) - rat_of_int (apply_adjustments x (e # es)) =
+     (exact_scaled (rat_of_int x * (rat_of_int e / rat_of_int WAD_SCALE)) es -
+      exact_scaled (rat_of_int (mulWad x e)) es) +
+     (exact_scaled (rat_of_int (mulWad x e)) es - rat_of_int (apply_adjustments (mulWad x e) es))"
+    by (simp add: algebra_simps)
   have diff_split:
     "exact_scaled (rat_of_int x) (e # es) - rat_of_int (apply_adjustments x (e # es)) =
      ?d * ?p + (exact_scaled (rat_of_int (mulWad x e)) es - rat_of_int (apply_adjustments (mulWad x e) es))"
-    using scale_lin by simp
+    by (simp only: step_eq scale_lin)
   have len_step: "rat_of_nat (length (e # es)) = 1 + rat_of_nat (length es)"
     by simp
-  show ?case
-    using diff_split dp_ge dp_le ind len_step by linarith
+  have c1: "0 \<le> exact_scaled (rat_of_int x) (e # es) - rat_of_int (apply_adjustments x (e # es))"
+    using diff_split dp_ge ind by linarith
+  have c2: "exact_scaled (rat_of_int x) (e # es) - rat_of_int (apply_adjustments x (e # es)) \<le> rat_of_nat (length (e # es))"
+    using diff_split dp_le ind len_step by linarith
+  from c1 c2 show ?case by blast
 qed
 
 section \<open>2. Zero-Basis Accounting & Strict Cash-Basis Invariants\<close>
@@ -295,7 +309,7 @@ proof -
   have s2: "(\<Sum>a\<in>A - {x}. f a) = f y + (\<Sum>a\<in>(A - {x}) - {y}. f a)"
     using fin1 yin by (rule sum.remove)
   have diff_eq: "(A - {x}) - {y} = A - {x, y}" by auto
-  show ?thesis using s1 s2 diff_eq by simp
+  show ?thesis using s1 s2 diff_eq by (simp add: algebra_simps)
 qed
 
 lemma step_ext_conserves_value:
@@ -324,8 +338,8 @@ next
     have orig_sum: "(\<Sum>a\<in>A. balances s a) = balances s src + balances s dst + (\<Sum>a\<in>A - {src, dst}. balances s a)"
       using sum_extract_two[OF assms(1) in_A(1) in_A(2) neq] .
     have rest_eq: "(\<Sum>a\<in>A - {src, dst}. ?b' a) = (\<Sum>a\<in>A - {src, dst}. balances s a)"
-      by (rule sum.cong) auto
-    show ?thesis using Transfer True neq split_sum orig_sum rest_eq by simp
+      by (rule sum.cong[OF refl]) auto
+    show ?thesis using Transfer True neq split_sum orig_sum rest_eq by (simp add: algebra_simps)
   qed
 qed
 
@@ -338,10 +352,14 @@ proof (induction es arbitrary: s)
   case Nil then show ?case by simp
 next
   case (Cons e es)
+  have e_valid: "valid_event_for A e"
+    using Cons.prems(2) by simp
+  have es_valid: "\<forall>ev \<in> set es. valid_event_for A ev"
+    using Cons.prems(2) by simp
   have step1: "(\<Sum>a\<in>A. balances (step_ext s e) a) = (\<Sum>a\<in>A. balances s a)"
-    using Cons.prems step_ext_conserves_value by simp
+    using step_ext_conserves_value[OF Cons.prems(1) e_valid] .
   have ind: "(\<Sum>a\<in>A. balances (foldl step_ext (step_ext s e) es) a) = (\<Sum>a\<in>A. balances (step_ext s e) a)"
-    using Cons.IH Cons.prems by simp
+    using Cons.IH[of "step_ext s e", OF Cons.prems(1) es_valid] .
   show ?case using step1 ind by simp
 qed
 
@@ -357,7 +375,7 @@ consts sha256 :: "bytes \<Rightarrow> digest256"
 lemma unat_byte_of_nat:
   assumes "k < 256"
   shows "unat (of_nat k :: byte) = k"
-  using assms by (simp add: unat_of_nat take_bit_nat_eq_self)
+  using assms by (simp add: unat_of_nat take_bit_eq_mod)
 
 lemma byte_numeral_neq:
   assumes "a < 256" "b < 256" "a \<noteq> b"
@@ -369,8 +387,10 @@ fun nat_to_ascii :: "nat \<Rightarrow> bytes" where
   "nat_to_ascii n = (if n < 10 then [of_nat (48 + n)]
                      else nat_to_ascii (n div 10) @ [of_nat (48 + (n mod 10))])"
 
+declare nat_to_ascii.simps[simp del]
+
 lemma nat_to_ascii_nonempty[simp]: "nat_to_ascii n \<noteq> []"
-  by (induction n rule: nat_to_ascii.induct) auto
+  by (subst nat_to_ascii.simps) simp
 
 lemma nat_to_ascii_digits: "\<forall>b \<in> set (nat_to_ascii n). 48 \<le> unat b \<and> unat b \<le> 57"
 proof (induction n rule: nat_to_ascii.induct)
@@ -379,13 +399,14 @@ proof (induction n rule: nat_to_ascii.induct)
   proof (cases "n < 10")
     case True
     then have "48 + n < 256" by simp
-    with True show ?thesis by (simp add: unat_byte_of_nat)
+    with True show ?thesis
+      by (subst nat_to_ascii.simps) (simp add: unat_byte_of_nat)
   next
     case False
     have lt256: "48 + n mod 10 < 256" by simp
     have le57: "48 + n mod 10 \<le> 57" by simp
     from False 1[OF False] lt256 le57 show ?thesis
-      by (auto simp: unat_byte_of_nat)
+      by (subst nat_to_ascii.simps) (auto simp: unat_byte_of_nat)
   qed
 qed
 
@@ -410,21 +431,45 @@ proof (induction m arbitrary: n rule: nat_less_induct)
   show ?case
   proof (cases "m < 10")
     case True
-    then have len1: "length (nat_to_ascii n) = 1" using 1(2) by simp
-    have "n < 10"
+    have m_eq: "nat_to_ascii m = [of_nat (48 + m)]"
+      using True by (subst nat_to_ascii.simps) simp
+    from 1(2) m_eq have n_is_m: "nat_to_ascii n = [of_nat (48 + m)]" by simp
+    then have len1: "length (nat_to_ascii n) = 1" by simp
+    have n_lt10: "n < 10"
     proof (rule ccontr)
-      assume "\<not> n < 10"
-      then have "length (nat_to_ascii n) \<ge> 2"
-        using nat_to_ascii_nonempty[of "n div 10"] by simp
-      with len1 show False by simp
+      assume n_ge: "\<not> n < 10"
+      have n_eq: "nat_to_ascii n = nat_to_ascii (n div 10) @ [of_nat (48 + n mod 10)]"
+        using n_ge by (subst nat_to_ascii.simps) simp
+      have len_pos: "length (nat_to_ascii (n div 10)) \<noteq> 0" by simp
+      have len_n: "length (nat_to_ascii n) = length (nat_to_ascii (n div 10)) + 1"
+        using n_eq by simp
+      with len_pos len1 show False by linarith
     qed
-    with True 1(2) show ?thesis using of_nat_digit_inj by auto
+    have n_eq: "nat_to_ascii n = [of_nat (48 + n)]"
+      using n_lt10 by (subst nat_to_ascii.simps) simp
+    from n_is_m n_eq have byte_eq: "(of_nat (48 + m) :: byte) = of_nat (48 + n)" by simp
+    from of_nat_digit_inj[OF True n_lt10 byte_eq] show ?thesis .
   next
     case False
-    then have len_ge2: "length (nat_to_ascii n) \<ge> 2"
-      using 1(2) nat_to_ascii_nonempty[of "m div 10"] by simp
-    have n_ge10: "\<not> n < 10" using len_ge2 by auto
-    from False n_ge10 1(2) have
+    have m_eq: "nat_to_ascii m = nat_to_ascii (m div 10) @ [of_nat (48 + m mod 10)]"
+      using False by (subst nat_to_ascii.simps) simp
+    from 1(2) m_eq have n_is_m: "nat_to_ascii n = nat_to_ascii (m div 10) @ [of_nat (48 + m mod 10)]"
+      by simp
+    have len_pos: "length (nat_to_ascii (m div 10)) \<noteq> 0" by simp
+    have len_n: "length (nat_to_ascii n) = length (nat_to_ascii (m div 10)) + 1"
+      using n_is_m by simp
+    have len_ge2: "length (nat_to_ascii n) \<ge> 2"
+      using len_pos len_n by linarith
+    have n_ge10: "\<not> n < 10"
+    proof
+      assume "n < 10"
+      then have "nat_to_ascii n = [of_nat (48 + n)]"
+        by (subst nat_to_ascii.simps) simp
+      with len_ge2 show False by simp
+    qed
+    have n_eq: "nat_to_ascii n = nat_to_ascii (n div 10) @ [of_nat (48 + n mod 10)]"
+      using n_ge10 by (subst nat_to_ascii.simps) simp
+    from n_is_m n_eq have
       eq_app: "nat_to_ascii (m div 10) @ [of_nat (48 + m mod 10)] =
                nat_to_ascii (n div 10) @ [of_nat (48 + n mod 10)]"
       by simp
@@ -449,18 +494,22 @@ proof -
   have u58: "unat (58 :: byte) = 58" using unat_byte_of_nat[of 58] by simp
   have u125: "unat (125 :: byte) = 125" using unat_byte_of_nat[of 125] by simp
   have u34: "unat (34 :: byte) = 34" using unat_byte_of_nat[of 34] by simp
+  have d44: "(44 :: byte) \<notin> set (nat_to_ascii n)" for n using byte_not_in_digits[of 44 n] u44 by simp
+  have d58: "(58 :: byte) \<notin> set (nat_to_ascii n)" for n using byte_not_in_digits[of 58 n] u58 by simp
+  have d125: "(125 :: byte) \<notin> set (nat_to_ascii n)" for n using byte_not_in_digits[of 125 n] u125 by simp
+  have d34: "(34 :: byte) \<notin> set (nat_to_ascii n)" for n using byte_not_in_digits[of 34 n] u34 by simp
   have n44: "(44 :: byte) \<noteq> 45" using byte_numeral_neq[of 44 45] by simp
   have n58: "(58 :: byte) \<noteq> 45" using byte_numeral_neq[of 58 45] by simp
   have n125: "(125 :: byte) \<noteq> 45" using byte_numeral_neq[of 125 45] by simp
   have n34: "(34 :: byte) \<noteq> 45" using byte_numeral_neq[of 34 45] by simp
   show "44 \<notin> set (int_to_jcs z)"
-    using byte_not_in_digits[of 44] u44 n44 by (auto simp: int_to_jcs_def)
+    using d44 n44 by (auto simp: int_to_jcs_def)
   show "58 \<notin> set (int_to_jcs z)"
-    using byte_not_in_digits[of 58] u58 n58 by (auto simp: int_to_jcs_def)
+    using d58 n58 by (auto simp: int_to_jcs_def)
   show "125 \<notin> set (int_to_jcs z)"
-    using byte_not_in_digits[of 125] u125 n125 by (auto simp: int_to_jcs_def)
+    using d125 n125 by (auto simp: int_to_jcs_def)
   show "34 \<notin> set (int_to_jcs z)"
-    using byte_not_in_digits[of 34] u34 n34 by (auto simp: int_to_jcs_def)
+    using d34 n34 by (auto simp: int_to_jcs_def)
 qed
 
 lemma int_to_jcs_inj: "int_to_jcs z1 = int_to_jcs z2 \<Longrightarrow> z1 = z2"
@@ -475,7 +524,7 @@ proof -
     have "hd (nat_to_ascii (nat z)) \<in> set (nat_to_ascii (nat z))"
       by (simp add: hd_in_set)
     moreover have "(45 :: byte) \<notin> set (nat_to_ascii (nat z))"
-      using byte_not_in_digits[of 45] u45 by simp
+      using byte_not_in_digits[of 45 "nat z"] u45 by simp
     ultimately have "hd (nat_to_ascii (nat z)) \<noteq> 45" by auto
     with False show ?thesis by (simp add: int_to_jcs_def)
   qed
@@ -680,7 +729,7 @@ proof (rule inj_onI)
     by auto
 
   have bal_on_A: "\<forall>a \<in> A. balances s1 a = balances s2 a"
-    using balances_entries_inj[OF balances_eq] set_sorted_list_of_set[OF fin_A] by blast
+    using balances_entries_inj[OF balances_eq] set_sorted_list_of_set[OF fin_A] by simp
 
   have bal_eq: "balances s1 = balances s2"
   proof (rule ext)
@@ -834,7 +883,7 @@ proof -
     using assms(2) by (cases ev) (auto simp: valid_event_for_def)
   show ?thesis
     using step_ext_conserves_value[OF assms(1) valid_ev]
-    unfolding step_ext_guarded_def by simp
+    by (cases "wall_zero_trap_active s") (simp_all add: step_ext_guarded_def)
 qed
 
 end
