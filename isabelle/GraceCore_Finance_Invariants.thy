@@ -539,11 +539,12 @@ proof -
     case True thus ?thesis by (simp add: int_to_jcs_def)
   next
     case False
-    have "hd (nat_to_ascii (nat z)) \<in> set (nat_to_ascii (nat z))"
+    have h1: "hd (nat_to_ascii (nat z)) \<in> set (nat_to_ascii (nat z))"
       by (simp add: hd_in_set)
-    moreover have "(45 :: byte) \<notin> set (nat_to_ascii (nat z))"
+    have h2: "(45 :: byte) \<notin> set (nat_to_ascii (nat z))"
       using byte_not_in_digits[of 45 "nat z"] u45 by simp
-    ultimately have "hd (nat_to_ascii (nat z)) \<noteq> 45" by auto
+    have "hd (nat_to_ascii (nat z)) \<noteq> 45"
+      using h1 h2 by blast
     with False show ?thesis by (simp add: int_to_jcs_def)
   qed
   from eq have "hd (int_to_jcs z1) = hd (int_to_jcs z2)" by simp
