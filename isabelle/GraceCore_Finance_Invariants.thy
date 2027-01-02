@@ -377,6 +377,24 @@ lemma unat_byte_of_nat:
   shows "unat (of_nat k :: byte) = k"
   using assms by (simp add: unat_of_nat take_bit_eq_mod)
 
+lemma unat_byte_48_plus[simp]:
+  assumes "k < 10"
+  shows "unat ((48 :: byte) + of_nat k) = 48 + k"
+proof -
+  from assms have lt: "48 + k < 256" by simp
+  have eq: "(48 :: byte) + of_nat k = of_nat (48 + k)" by simp
+  show ?thesis unfolding eq using unat_byte_of_nat[OF lt] .
+qed
+
+lemma unat_byte_87_plus[simp]:
+  assumes "k < 16"
+  shows "unat ((87 :: byte) + of_nat k) = 87 + k"
+proof -
+  from assms have lt: "87 + k < 256" by simp
+  have eq: "(87 :: byte) + of_nat k = of_nat (87 + k)" by simp
+  show ?thesis unfolding eq using unat_byte_of_nat[OF lt] .
+qed
+
 lemma byte_numeral_neq:
   assumes "a < 256" "b < 256" "a \<noteq> b"
   shows "(of_nat a :: byte) \<noteq> of_nat b"
