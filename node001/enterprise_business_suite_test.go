@@ -43,4 +43,18 @@ func TestHandleGemma4SwarmConnections(t *testing.T) {
 	if resp.TotalConnections < 3 {
 		t.Fatalf("expected at least 3 Gemma 4 connections, got %d", resp.TotalConnections)
 	}
+
+	const wantCloudHost = "stuffnthangz_go@cloudshell (project-6eee8f81-351b-4fdf-8ed)"
+	foundCloud := false
+	for _, n := range resp.Nodes {
+		if n.NodeHandle == "[gemma4.cloud@stuffnthangz.go]" {
+			foundCloud = true
+			if n.HostTarget != wantCloudHost {
+				t.Fatalf("unexpected cloud host_target: got %q, want %q", n.HostTarget, wantCloudHost)
+			}
+		}
+	}
+	if !foundCloud {
+		t.Fatalf("missing [gemma4.cloud@stuffnthangz.go] node in response")
+	}
 }

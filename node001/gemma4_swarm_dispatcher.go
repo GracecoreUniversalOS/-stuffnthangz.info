@@ -22,7 +22,7 @@ type Gemma4SwarmResponse struct {
 
 var gemmaNodes = []ConnectionNode{
 	{NodeHandle: "[gemma4.edge@stuffnthangz.go]", HostTarget: "droid@debian (Tensor G5 Cortex-X4 Core 7)", TaskRole: "Hardware Root Gatekeeper & UDP 9137 Verifier", ProtocolEngine: "CIRP-v2.1.2-AUTO-V2.2", VerifiedState: true},
-	{NodeHandle: "[gemma4.cloud@stuffnthangz.go]", HostTarget: "stuffnthangz_go@cloudshell (aegis-nexus-dbbaa)", TaskRole: "Cloud Mirror & 4N6 Forensic WAL Ingress", ProtocolEngine: "CIRP-v2.1.2-AUTO-V2.2", VerifiedState: true},
+	{NodeHandle: "[gemma4.cloud@stuffnthangz.go]", HostTarget: "stuffnthangz_go@cloudshell (project-6eee8f81-351b-4fdf-8ed)", TaskRole: "Cloud Mirror & 4N6 Forensic WAL Ingress", ProtocolEngine: "CIRP-v2.1.2-AUTO-V2.2", VerifiedState: true},
 	{NodeHandle: "[gemma4.mcp@stuffnthangz.go]", HostTarget: "Google Workspace MCP (ansun@stuffnthangz.info)", TaskRole: "Enterprise Ledger & Static Email Relay", ProtocolEngine: "CIRP-v2.1.2-AUTO-V2.2", VerifiedState: true},
 }
 
