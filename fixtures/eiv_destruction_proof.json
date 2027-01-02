@@ -1,0 +1,20 @@
+{
+  "a2a_protocol_version": "CIRP-v2.1.2-AUTO-V2.2",
+  "releaser_agent_handle": "[gemini.notebook@stuffnthangz.go]",
+  "target_agent_handle": "[coadmin.antigravity@stuffnthangz.go]",
+  "seq_head": "94adf1fda1d8fd0102ce3b9448715cdc7ab97de4b527b6dde0cecb08bfb76f18",
+  "authorization_verified": true,
+  "case_relevant": true,
+  "source_support_hash": "8ae2fa12e6c54d6e30c6f44efb5fcaec61eea566010a73f6dcab0e775b00969b",
+  "eiv_destruction_commitment": "334491435f9759f1c6cab7c941025bcc7e6a5dd7fa7f30b9f11f9eeb56172b8b",
+  "proof_debt": {
+    "sorry": 0,
+    "oops": 0,
+    "axiomatization": 0,
+    "oracle": 0
+  },
+  "release_gate": {
+    "promotion_allowed": false,
+    "status": "EIV_DESTRUCTED_METADATA_LOCKED"
+  }
+}
