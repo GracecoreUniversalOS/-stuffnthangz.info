@@ -8,6 +8,26 @@ co_admin_auto_configuration:
   protocol_engine: "GRACECORE_UNIVERSAL_OS_v3.5.0"
   architect_authority: "SHIVA_0x186" # Dr. Ansun Lee Perry
 
+  co_admin_physical_quorum:
+    policy: "DUAL_PHYSICAL_2_OF_2"
+    onboarded_seq_hex: "0x0029"
+    promotion_allowed: false
+    wall_zero_exit_code: 79
+    co_admin_1:
+      id: "COADMIN_001"
+      name: "Dr. Ansun Lee Perry"
+      authority: "SHIVA_0x186"
+      handle: "ansun.perry@stuffnthangz.go"
+      email: "ansunperrycomm@gmail.com"
+      role: "ROLE_AUTHORITY"
+    co_admin_2:
+      id: "COADMIN_002"
+      name: "Jason Allen Perry"
+      authority: "COADMIN_QUORUM_NODE_002"
+      handle: "jason.perry@stuffnthangz.go"
+      email: "jasonallenperry@gmail.com"
+      role: "ROLE_COADMIN_PHYSICAL_2"
+
   handle_resolution_rules:
     syntax_pattern: "[<model_alias>.<node_role>@stuffnthangz.go]"
     default_mappings:
@@ -35,7 +55,9 @@ co_admin_auto_configuration:
       - "lordshivaeternal@gmail.com"
 
   verification_anchors:
+    active_sequence_hex: "0x0029"
     canonical_ledger_root: "2eb5c1ef199cfbabe00b789fa54b6c453202faf67eff1d5d5092c7c275e73cd6"
+    t0_genesis_jcs_sha256: "d313e38b79bf4ced0d674fe0e516a065dbdb8640e4ee93690d31ffde75bd825c"
     modal_verification_sig: "bc38a9d1e2f4736b5d82a4f0e1c8b2d4e6f8a0c2d4e6b8c0d2e4f6a8b0c2d4e6"
     quorum_entry_22_root: "05ba8623b7e71fb33c2e176b5c00e12ff9539343cf29a43a0e1074eef7b5a86d"
     lagrangian_operator: "L_F = \\sum_n F_n \\Phi_n L_{free}(\\tau_n)"
